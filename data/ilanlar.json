@@ -1,6 +1,6 @@
 {
   "meta": {
-    "sonKontrol": "2026-12-12T17:05:00+03:00",
+    "sonKontrol": "2026-12-12T21:05:00+03:00",
     "sonrakiKontrol": "2026-12-08T17:00:00+03:00",
     "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
     "kaynaklar": [
@@ -4955,7 +4955,8 @@
         "tarih": "2026-10-31",
         "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261031-4-21.pdf",
         "kontrol": "2026-11-23"
-      }
+      },
+      "surecDevam": true
     },
     {
       "id": "karatay-zabita-9",
