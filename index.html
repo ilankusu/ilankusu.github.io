@@ -625,6 +625,17 @@ details.yontem p, details.yontem li { font-size: 14px; color: var(--ink-2); max-
 .poster-kap { display: grid; gap: 8px; justify-items: center; }
 .poster-alan canvas.hikaye { aspect-ratio: 9 / 16; max-width: 250px; }
 .bicim-sec button { font-size: 13px; padding: 5px 11px; }
+.basvuru-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.basvuru-btn[aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.basvuru-serit { background: var(--ok-soft); border-left-color: var(--ok); margin-bottom: 8px; } .basvuru-serit svg { color: var(--ok); }
+.kelime-serit { background: color-mix(in srgb, #2F6BFF 12%, var(--sheet)); border-left-color: #2F6BFF; margin-bottom: 8px; } .kelime-serit svg { color: #2F6BFF; }
+.kelime-takip { margin: 0 0 12px; min-width: 0; box-sizing: border-box; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-m); padding: 14px 16px; display: grid; gap: 10px; }
+.kelime-takip h3 { margin: 0 0 2px; font-size: 16px; } .kelime-takip p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.kt-form { display: flex; gap: 8px; } .kt-form input { flex: 1; min-width: 0; font: inherit; padding: 9px 12px; border: 1px solid var(--rule); border-radius: var(--r-s); background: var(--paper); color: var(--ink); }
+.kt-cipler { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.kt-cipler li { display: inline-flex; align-items: center; gap: 4px; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 4px 3px 12px; font-size: 14px; }
+.kt-cipler b { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 650; }
+.kt-cipler button { border: 0; background: none; color: var(--ink-2); cursor: pointer; font: inherit; padding: 2px 8px; border-radius: 999px; }
 .takip-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .takip-btn[aria-pressed="true"] { background: #FFF6DA; border-color: #E3A008; color: #6B4A00; }
 .takip-btn[aria-pressed="true"] svg { color: #E3A008; }
@@ -1926,6 +1937,7 @@ body { background:
     if (zb) zb.addEventListener('click', () => { S.filtre.ziyaret = !S.filtre.ziyaret; ozetCiz(); listeCiz(); yonlendir(); listeyeKaydir(); });
     const hb = $('#hatirlatma');
     if (hb) hb.addEventListener('click', () => { S.filtre.akis = 'takip'; S.gorunum = 'liste'; akisCiz(); listeCiz(); yonlendir(); listeyeKaydir(); });
+    document.querySelectorAll('#ozet [data-hatirlat-ac]').forEach(b => b.addEventListener('click', () => { location.hash = 'ilan-' + b.dataset.hatirlatAc; }));
     const gg = $('#gunun-gorsel');
     if (gg) gg.addEventListener('click', () => gorselPenceresi('ozet'));
     document.querySelectorAll('#ozet .sayac[data-durum]').forEach(b => b.addEventListener('click', () => {
@@ -1979,7 +1991,7 @@ body { background:
     ozetYaz(arr);
     if (!arr.length) {
       const takipBos = S.filtre.akis === 'takip';
-      el.innerHTML = '<div class="bos-durum"><p>' + (takipBos ? 'Henüz takip ettiğin ilan yok. Bir ilanın yıldızına dokunarak takibe al; son günü yaklaşınca seni uyaralım.' : S.filtre.akis === 'uygun' ? 'Bu filtrelerle sana uygun ilan çıkmadı. Filtreleri genişlet veya profilindeki bilgileri güncelle.' : 'Bu filtrelere uyan ilan yok. Filtreleri genişlet veya aramayı temizle.') + '</p><button type="button" class="btn" id="filtre-temizle">' + (takipBos ? 'Tüm ilanlara dön' : 'Filtreleri temizle') + '</button></div>';
+      el.innerHTML = '<div class="bos-durum"><p>' + (takipBos ? 'Henüz takip ettiğin ilan yok. Bir ilanı yıldızla takibe al, "Başvurdum" olarak işaretle ya da yukarıya bir kurum veya kelime ekle; son gün ve sınav tarihlerinde seni uyaralım.' : S.filtre.akis === 'uygun' ? 'Bu filtrelerle sana uygun ilan çıkmadı. Filtreleri genişlet veya profilindeki bilgileri güncelle.' : 'Bu filtrelere uyan ilan yok. Filtreleri genişlet veya aramayı temizle.') + '</p><button type="button" class="btn" id="filtre-temizle">' + (takipBos ? 'Tüm ilanlara dön' : 'Filtreleri temizle') + '</button></div>';
       $('#filtre-temizle').addEventListener('click', filtreSifirla);
       return;
     }
@@ -2100,7 +2112,7 @@ body { background:
       benzerIlanHtml(il) + hataBildirHtml(il) +
       '<div class="poster-alan"><div class="poster-kap"><canvas id="poster" class="' + (S.posterBicim === 'hikaye' ? 'hikaye' : '') + '" width="1080" height="' + (S.posterBicim === 'hikaye' ? 1920 : 1350) + '" role="img" aria-label="' + esc(il.kurum + ' ' + il.baslik + ' paylaşım görseli') + '"></canvas>' +
       '<div class="bicim-sec" role="group" aria-label="Görsel boyutu"><button type="button" data-bicim="gonderi" aria-pressed="' + (S.posterBicim !== 'hikaye') + '">Gönderi 4:5</button><button type="button" data-bicim="hikaye" aria-pressed="' + (S.posterBicim === 'hikaye') + '">Hikâye 9:16</button></div></div>' +
-      '<div class="paylas"><button type="button" class="btn takip-btn" id="d-takip" aria-pressed="false"></button>' +
+      '<div class="paylas"><button type="button" class="btn takip-btn" id="d-takip" aria-pressed="false"></button><button type="button" class="btn basvuru-btn" id="d-basvuru" aria-pressed="false"></button>' +
       '<button type="button" class="btn" id="d-takvim">' + svgIkon('calendar', 16) + 'Takvime ekle</button>' + googleTakvimLink(il) +
       '<button type="button" class="btn ana" id="b-gorsel"' + (S.dl || !GOMULU ? '' : ' hidden') + '>' + svgIkon('indir', 16) + (DOSYA_PAYLASIM && !S.dl ? 'Görseli paylaş' : 'Görseli indir') + '</button>' +
       '<button type="button" class="btn" id="b-kopya">' + (METIN_PAYLASIM ? 'İlanı paylaş' : 'Metni kopyala') + '</button>' +
@@ -2133,6 +2145,8 @@ body { background:
     $('#b-gorsel').addEventListener('click', () => gorselIndir(il));
     takipDugmesiGuncelle(il.id);
     $('#d-takip').addEventListener('click', () => { favoriDegistir(il.id); takipDugmesiGuncelle(il.id); akisCiz(); ozetCiz(); listeCiz(); });
+    basvuruDugmesiGuncelle(il.id);
+    $('#d-basvuru').addEventListener('click', () => { basvuruDegistir(il.id); basvuruDugmesiGuncelle(il.id); akisCiz(); ozetCiz(); listeCiz(); });
     $('#d-takvim').addEventListener('click', () => takvimeEkle(il));
     el.querySelectorAll('[data-bicim]').forEach(bt => bt.addEventListener('click', () => { S.posterBicim = bt.dataset.bicim; const st = el.scrollTop; detayCiz(il.id); el.scrollTop = st; }));
     const sp = $('#senin-profil'); if (sp) sp.addEventListener('click', () => { location.hash = 'profil'; });
@@ -2939,13 +2953,13 @@ body { background:
   const HESAP_ANAHTAR = 'kr-hesap-v1';
   const ROBOT_ALANLARI = ['duzey', 'puan', 'siralama', 'puanlar', 'dogum', 'bolum', 'belgeler', 'yds', 'ydsDil', 'esneklik', 'risk', 'temkin', 'ilgi'];
   const TUM_TURLER = ['kpssli', 'kpsssiz'];
-  const bosKova = () => ({ favoriler: {}, kontrol: {} });
+  const bosKova = () => ({ favoriler: {}, kontrol: {}, basvurular: {}, kelimeler: [] });
   function yeniProfil(taban) {
     return Object.assign({
       id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       ad: '', okul: '', mezuniyet: '', il: '', iller: [], cinsiyet: '', turler: TUM_TURLER.slice(),
       duzey: 'lisans', puan: '', siralama: '', puanlar: {}, dogum: '', bolum: '', belgeler: [], yds: '', ydsDil: 'İngilizce',
-      esneklik: 'her', risk: 'dengeli', temkin: true, ilgi: {}, favoriler: {}, kontrol: {}, ekDiplomalar: [], olusturma: Date.now()
+      esneklik: 'her', risk: 'dengeli', temkin: true, ilgi: {}, favoriler: {}, kontrol: {}, basvurular: {}, kelimeler: [], ekDiplomalar: [], olusturma: Date.now()
     }, taban || {});
   }
   function hesapDuzelt(h) {
@@ -3228,7 +3242,57 @@ body { background:
     return e;
   }
   const sanaUygunMu = il => { const e = profilEslesme(il); return !!e && e.seviye !== 'degil' && !e.disaridaTur; };
-  const takipteMi = il => !!kova().favoriler[il.id];
+  // Kelime/kurum takibi: kurum, başlık veya unvanda geçen kelimeler (cihazda saklanır)
+  function kelimeEslesme(il) {
+    const kl = (kova().kelimeler || []); if (!kl.length) return '';
+    const m = katla([il.kurum, il.kurumKisa, il.baslik, il.posterAlt, il.statu, (il.dagilim || []).join(' ')].join(' '));
+    return kl.find(k => k && m.includes(katla(k))) || '';
+  }
+  const basvurduMu = il => !!((kova().basvurular || {})[il.id]);
+  const takipteMi = il => !!kova().favoriler[il.id] || basvurduMu(il) || !!kelimeEslesme(il);
+  function basvuruDegistir(id) {
+    const k = kova(); k.basvurular = Object.assign({}, k.basvurular);
+    if (k.basvurular[id]) { delete k.basvurular[id]; tost('Başvuru işareti kaldırıldı'); }
+    else { k.basvurular[id] = Date.now(); tost('Başvurdum olarak işaretlendi; sınav ve sonuç tarihlerini Takip listesinde hatırlatacağız'); }
+    hesapKaydet(); swDurumYaz();
+  }
+  function basvuruDugmesiGuncelle(id) {
+    const b = $('#d-basvuru'); if (!b) return;
+    const v = !!((kova().basvurular || {})[id]);
+    b.setAttribute('aria-pressed', v);
+    b.innerHTML = svgIkon('onay', 16) + (v ? 'Başvurdum' : 'Başvurdum olarak işaretle');
+  }
+  // Başvurulan ilanın sıradaki adımı (sınav, sonuç vb.)
+  function siradakiAdim(il) {
+    const now = simdi(), bugun = gunNo(now);
+    const ev = (il.takvim || []).map(e => ({ t: new Date(e.tarih), m: e.olay })).filter(e => !isNaN(e.t) && gunNo(e.t) >= bugun).sort((a, c) => a.t - c.t);
+    return ev[0] || null;
+  }
+  function kelimeKutuHtml() {
+    const kl = kova().kelimeler || [];
+    const say = k => S.ilanlar.filter(il => durum(il).kod !== 'bitti' && katla([il.kurum, il.kurumKisa, il.baslik, il.posterAlt, il.statu, (il.dagilim || []).join(' ')].join(' ')).includes(katla(k))).length;
+    return '<section class="kelime-takip" id="kelime-takip" aria-labelledby="kt-b"><div class="kt-ust"><h3 id="kt-b">Kurum ve kelime takibi</h3><p>Örneğin "Gelir İdaresi", "VHKİ" ya da "zabıta" yaz; bu kelimeyi içeren her ilan Takip listene kendiliğinden düşer, yeni çıkınca uyarırız.</p></div>' +
+      '<form class="kt-form" id="kt-form"><input id="kt-giris" type="text" maxlength="40" placeholder="Kurum, unvan veya kelime" aria-label="Takip edilecek kelime"><button type="submit" class="btn ana">Ekle</button></form>' +
+      (kl.length ? '<ul class="kt-cipler">' + kl.map((k, i) => '<li><span>' + esc(k) + ' <b>' + say(k) + '</b></span><button type="button" data-kt-sil="' + i + '" aria-label="' + esc(k) + ' takibini kaldır">✕</button></li>').join('') + '</ul>' : '') +
+      '</section>';
+  }
+  function kelimeOlaylari() {
+    const f = $('#kt-form'); if (!f) return;
+    f.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const v = $('#kt-giris').value.trim().replace(/\s+/g, ' ');
+      if (v.length < 2) { tost('En az 2 harf yaz'); return; }
+      const k = kova(); k.kelimeler = (k.kelimeler || []).slice();
+      if (k.kelimeler.some(x => katla(x) === katla(v))) { tost('Bu kelime zaten takipte'); return; }
+      if (k.kelimeler.length >= 20) { tost('En fazla 20 kelime takip edebilirsin'); return; }
+      k.kelimeler.push(v); hesapKaydet(); swDurumYaz(); tost('"' + v + '" takibe alındı');
+      akisCiz(); ozetCiz(); listeCiz();
+    });
+    document.querySelectorAll('[data-kt-sil]').forEach(b => b.addEventListener('click', () => {
+      const k = kova(); k.kelimeler = (k.kelimeler || []).filter((_, i) => i !== +b.dataset.ktSil);
+      hesapKaydet(); swDurumYaz(); akisCiz(); ozetCiz(); listeCiz();
+    }));
+  }
   function favoriDegistir(id) {
     const k = kova();
     if (k.favoriler[id]) { delete k.favoriler[id]; tost('Takipten çıkarıldı'); }
@@ -3255,6 +3319,8 @@ body { background:
       ipucu.hidden = !goster;
       ipucu.innerHTML = goster ? '<span>Profilinde doğum tarihin yok. Eklersen her ilanın yaş sınırını senin için hesaplarız.</span><a href="#profil" data-dogum-ekle>Doğum tarihini ekle</a>' : '';
     }
+    const eskiKt = $('#kelime-takip'); if (eskiKt) eskiKt.remove();
+    if (a === 'takip') { el.insertAdjacentHTML('afterend', kelimeKutuHtml()); kelimeOlaylari(); }
     canliCiz(); otoDuyuruCiz(); zilCiz();
     el.querySelectorAll('[data-akis]').forEach(b => b.addEventListener('click', () => {
       S.filtre.akis = b.dataset.akis; akisCiz(); listeCiz(); yonlendir();
@@ -3265,7 +3331,18 @@ body { background:
   }
   // Takip edilen ilanların son günü yaklaşıyorsa uyarı şeridi
   function hatirlatmaHtml() {
-    const yakin = S.ilanlar.filter(takipteMi).map(il => ({ il, d: durum(il) })).filter(x => x.d.kod === 'songun' || x.d.kod === 'songunler').sort((a, b) => a.d.kalan - b.d.kalan);
+    let ek = '';
+    const sinav = S.ilanlar.filter(basvurduMu).map(il => ({ il, a: siradakiAdim(il) })).filter(x => x.a && gunNo(x.a.t) - gunNo(simdi()) <= 7).sort((a, c) => a.a.t - c.a.t);
+    if (sinav.length) {
+      const f = x => { const g = gunNo(x.a.t) - gunNo(simdi()); return (x.il.kurumKisa || x.il.kurum) + ': ' + x.a.m + ' (' + (g === 0 ? 'bugün' : g === 1 ? 'yarın' : g + ' gün sonra') + ')'; };
+      ek += '<button type="button" class="hatirlatma-serit basvuru-serit" data-hatirlat-ac="' + esc(sinav[0].il.id) + '">' + svgIkon('calendar', 18) + '<span><b>Başvurduğun ilanda sıradaki adım:</b> ' + esc(sinav.slice(0, 2).map(f).join('; ')) + '</span></button>';
+    }
+    const yeniK = S.ziyaretYeni && S.ziyaretYeni.size ? S.ilanlar.filter(il => S.ziyaretYeni.has(il.id) && kelimeEslesme(il)) : [];
+    if (yeniK.length) ek += '<button type="button" class="hatirlatma-serit kelime-serit" data-hatirlat-ac="' + esc(yeniK[0].id) + '">' + svgIkon('zil', 18) + '<span><b>Takip ettiğin kelimelere uyan ' + yeniK.length + ' yeni ilan:</b> ' + esc(yeniK.slice(0, 3).map(il => (il.kurumKisa || il.kurum) + ' (' + kelimeEslesme(il) + ')').join(', ')) + '</span></button>';
+    return ek + hatirlatmaTakipHtml();
+  }
+  function hatirlatmaTakipHtml() {
+    const yakin = S.ilanlar.filter(il => takipteMi(il) && !basvurduMu(il)).map(il => ({ il, d: durum(il) })).filter(x => x.d.kod === 'songun' || x.d.kod === 'songunler').sort((a, b) => a.d.kalan - b.d.kalan);
     if (!yakin.length) return '';
     const liste = yakin.slice(0, 3).map(x => (x.il.kurumKisa || x.il.kurum) + ' (' + (x.d.kod === 'songun' ? 'bugün' : x.d.kalan + ' gün') + ')').join(', ');
     return '<button type="button" class="hatirlatma-serit" id="hatirlatma">' + svgIkon('saat', 18) + '<span><b>Takip ettiğin ' + yakin.length + ' ilanın son günü yaklaşıyor:</b> ' + esc(liste) + (yakin.length > 3 ? '…' : '') + '</span></button>';
