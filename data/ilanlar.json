@@ -104,7 +104,7 @@
     "aciklama": "İlanda üst yaş sınırı yok; 657 sayılı Kanun'un 48. maddesindeki genel şartlar.",
     "kurallar": []
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Pozisyona göre mühendislik, teknik önlisans ve büro alanları (dağılım ilanda).",
    "sartlar": [
     "Mühendis ve tekniker pozisyonları için seyahate ve arazide çalışmaya elverişli olmak.",
@@ -298,6 +298,11 @@
      "ad": "Resmî Gazete'de yayımlanan ilan",
      "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261205-4-12.pdf"
     }
+   ],
+   "belgeler": [
+    [
+     "ehliyet-b"
+    ]
    ]
   },
   {
@@ -626,6 +631,10 @@
     {
      "e": "Başvuru",
      "d": "4–14 Aralık"
+    },
+    {
+     "e": "Şart",
+     "d": "Doktora veya tezli yüksek lisans + 5 yıl deneyim"
     }
    ],
    "iller": [
@@ -689,7 +698,7 @@
     "aciklama": "657 sayılı Kanun'un 48. maddesindeki genel şartlar; pozisyona özel koşullar kontenjan tablosunda.",
     "kurallar": []
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Ortaöğretim (lise) mezunları; pozisyona özel şartlar kontenjan tablosunda.",
    "sartlar": [
     "Yalnızca bir unvan kodu için başvurulabilir; birden fazla başvuru tümüyle geçersiz sayılır.",
@@ -1323,7 +1332,7 @@
      }
     ]
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "İstatistikçi: fakültelerin ilgili bölümü. VHKİ: bilgisayar, adalet ya da ticaret bölümleri/programları veya en az lise mezunu olup MEB onaylı daktilo/bilgisayar sertifikası.",
    "sartlar": [
     "Yalnız bir kadroya başvurulabilir.",
@@ -1572,7 +1581,7 @@
      }
     ]
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Önlisans: herhangi bir program. Lisans: işletme, iktisat, kamu yönetimi, siyaset bilimi ve kamu yönetimi, maliye; ya da turizm rehberliği, turizm ve otel işletmeciliği, seyahat işletmeciliği, turizm işletmeciliği, İngilizce mütercim ve tercümanlık.",
    "sartlar": [
     "En az B sınıfı sürücü belgesi.",
@@ -1633,6 +1642,10 @@
     {
      "e": "Başvuru",
      "d": "4–8 Ocak, şahsen"
+    },
+    {
+     "e": "Şart",
+     "d": "Boy-kilo şartı"
     }
    ],
    "belgeler": [
@@ -1663,7 +1676,10 @@
      "ad": "Başvuru sayfası",
      "url": "https://www.bursa.bel.tr"
     }
-   ]
+   ],
+   "cinsiyetDuzey": {
+    "onlisans": "erkek"
+   }
   },
   {
    "id": "basyayla-bel-muhendis-1",
@@ -3665,7 +3681,7 @@
     "kurallar": []
    },
    "bolumTags": [
-    "muhendislik",
+    "b:insaat-muh",
     "mimarlik",
     "iibf"
    ],
@@ -3763,7 +3779,7 @@
     "kurallar": []
    },
    "bolumTags": [
-    "muhendislik"
+    "b:harita-muh"
    ],
    "bolumAciklama": "Harita mühendisliği, jeodezi ve fotogrametri mühendisliği ya da geomatik mühendisliği lisans mezunları.",
    "sartlar": [
@@ -3864,7 +3880,7 @@
     "aciklama": "Kadroya göre kılavuzda.",
     "kurallar": []
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Nitelik kodlarına göre.",
    "sartlar": [
     "Tercih kılavuzu 17 Kasım itibarıyla yayımlanmadı.",
@@ -4377,7 +4393,9 @@
     "aciklama": "İlanda ayrı yaş sınırı belirtilmemiş.",
     "kurallar": []
    },
-   "bolumTags": [],
+   "bolumTags": [
+    "b:harita-muh"
+   ],
    "bolumAciklama": "Harita mühendisliği, jeodezi ve fotogrametri mühendisliği veya geomatik mühendisliği.",
    "sartlar": [
     "En az B sınıfı sürücü belgesi."
@@ -4576,7 +4594,7 @@
     "aciklama": "İlanda ayrı yaş sınırı belirtilmemiş.",
     "kurallar": []
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Aranan program ilandaki tabloda.",
    "sartlar": [
     "En az B sınıfı sürücü belgesi."
@@ -4990,7 +5008,7 @@
      }
     ]
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Önlisans: mahalli idareler, mahalli idareler (zabıta), yerel yönetimler, pazarlama, pazarlama ve satış, piyasa araştırmaları ve pazarlama.",
    "sartlar": [
     "Boy: erkek en az 1,67 m, kadın en az 1,60 m; kilo ile boyun 1 metreyi aşan kısmı arasındaki fark ±10 kg'ı geçmemeli. Ölçüm başvuruda belediyede yapılır.",
@@ -5296,7 +5314,7 @@
      }
     ]
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Unvana göre değişir: arşiv uzmanı, avukat, programcı, mühendis, psikolog, tekniker, teknisyen, diğer teknik hizmet personeli (grafiker, istatistikçi vb.), büro personeli ve destek personeli (şoför vb.). Unvan ve il dağılımı ilan eklerinde (Ek-1/a, 1/b, 1/c).",
    "sartlar": [
     "En fazla 30 pozisyon unvanı için tercih yapılabilir (merkez ve/veya taşra).",
@@ -6269,9 +6287,7 @@
      }
     ]
    },
-   "bolumTags": [
-    "saglik"
-   ],
+   "bolumTags": null,
    "bolumAciklama": "Hemşire: lisans düzeyinde hemşirelik. Diyetisyen: beslenme ve diyetetik. Diş protez teknikeri: diş protez önlisans programları. Destek personeli: herhangi bir ortaöğretim (lise) mezunu.",
    "sartlar": [
     "Yalnız bir pozisyona başvurulabilir.",
@@ -6392,7 +6408,7 @@
      }
     ]
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Ortaöğretim kurumlarının Halkla İlişkiler, Halkla İlişkiler ve Organizasyon Hizmetleri veya Kimya Teknolojisi alanlarından mezun olmak.",
    "sartlar": [
     "En az B sınıfı sürücü belgesi.",
@@ -6445,6 +6461,10 @@
     {
      "e": "Başvuru",
      "d": "6–8 Ocak, şahsen"
+    },
+    {
+     "e": "Şart",
+     "d": "Boy-kilo şartı"
     }
    ],
    "belgeler": [
@@ -6584,7 +6604,8 @@
      "ad": "Emniyet Genel Müdürlüğü",
      "url": "https://www.egm.gov.tr"
     }
-   ]
+   ],
+   "bolumSerbest": true
   },
   {
    "id": "iuc-sozlesmeli-59",
@@ -6608,7 +6629,11 @@
      "P94"
     ],
     "yil": "2026 KPSS (B)",
-    "aciklama": "Sınavsız, 2026 KPSS (B) puan sıralamasıyla. Hemşire: P3 en az 70. Teknisyen ve destek personeli: P94 en az 50."
+    "aciklama": "Sınavsız, 2026 KPSS (B) puan sıralamasıyla. Hemşire: P3 en az 70. Teknisyen ve destek personeli: P94 en az 50.",
+    "tabanlar": {
+     "P3": 70,
+     "P94": 50
+    }
    },
    "yas": {
     "aciklama": "Son başvuru tarihi (22 Aralık 2026) itibarıyla 35 yaşını doldurmamış olmak.",
@@ -6620,9 +6645,7 @@
      }
     ]
    },
-   "bolumTags": [
-    "saglik"
-   ],
+   "bolumTags": null,
    "bolumAciklama": "Hemşire: hemşirelik lisans. Teknisyen: meslek liselerinin Makine Teknolojisi alanı, Makine Bakım Onarım dalı. Destek personeli: ortaöğretimin hasta ve yaşlı hizmetleri alanı ve dalları.",
    "sartlar": [
     "Teknisyen ve destek personeli kadroları yalnız erkek adaylara; hemşire kadın ve erkek adaylara açık.",
@@ -6705,7 +6728,10 @@
      "ad": "İlan ve başvuru — Kariyer Kapısı",
      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=30316ddf-e3f1-47a3-8bed-5b994ccd26f4"
     }
-   ]
+   ],
+   "cinsiyetDuzey": {
+    "ortaogretim": "erkek"
+   }
   },
   {
    "id": "zeytinburnu-bld-zabita-30",
@@ -6794,6 +6820,14 @@
     {
      "e": "Başvuru",
      "d": "11–13 Ocak, şahsen"
+    },
+    {
+     "e": "Şart",
+     "d": "Boy-kilo şartı"
+    },
+    {
+     "e": "Belge",
+     "d": "Erkeklerde sürücü belgesi"
     }
    ],
    "iller": [
@@ -6850,7 +6884,9 @@
     "aciklama": "İlanda üst yaş sınırı belirtilmemiş; 657 sayılı Kanun'un 48. maddesindeki genel şartlar aranır.",
     "kurallar": []
    },
-   "bolumTags": [],
+   "bolumTags": [
+    "sehirplan"
+   ],
    "bolumAciklama": "Şehir ve Bölge Planlama lisans programından mezun olmak.",
    "sartlar": [
     "En az B sınıfı sürücü belgesi.",
@@ -6928,6 +6964,11 @@
      "ad": "Basın İlan Kurumu ilan portalı",
      "url": "https://www.ilan.gov.tr"
     }
+   ],
+   "belgeler": [
+    [
+     "ehliyet-b"
+    ]
    ]
   },
   {
@@ -6968,7 +7009,7 @@
    "bolumTags": [
     "iibf",
     "hukuk",
-    "muhendislik"
+    "b:insaat-muh"
    ],
    "bolumAciklama": "1 kadro inşaat mühendisliği; 1 kadro hukuk, iktisat, siyasal bilgiler, işletme veya iktisadi ve idari bilimler fakültesi mezunları.",
    "sartlar": [
@@ -7090,12 +7131,9 @@
     ]
    },
    "bolumTags": [
-    "muhendislik",
-    "veteriner",
-    "istatistik",
-    "matematik",
-    "iibf",
-    "bilisim"
+    "b:ziraat-muh",
+    "b:gida-muh",
+    "b:bilgisayar-muh"
    ],
    "bolumAciklama": "Ziraat mühendisliği (6, P3), gıda mühendisliği (2, P3), veterinerlik (6, P3), istatistik (4, P12), kamu yönetimi/iktisat/maliye/işletme/çalışma ekonomisi/siyaset bilimi (3, P14-P19-P24-P29-P39), matematik (1, P1), bilgisayar mühendisliği (2, P3).",
    "sartlar": [
@@ -7207,7 +7245,12 @@
      "P94"
     ],
     "yil": "2026 KPSS (B)",
-    "aciklama": "Sınavsız, 2026 KPSS (B) puan sıralamasıyla. Psikolog ve mühendis P3 en az 70; büro personeli P3 en az 60; teknikerler P93 en az 60; destek personeli P94 en az 60."
+    "aciklama": "Sınavsız, 2026 KPSS (B) puan sıralamasıyla. Psikolog ve mühendis P3 en az 70; büro personeli P3 en az 60; teknikerler P93 en az 60; destek personeli P94 en az 60.",
+    "tabanlar": {
+     "P3": 60,
+     "P93": 60,
+     "P94": 60
+    }
    },
    "yas": {
     "aciklama": "Mühendis ve tekniker pozisyonlarında son başvuru tarihi (22 Aralık 2026) itibarıyla 35 yaşını doldurmamış olmak; diğer pozisyonlarda yaş sınırı ilan tablosunda belirtilmemiş.",
@@ -7220,12 +7263,7 @@
      }
     ]
    },
-   "bolumTags": [
-    "saglik",
-    "iibf",
-    "psikoloji",
-    "muhendislik"
-   ],
+   "bolumTags": null,
    "bolumAciklama": "Psikolog (klinik psikolog tescili), makine mühendisi, biyomedikal tekniker, ağız ve diş sağlığı / tıbbi laboratuvar / ilk ve acil yardım teknikerleri, kamu yönetimi-iktisat-işletme-maliye-uluslararası ilişkiler mezunu büro personeli, lise mezunu destek personeli (temizlik, kadın).",
    "sartlar": [
     "Önlisans ve büro pozisyonlarında örgün öğretim öğrencisi olmamak (açık öğretim hariç).",
@@ -7276,6 +7314,14 @@
     {
      "e": "Son başvuru",
      "d": "22 Aralık, 13.00"
+    },
+    {
+     "e": "Şart",
+     "d": "Bazı pozisyonlar yalnız erkek veya kadın"
+    },
+    {
+     "e": "Şart",
+     "d": "Bazı P3 pozisyonlarında taban 70"
     }
    ],
    "iller": [
@@ -7343,7 +7389,7 @@
      }
     ]
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Ortaöğretimin Makine Teknolojisi veya Makine ve Tasarım Teknolojisi alanlarından mezun olmak.",
    "sartlar": [
     "Yalnız erkek adaylar.",
@@ -7389,6 +7435,10 @@
     {
      "e": "Son başvuru",
      "d": "22 Aralık, 13.00"
+    },
+    {
+     "e": "Deneyim",
+     "d": "TS2: 2 yıl CNC/freze"
     }
    ],
    "iller": [
@@ -7420,7 +7470,8 @@
      "ad": "İlan ve başvuru — Kariyer Kapısı",
      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=7ea1c008-810a-4f76-bd26-a673d1d7ed4c"
     }
-   ]
+   ],
+   "cinsiyet": "erkek"
   },
   {
    "id": "tcdd-mufettis-yrd-3",
@@ -7562,7 +7613,7 @@
     "aciklama": "Son başvuru tarihi itibarıyla 18 yaşını tamamlamış olmak; üst yaş sınırı belirtilmemiş.",
     "kurallar": []
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Kültür varlıklarını koruma ve onarım, restorasyon ve konservasyon, rölöve-restorasyon, eser koruma, mimari restorasyon gibi önlisans/lisans (Restoratör-2 için yüksek lisans da) programları.",
    "sartlar": [
     "Restoratör-1: koruma-onarım alanında en az 1 yıl belgelenmiş restoratör deneyimi ya da en az iki kazı sezonunda çalışma.",
@@ -7607,6 +7658,10 @@
     {
      "e": "Başvuru",
      "d": "16–30 Aralık"
+    },
+    {
+     "e": "Deneyim",
+     "d": "İlanda deneyim şartı var"
     }
    ],
    "iller": [
@@ -7669,7 +7724,9 @@
      }
     ]
    },
-   "bolumTags": [],
+   "bolumTags": [
+    "spor"
+   ],
    "bolumAciklama": "Antrenörlük eğitimi, beden eğitimi ve spor öğretmenliği, spor yöneticiliği, egzersiz ve spor bilimleri, rekreasyon, engellilerde beden eğitimi ve spor lisans programları.",
    "sartlar": [
     "En az B sınıfı sürücü belgesi.",
@@ -7721,6 +7778,10 @@
     {
      "e": "Başvuru",
      "d": "18–20 Ocak, şahsen"
+    },
+    {
+     "e": "Şart",
+     "d": "Boy-kilo şartı"
     }
    ],
    "iller": [
@@ -7747,6 +7808,11 @@
      "ad": "Basın İlan Kurumu ilan portalı",
      "url": "https://www.ilan.gov.tr"
     }
+   ],
+   "belgeler": [
+    [
+     "ehliyet-b"
+    ]
    ]
   },
   {
@@ -7773,15 +7839,14 @@
      "P94"
     ],
     "yil": "2026 KPSS (B)",
-    "aciklama": "Sınavsız, 2026 KPSS (B) puan sıralamasıyla; tüm pozisyonlarda en az 60 puan. Mühendis P3, tekniker P93, destek personeli P94."
+    "aciklama": "Sınavsız, 2026 KPSS (B) puan sıralamasıyla; tüm pozisyonlarda en az 60 puan. Mühendis P3, tekniker P93, destek personeli P94.",
+    "taban": 60
    },
    "yas": {
     "aciklama": "Son başvuru tarihi itibarıyla 18 yaşını doldurmuş olmak; üst yaş sınırı belirtilmemiş.",
     "kurallar": []
    },
-   "bolumTags": [
-    "muhendislik"
-   ],
+   "bolumTags": null,
    "bolumAciklama": "Mühendis: bilgisayar, yazılım ve ilgili mühendislik lisans programları. Tekniker: makine, mekatronik ve ilgili önlisans. Destek personeli: herhangi bir ortaöğretim.",
    "sartlar": [
     "Örgün öğretim öğrencisi olmamak (açık öğretim hariç).",
@@ -7842,6 +7907,10 @@
     {
      "e": "Yer",
      "d": "Tunceli"
+    },
+    {
+     "e": "Şart",
+     "d": "Bazı pozisyonlar yalnız erkek veya kadın"
     }
    ],
    "iller": [
@@ -7989,7 +8058,9 @@
      "ad": "İlan ve başvuru — Kariyer Kapısı",
      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=821e19f7-68cb-4a86-ab43-808a1aa7ee69"
     }
-   ]
+   ],
+   "cinsiyet": "kadin",
+   "bolumSerbest": true
   },
   {
    "kurum": "Nükleer Düzenleme Kurumu",
@@ -8180,6 +8251,14 @@
     {
      "e": "Yer",
      "d": "İstanbul"
+    },
+    {
+     "e": "Deneyim",
+     "d": "2 yıl şoförlük"
+    },
+    {
+     "e": "Belge",
+     "d": "B/E veya yeni tip D ehliyet"
     }
    ],
    "iller": [
@@ -8214,7 +8293,9 @@
      "ad": "İlan ve başvuru — Kariyer Kapısı",
      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=a2f9194e-d8e2-4525-97a9-452b8e2d2f18"
     }
-   ]
+   ],
+   "cinsiyet": "erkek",
+   "bolumSerbest": true
   },
   {
    "id": "comu-psikolog-2",
@@ -8588,12 +8669,7 @@
     "aciklama": "İlanda alt/üst yaş sınırı belirtilmemiş; 65 yaşını dolduranlar atanamaz.",
     "kurallar": []
    },
-   "bolumTags": [
-    "ziraat",
-    "gida",
-    "veteriner",
-    "muhendislik"
-   ],
+   "bolumTags": null,
    "bolumAciklama": "Pozisyona göre: ziraat, gıda, su ürünleri, balıkçılık teknolojisi ve harita mühendisliği; veterinerlik; kimya; büro, koruma-güvenlik ve destek (şoför, aşçı, temizlik) pozisyonları. Bölüm ve belge şartları özel nitelikler tablosunda.",
    "sartlar": [
     "Yalnız bir il ve öğrenim durumuna göre tek pozisyona başvurulabilir; birden fazla başvuru yapanların hiçbir başvurusu kabul edilmez.",
@@ -8807,7 +8883,7 @@
     "aciklama": "Yaş sınırı ve diğer şartlar başvuru kılavuzunda.",
     "kurallar": []
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "En az lise mezunları Genel Sınıflar ve Piyade/Komando arasında tercih yapar; ilköğretim mezunları yalnızca Piyade/Komando branşına başvurabilir.",
    "sartlar": [
     "Başvuru e-Devlet ile personeltemin.msb.gov.tr üzerinden.",
@@ -8905,7 +8981,7 @@
     "aciklama": "Yaş sınırı ve diğer şartlar başvuru kılavuzunda.",
     "kurallar": []
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Öğrenim şartı başvuru kılavuzunda; duyuruda ayrıca belirtilmemiş.",
    "sartlar": [
     "Başvuru e-Devlet ile personeltemin.msb.gov.tr üzerinden.",
@@ -9003,7 +9079,12 @@
      "P94"
     ],
     "yil": "2026 KPSS (B)",
-    "aciklama": "2026 KPSS (B): lisans pozisyonları P3 en az 70, önlisans P93 en az 70 (koruma-güvenlik II. grup P93 60), ortaöğretim P94 en az 60. Her pozisyon için kontenjanın 3 katı aday sınava çağrılır."
+    "aciklama": "2026 KPSS (B): lisans pozisyonları P3 en az 70, önlisans P93 en az 70 (koruma-güvenlik II. grup P93 60), ortaöğretim P94 en az 60. Her pozisyon için kontenjanın 3 katı aday sınava çağrılır.",
+    "tabanlar": {
+     "P3": 70,
+     "P93": 60,
+     "P94": 60
+    }
    },
    "yas": {
     "aciklama": "Son başvuru tarihi (25 Aralık 2026) itibarıyla 18 yaşını tamamlamış ve 35 yaşını doldurmamış olmak.",
@@ -9015,7 +9096,7 @@
      }
     ]
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Lisans: avukat (ruhsatlı), elektrik ve makine mühendisi, diyetisyen, büro personeli (muhasebe, arşiv). Önlisans: büro personeli (insan kaynakları, büro, muhasebe, halkla ilişkiler, çağrı merkezi, depo). Ortaöğretim: teknisyenler (iklimlendirme, tesisat, marangoz, kaynak, elektrik, bilgisayar vb.), koruma ve güvenlik görevlisi, şoför, temizlik, aşçı. Ayrıntılı bölüm şartları ilan metninde.",
    "dagilim": [
     "Destek personeli (temizlik): 98",
@@ -9058,6 +9139,10 @@
     {
      "e": "Yer",
      "d": "Ankara, İstanbul"
+    },
+    {
+     "e": "Şart",
+     "d": "Önlisans büro pozisyonlarında P93 en az 70"
     }
    ],
    "iller": [
@@ -9125,7 +9210,8 @@
      "P94"
     ],
     "yil": "2026 KPSS (B)",
-    "aciklama": "2026 KPSS (B) P94 puanından en az 70 almış olmak; sıralamaya göre sınava çağrılır."
+    "aciklama": "2026 KPSS (B) P94 puanından en az 70 almış olmak; sıralamaya göre sınava çağrılır.",
+    "taban": 70
    },
    "yas": {
     "aciklama": "29 Aralık 1991 veya sonrasında doğmuş olmak.",
@@ -9237,7 +9323,8 @@
      "P94"
     ],
     "yil": "2026 KPSS (B)",
-    "aciklama": "2026 KPSS (B): psikolog P3 en az 60, destek personeli P94 en az 60; sınavsız, puan sıralamasıyla yerleştirme."
+    "aciklama": "2026 KPSS (B): psikolog P3 en az 60, destek personeli P94 en az 60; sınavsız, puan sıralamasıyla yerleştirme.",
+    "taban": 60
    },
    "yas": {
     "aciklama": "Destek personeli için son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
@@ -9250,7 +9337,7 @@
      }
     ]
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Psikolog: psikoloji lisans + klinik psikoloji yüksek lisansı. Destek personeli: ortaöğretim kurumlarının Hasta ve Yaşlı Hizmetleri alanı mezunu.",
    "dagilim": [
     "Psikolog (P3): 3",
@@ -9290,6 +9377,10 @@
     {
      "e": "Yer",
      "d": "Erzurum"
+    },
+    {
+     "e": "Şart",
+     "d": "Psikolog: klinik psikoloji yüksek lisansı"
     }
    ],
    "iller": [
@@ -9366,7 +9457,7 @@
      }
     ]
    },
-   "bolumTags": [],
+   "bolumTags": null,
    "bolumAciklama": "Pozisyonlar ve öğrenim şartları ilan tablosunda; tablonun başında hastane temizlik hizmetleri için erkek destek personeli (KPSS P94) yer alıyor.",
    "dagilim": [],
    "basvuru": {
@@ -9407,6 +9498,10 @@
     {
      "e": "Yaş",
      "d": "1991 ve sonrası doğumlu"
+    },
+    {
+     "e": "Şart",
+     "d": "Bazı pozisyonlar yalnız erkek veya kadın"
     }
    ],
    "iller": [

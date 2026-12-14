@@ -107,3 +107,12 @@ Bildirim hedefleme: ilan.ogrenim'deki en alt düzeyden yukarısı (ortaogretim�
 - Kapsam: yalnız DAİMİ kadrolar ve aylık net yaklaşık 65 bin TL ve üstü: kamu sürekli (4/D) işçisi, KİT/kamu şirketi personeli, kalkınma ajansı, devlet üniversitesi akademik kadroları. Geçici, mevsimlik, TYP/İUP, belediye şirketi ve vakıf üniversitesi ilanları ALINMAZ.
 - Alanlar: id, kategori (isci|kit|ajans|akademik), kurum, baslik, kadroSayisi, iller, ogrenimMetin, secim, baslangic, bitis (ISO, +03:00), aciklama, kaynakUrl (resmî: İŞKUR e-Şube, Kariyer Kapısı, Resmî Gazete ya da kurum sitesi), eklenme.
 - Her kontrolde: yeni ilanları ekle; bitişi 10 günden eski olanları sil; meta.sonKontrol'ü güncelle.
+
+## Uygunluk verisi kuralları (14 Aralık 2026'dan itibaren — Gazi yaş hatasından sonra)
+Uygulama, veride olmayan şartı göremez ve "uygun" der. Her yeni ilanda:
+- **Yaş:** Metinde yaş ya da doğum tarihi şartı varsa `yas.kurallar` MUTLAKA dolu olmalı (`ogrenim`, `enErken`/`enGec` YYYY-AA-GG). Pozisyona göre değişip girilemiyorsa `"yas": {"metinde": true, ...}` yaz. Tabloyu okuyamadıysan ilanı yayınlama ya da `metinde: true` ile işaretle; asla boş bırakma.
+- **Cinsiyet:** Tek cinsiyetse `"cinsiyet": "erkek"|"kadin"`; öğrenim düzeyine göreyse `"cinsiyetDuzey": {"ortaogretim": "erkek"}`; pozisyona göreyse kisa'ya `{"e":"Şart","d":"Bazı pozisyonlar yalnız erkek/kadın"}`.
+- **KPSS asgari puanı:** `kpss.taban` (tek) ya da `kpss.tabanlar` ({"P3":70,"P94":60}).
+- **Bölüm:** Belirli bölüm varsa `bolumTags` doldur. Bölüm şartı gerçekten yoksa `bolumTags: []` + `"bolumSerbest": true`. Pozisyona göre/tabloda ise `bolumTags: null` (uygulama "Kontrol et" der).
+- **Ehliyet:** `"belgeler": [["ehliyet-b"]]`. Deneyim/boy-kilo/lisansüstü şartı: kisa'ya `Deneyim` / `Şart` satırı.
+- `tools/veri-denetim.mjs` bu kuralların çoğunu HATA olarak yakalar; hata varken yayın yapılmaz.

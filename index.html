@@ -2587,7 +2587,17 @@ body { background:
     const neden = [];
     let seviye = 'uygun';
     if (il.ogrenim && il.ogrenim.length && !il.ogrenim.includes(p.duzey)) return { seviye: 'degil', neden: ['Öğrenim düzeyin bu ilanda yok'] };
+    // Serbest metin: ilanın şart, dağılım ve açıklama satırları (motorun alanlarda göremediği şartları yakalamak için)
+    const serbest = [].concat(il.sartlar || [], il.dagilim || [], il.bolumAciklama || '', (il.kpss || {}).aciklama || '').join(' • ').toLocaleLowerCase('tr');
+    // Cinsiyet: ilan geneli (il.cinsiyet) ya da öğrenim düzeyine göre (il.cinsiyetDuzey)
+    const cins = (il.cinsiyetDuzey && il.cinsiyetDuzey[p.duzey]) || il.cinsiyet || null;
+    if (cins) {
+      const ad = cins === 'erkek' ? 'erkek' : 'kadın';
+      if (p.cinsiyet && p.cinsiyet !== cins) return { seviye: 'degil', neden: ['Bu kadro yalnızca ' + ad + ' adaylara açık'] };
+      if (!p.cinsiyet) { seviye = 'kontrol'; neden.push('Kadro yalnızca ' + ad + ' adaylara açık; cinsiyetini profiline ekle'); }
+    } else if (/(yalnız|yalnızca|sadece)\s+(erkek|kadın)|(erkek|kadın)\s+adaylar(ın)?\s+(başvurabilir|alınacak)/.test(serbest)) { seviye = 'kontrol'; neden.push('Bazı kadrolar yalnızca erkek ya da kadın adaylara açık; ilandan kontrol et'); }
     const kp = il.kpss || {};
+    const tabanK = t => (kp.tabanlar && kp.tabanlar[t] != null) ? kp.tabanlar[t] : (kp.taban != null ? kp.taban : null);
     const pt = PUAN_TURU[p.duzey];
     if (kp.gerekli === true) {
       if (kp.puanTurleri && kp.puanTurleri.length) {
@@ -2596,17 +2606,22 @@ body { background:
         const girilen = uyan.map(t => { if (t === pt) { const h = hamPuan(p, puan); return { t, v: h ? h.v : null, tahmini: !!(h && h.tahmini) }; } return { t, v: puanDegeri(p, t), tahmini: false }; }).filter(x => x.v != null).sort((a, b) => b.v - a.v);
         const enIyi = girilen[0];
         if (!uyan.length) { seviye = 'kontrol'; neden.push('İlan şu puan türlerini istiyor: ' + kp.puanTurleri.slice(0, 6).join(', ')); }
-        else if (enIyi && kp.taban != null) {
-          if (enIyi.v < kp.taban) {
-            if (girilen.length === uyan.length && !enIyi.tahmini) return { seviye: 'degil', neden: [enIyi.t + ' puanın (' + puanYaz(enIyi.v) + ') alt sınırın (' + kp.taban + ') altında'] };
-            if (enIyi.tahmini) { seviye = 'kontrol'; neden.push('Başarı sırana göre tahmini ' + enIyi.t + ' puanın (' + puanYaz(enIyi.v) + ') alt sınırın (' + kp.taban + ') altında; puanını profiline yazarsan kesinleşir'); }
+        else if (enIyi && tabanK(enIyi.t) != null) {
+          const tb = tabanK(enIyi.t);
+          if (enIyi.v < tb) {
+            if (girilen.length === uyan.length && !enIyi.tahmini) return { seviye: 'degil', neden: [enIyi.t + ' puanın (' + puanYaz(enIyi.v) + ') alt sınırın (' + tb + ') altında'] };
+            if (enIyi.tahmini) { seviye = 'kontrol'; neden.push('Başarı sırana göre tahmini ' + enIyi.t + ' puanın (' + puanYaz(enIyi.v) + ') alt sınırın (' + tb + ') altında; puanını profiline yazarsan kesinleşir'); }
             else {
-            seviye = 'kontrol'; neden.push(enIyi.t + ' puanın alt sınırın (' + kp.taban + ') altında; ilan şunları da kabul ediyor: ' + uyan.filter(t => !girilen.some(g => g.t === t)).slice(0, 6).join(', '));
+            seviye = 'kontrol'; neden.push(enIyi.t + ' puanın alt sınırın (' + tb + ') altında; ilan şunları da kabul ediyor: ' + uyan.filter(t => !girilen.some(g => g.t === t)).slice(0, 6).join(', '));
             }
-          } else neden.push(enIyi.t + ' alt sınırı ' + kp.taban + ', ' + (enIyi.tahmini ? 'başarı sırana göre tahmini puanın' : 'puanın') + ' (' + puanYaz(enIyi.v) + ') yetiyor');
-        } else if (enIyi) neden.push('Sıralama ' + enIyi.t + ' puanına göre yapılır');
+          } else neden.push(enIyi.t + ' alt sınırı ' + tb + ', ' + (enIyi.tahmini ? 'başarı sırana göre tahmini puanın' : 'puanın') + ' (' + puanYaz(enIyi.v) + ') yetiyor');
+        } else if (enIyi) {
+          if (/en az\s*\d{2}\b(?!\s*(yıl|gün|ay|cm|kg|yaş|saat))|asgari[^.•]{0,25}\d{2}/.test(serbest)) { seviye = 'kontrol'; neden.push('İlanda asgari ' + enIyi.t + ' puanı var; kendi puanınla ilandan kontrol et'); }
+          else neden.push('Sıralama ' + enIyi.t + ' puanına göre yapılır');
+        }
         else if (uyan.includes(pt)) {
-          if (kp.taban != null) { seviye = 'kontrol'; neden.push('Alt sınır ' + pt + ' ' + kp.taban + '; puanını profiline yaz'); }
+          if (tabanK(pt) != null) { seviye = 'kontrol'; neden.push('Alt sınır ' + pt + ' ' + tabanK(pt) + '; puanını profiline yaz'); }
+          else if (/en az\s*\d{2}\b(?!\s*(yıl|gün|ay|cm|kg|yaş|saat))|asgari[^.•]{0,25}\d{2}/.test(serbest)) { seviye = 'kontrol'; neden.push('İlanda asgari puan şartı var; ilandan kontrol et'); }
           else neden.push('Sıralama ' + pt + ' puanına göre yapılır');
         } else { seviye = 'kontrol'; neden.push('İlan ' + (kp.aGrubu ? 'A grubu ' : '') + 'puan türü istiyor: ' + uyan.slice(0, 6).join(', ') + (uyan.length > 6 ? '…' : '')); }
       } else { seviye = 'kontrol'; neden.push('Puan türü ilan metninde'); }
@@ -2619,6 +2634,7 @@ body { background:
     // İlan etiketleri bölüm grubunu (iibf, muhendislik…) ya da tek bir bölümü ("b:isletme") gösterebilir
     const etiket = bolumEtiketleri(p).concat(p.bolum ? ['b:' + p.bolum] : []);
     if (il.bolumTags == null) { seviye = 'kontrol'; neden.push('Bölüm şartını ilandan kontrol et'); }
+    else if (!il.bolumTags.length && !il.bolumSerbest && !/herhangi|her bölüm|tüm bölüm|bütün bölüm|bölüm şartı (yok|aranmaz)|bölüm ayrımı|fark etmez/.test((il.bolumAciklama || '').toLocaleLowerCase('tr')) && il.bolumAciklama) { seviye = 'kontrol'; neden.push('Bölüm şartı: ' + il.bolumAciklama.slice(0, 160)); }
     else if (il.bolumTags.length && !il.bolumTags.some(t => etiket.includes(t))) {
       if (/^diger/.test(p.bolum || '')) { seviye = 'kontrol'; neden.push('Bölümün listemizde yok; ilandaki bölümleri kontrol et'); }
       else return { seviye: 'degil', neden: ['Bölümün ilanda sayılmıyor'] };
@@ -2645,8 +2661,13 @@ body { background:
     (il.kisa || []).forEach(k => {
       if (k.e === 'Belge' && belgeTamam === true) return;
       if (k.e === 'Dil' && dilTamam !== null) return;
-      if (['Deneyim', 'Belge', 'İkamet', 'Dil', 'Şart'].includes(k.e)) { seviye = 'kontrol'; neden.push(k.e + ': ' + k.d); }
+      if (['Deneyim', 'Belge', 'İkamet', 'Dil', 'Şart', 'Ehliyet', 'Tecrübe', 'Sertifika', 'Boy', 'Askerlik', 'Cinsiyet'].includes(k.e)) { seviye = 'kontrol'; neden.push(k.e + ': ' + k.d); }
     });
+    const kisaVar = e => (il.kisa || []).some(k => k.e === e);
+    if (belgeTamam === null && !kisaVar('Belge') && !kisaVar('Ehliyet') && /ehliyet|sürücü belgesi/.test(serbest)) { seviye = 'kontrol'; neden.push('Sürücü belgesi şartı var; ilandan kontrol et'); }
+    if (!kisaVar('Deneyim') && !kisaVar('Tecrübe') && /deneyim|tecrübe|hizmet süresi|en az \d+ yıl/.test(serbest)) { seviye = 'kontrol'; neden.push('Deneyim şartı var; ilandan kontrol et'); }
+    if (!kisaVar('Şart') && !kisaVar('Boy') && /boy(u|unun)?\s|\d{3}\s*cm|boy-kilo|boy ve kilo/.test(serbest)) { seviye = 'kontrol'; neden.push('Boy-kilo şartı var; ilandan kontrol et'); }
+    if (/yüksek lisans|doktora/.test(serbest) && !(il.ogrenim || []).some(o => /yuksek|doktora/.test(o))) { seviye = 'kontrol'; neden.push('Bazı kadrolarda lisansüstü (yüksek lisans/doktora) şartı var; ilandan kontrol et'); }
     return { seviye, neden, d };
   }
   function riskEtiketi(taban, puan) {
@@ -2708,6 +2729,7 @@ body { background:
     const yas = dogum ? yasHesapla(dogum) : null;
     const senYas = yas != null ? ' Şu an ' + yas + ' yaşındasın.' : '';
     const kr = kurallar.find(k => k.ogrenim === (p && p.duzey)) || kurallar.find(k => k.ogrenim === '*') || null;
+    if (kr && !kr.enErken && !kr.enGec) return { durum: 'metinde', kisa: 'Yaş şartı ilanda', metin: 'Yaş şartını ilandan kontrol et: ' + (kr.metin || aciklama) + senYas };
     if (kr) {
       const sinir = kr.metin || (kr.enErken && kr.enGec ? tarihUzun(kr.enErken) + ' ile ' + tarihUzun(kr.enGec) + ' arasında doğanlar'
         : kr.enErken ? tarihUzun(kr.enErken) + ' ve sonrasında doğanlar' : tarihUzun(kr.enGec) + ' ve öncesinde doğanlar');
@@ -2723,7 +2745,8 @@ body { background:
       return { durum: 'uygun', kisa: 'Yaşın uygun', metin: 'Yaşın uygun: ' + kapsam + sinir + ' başvurabilir, sen ' + dogYazi + ' doğumlusun.' + senYas };
     }
     const t = aciklama.toLocaleLowerCase('tr');
-    const sayilar = (t.match(/\d+\s*yaş/g) || []).map(x => parseInt(x, 10)).filter(n => n > 18);
+    if (!t && !kurallar.length && !il.yasSinirYok) return { durum: 'metinde', kisa: 'Yaş şartı bilinmiyor', metin: 'Yaş şartı girilmemiş; ilandan kontrol et.' + senYas };
+    const sayilar = (t.match(/\d+\s*'?\s*[a-zçğıöşü]{0,3}\s*yaş/g) || []).map(x => parseInt(x, 10)).filter(n => n > 18);
     if (sayilar.length || /kılavuz|ekinde|tablo|kadroya göre|unvana göre|pozisyona göre|doğmuş|doğumlu/.test(t) || (t && !/yok|belirtilmemiş|18 yaş/.test(t) && !/^657 sayılı kanun'un 48\. maddesindeki genel şartlar\.?$/.test(t.trim()))) return { durum: 'metinde', kisa: 'Yaş şartı ilanda', metin: 'Yaş şartını ilandan kontrol et: ' + aciklama + senYas };
     return { durum: 'yok', kisa: 'Yaş sınırı yok', metin: (/yok|belirtilmemiş/.test(t) || !t ? 'İlanda üst yaş sınırı yok.' : 'İlanda ayrıca yaş sınırı belirtilmemiş.') + (/18 yaş/.test(t) ? ' 18 yaşını doldurmuş olmak yeterli.' : '') };
   }
@@ -3230,8 +3253,6 @@ body { background:
     });
     if (e) {
       e = Object.assign({}, e, { neden: e.neden.slice() });
-      if (il.cinsiyet && ap.cinsiyet && il.cinsiyet !== ap.cinsiyet) e = { seviye: 'degil', neden: ['Kadro yalnızca ' + (il.cinsiyet === 'erkek' ? 'erkek' : 'kadın') + ' adaylara açık'], d: e.d };
-      else if (il.cinsiyet && !ap.cinsiyet && e.seviye === 'uygun') { e.seviye = 'kontrol'; e.neden.push('Kadro yalnızca ' + (il.cinsiyet === 'erkek' ? 'erkek' : 'kadın') + ' adaylara açık'); }
       if (e.seviye !== 'degil' && ap.turler && ap.turler.length && !ap.turler.includes(il.tur)) e.disaridaTur = true;
       const iller = il.iller || [];
       if (e.seviye !== 'degil' && ap.iller && ap.iller.length && iller.length && !iller.includes('*') && !iller.some(x => ap.iller.includes(x))) {
