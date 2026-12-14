@@ -9357,8 +9357,14 @@
     "aciklama": "Pozisyona göre 2026 KPSS (B) puan türü; sınavsız, puan sıralamasıyla yerleştirme."
    },
    "yas": {
-    "aciklama": "Yaş şartı pozisyona göre ilan tablosunda.",
-    "kurallar": []
+    "aciklama": "İlan tablosundaki pozisyonlarda 01.01.1991 ve sonrasında doğmuş olma şartı aranıyor; başvurmadan önce kendi pozisyonunun satırını resmî metinden kontrol et.",
+    "kurallar": [
+     {
+      "ogrenim": "*",
+      "enErken": "1991-01-01",
+      "metin": "01.01.1991 ve sonrasında doğmuş olmak"
+     }
+    ]
    },
    "bolumTags": [],
    "bolumAciklama": "Pozisyonlar ve öğrenim şartları ilan tablosunda; tablonun başında hastane temizlik hizmetleri için erkek destek personeli (KPSS P94) yer alıyor.",
@@ -9397,6 +9403,10 @@
     {
      "e": "Yer",
      "d": "Ankara"
+    },
+    {
+     "e": "Yaş",
+     "d": "1991 ve sonrası doğumlu"
     }
    ],
    "iller": [
@@ -9431,7 +9441,8 @@
    "sartlar": [
     "Yalnızca bir pozisyona başvurulabilir; birden fazla başvuru tümünü geçersiz kılar.",
     "Vardiyalı, 24 saat esasına göre çalışmaya engel durumu olmamak."
-   ]
+   ],
+   "guncelleme": "2026-12-14: yaş şartı eklendi (01.01.1991 ve sonrası doğumlu)"
   }
  ]
 }

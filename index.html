@@ -2724,7 +2724,7 @@ body { background:
     }
     const t = aciklama.toLocaleLowerCase('tr');
     const sayilar = (t.match(/\d+\s*yaş/g) || []).map(x => parseInt(x, 10)).filter(n => n > 18);
-    if (sayilar.length || /kılavuz|ekinde|kadroya göre|unvana göre/.test(t)) return { durum: 'metinde', kisa: 'Yaş şartı ilanda', metin: 'Yaş şartını ilandan kontrol et: ' + aciklama + senYas };
+    if (sayilar.length || /kılavuz|ekinde|tablo|kadroya göre|unvana göre|pozisyona göre|doğmuş|doğumlu/.test(t) || (t && !/yok|belirtilmemiş|18 yaş/.test(t) && !/^657 sayılı kanun'un 48\. maddesindeki genel şartlar\.?$/.test(t.trim()))) return { durum: 'metinde', kisa: 'Yaş şartı ilanda', metin: 'Yaş şartını ilandan kontrol et: ' + aciklama + senYas };
     return { durum: 'yok', kisa: 'Yaş sınırı yok', metin: (/yok|belirtilmemiş/.test(t) || !t ? 'İlanda üst yaş sınırı yok.' : 'İlanda ayrıca yaş sınırı belirtilmemiş.') + (/18 yaş/.test(t) ? ' 18 yaşını doldurmuş olmak yeterli.' : '') };
   }
   function robotCiz() {
