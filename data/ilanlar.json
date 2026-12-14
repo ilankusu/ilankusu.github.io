@@ -98,7 +98,8 @@
      "P93"
     ],
     "yil": "2026 KPSS (B)",
-    "aciklama": "Lisans pozisyonları 2026 KPSS Lisans P3, önlisans pozisyonları 2026 KPSS Önlisans P93 puan sırasıyla; sınavsız yerleştirme. Adaylar yalnızca girdikleri öğrenim düzeyindeki pozisyonlara başvurabilir."
+    "aciklama": "Lisans pozisyonları 2026 KPSS Lisans P3, önlisans pozisyonları 2026 KPSS Önlisans P93 puan sırasıyla; sınavsız yerleştirme. Adaylar yalnızca girdikleri öğrenim düzeyindeki pozisyonlara başvurabilir.",
+    "taban": 70
    },
    "yas": {
     "aciklama": "İlanda üst yaş sınırı yok; 657 sayılı Kanun'un 48. maddesindeki genel şartlar.",
@@ -150,6 +151,10 @@
     {
      "e": "Son başvuru",
      "d": "17 Aralık"
+    },
+    {
+     "e": "Belge",
+     "d": "İnşaat teknikeri: B ehliyet; büro: MEB onaylı bilgisayar sertifikası"
     }
    ],
    "iller": [
@@ -170,7 +175,7 @@
       "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-8.pdf"
      }
     ],
-    "kontrol": "2026-12-03"
+    "kontrol": "2026-12-14"
    },
    "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=8b27a0d4-9c23-4999-92f2-90964dfa52f2",
    "kaynaklar": [
@@ -692,7 +697,8 @@
      "P94"
     ],
     "yil": "2026 KPSS (B)",
-    "aciklama": "2026 KPSS (B) grubu puan sıralamasıyla, sınavsız yerleştirme. Puan türü ve taban şartı pozisyona göre kontenjan tablosunda."
+    "aciklama": "2026 KPSS (B) grubu puan sıralamasıyla, sınavsız yerleştirme. Puan türü ve taban şartı pozisyona göre kontenjan tablosunda.",
+    "taban": 60
    },
    "yas": {
     "aciklama": "657 sayılı Kanun'un 48. maddesindeki genel şartlar; pozisyona özel koşullar kontenjan tablosunda.",
@@ -747,6 +753,14 @@
     {
      "e": "Son başvuru",
      "d": "15 Aralık, 13.00"
+    },
+    {
+     "e": "Şart",
+     "d": "Pozisyona göre yalnız erkek veya kadın"
+    },
+    {
+     "e": "Deneyim",
+     "d": "Temizlik 3 ay / badana-boya 6 ay mesleki tecrübe (SGK dökümüyle)"
     }
    ],
    "iller": [
@@ -767,7 +781,7 @@
       "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/bandirma-kontenjandagilimi-251126.pdf"
      }
     ],
-    "kontrol": "2026-11-30"
+    "kontrol": "2026-12-14"
    },
    "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6",
    "kaynaklar": [
@@ -1404,7 +1418,7 @@
       "url": "https://www.hsk.gov.tr"
      }
     ],
-    "kontrol": "2026-11-29"
+    "kontrol": "2026-12-14"
    },
    "resmiLink": "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f",
    "kaynaklar": [
@@ -4594,8 +4608,8 @@
     "aciklama": "İlanda ayrı yaş sınırı belirtilmemiş.",
     "kurallar": []
    },
-   "bolumTags": null,
-   "bolumAciklama": "Aranan program ilandaki tabloda.",
+   "bolumTags": [],
+   "bolumAciklama": "Herhangi bir önlisans programından mezun olmak.",
    "sartlar": [
     "En az B sınıfı sürücü belgesi."
    ],
@@ -4659,8 +4673,9 @@
     "yayin": "Resmî Gazete",
     "tarih": "2026-11-08",
     "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261108-4-8.pdf",
-    "kontrol": "2026-11-23"
-   }
+    "kontrol": "2026-12-14"
+   },
+   "bolumSerbest": true
   },
   {
    "id": "ankara-bb-mufettis-5",
@@ -5305,12 +5320,12 @@
     "aciklama": "Lisans KPSSP3, önlisans KPSSP93, ortaöğretim KPSSP94 puan türünden en az 60. Her pozisyon için puan sırasına göre 4 katı aday sözlü sınava çağrılır."
    },
    "yas": {
-    "aciklama": "Son başvuru tarihinde (11 Aralık 2026) 18 yaşını doldurmuş olmak.",
+    "aciklama": "Son başvuru tarihinde (uzatmayla 18 Aralık 2026) 18 yaşını doldurmuş olmak.",
     "kurallar": [
      {
       "ogrenim": "*",
-      "enGec": "2008-12-11",
-      "metin": "son başvuru gününde (11 Aralık 2026) 18 yaşını doldurmuş olanlar"
+      "enGec": "2008-12-18",
+      "metin": "son başvuru gününde (18 Aralık 2026) 18 yaşını doldurmuş olanlar"
      }
     ]
    },
@@ -5362,7 +5377,7 @@
     "tarih": "2026-11-23",
     "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261123-4-1.pdf",
     "basvuruUrl": "https://www.icisleri.gov.tr",
-    "kontrol": "2026-11-23",
+    "kontrol": "2026-12-14",
     "ekler": [
      {
       "ad": "Kariyer Kapısı ilanı (ILN00003006)",
@@ -7341,7 +7356,7 @@
       "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=c77b691f-b201-4bca-885b-a8fc19ce6b6e"
      }
     ],
-    "kontrol": "2026-12-08"
+    "kontrol": "2026-12-14"
    },
    "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-9.pdf",
    "kaynaklar": [
@@ -7934,7 +7949,7 @@
       "url": "https://www.munzur.edu.tr"
      }
     ],
-    "kontrol": "2026-12-10"
+    "kontrol": "2026-12-14"
    },
    "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-11.pdf",
    "kaynaklar": [
@@ -8719,6 +8734,10 @@
     {
      "e": "Yer",
      "d": "Birçok ilde taşra"
+    },
+    {
+     "e": "Şart",
+     "d": "Bazı pozisyonlarda yabancı dil veya geçerli özel güvenlik kimlik kartı"
     }
    ],
    "iller": [
@@ -8733,7 +8752,7 @@
     "metinUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d",
     "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d",
     "ilanNo": "ILN00003083",
-    "kontrol": "2026-12-11",
+    "kontrol": "2026-12-14",
     "ekler": [
      {
       "ad": "Kontenjan dağılımı (PDF)",
@@ -9166,7 +9185,8 @@
       "ad": "Pozisyon dağılım tablosu (Kariyer Kapısı)",
       "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/071226-SGB-tablo1.pdf"
      }
-    ]
+    ],
+    "kontrol": "2026-12-14"
    },
    "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-1.pdf",
    "kaynaklar": [
