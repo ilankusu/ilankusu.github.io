@@ -1,6 +1,6 @@
 {
  "meta": {
-  "sonKontrol": "2026-12-13T21:05:00+03:00",
+  "sonKontrol": "2026-12-14T09:20:00+03:00",
   "sonrakiKontrol": "2026-12-08T17:00:00+03:00",
   "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
   "kaynaklar": [
@@ -8978,6 +8978,460 @@
    ],
    "resmiLink": "https://personeltemin.msb.gov.tr/AnaSayfa/DuyuruDetay/?id=1847e026-a92e-4416-b30b-ef1e8e20a6ba",
    "yerNot": "Kara Kuvvetleri Komutanlığı birlikleri."
+  },
+  {
+   "id": "siber-guvenlik-sozlesmeli-255",
+   "kurum": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
+   "kurumKisa": "Siber Güvenlik Bşk.",
+   "kurumTuru": "Cumhurbaşkanlığı",
+   "ikon": "shield",
+   "baslik": "Sözleşmeli personel (avukat, mühendis, büro, teknisyen, koruma-güvenlik, destek)",
+   "kadroSayisi": 255,
+   "posterAlt": "sözleşmeli personel",
+   "tur": "kpssli",
+   "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+   "ogrenim": [
+    "ortaogretim",
+    "onlisans",
+    "lisans"
+   ],
+   "kpss": {
+    "gerekli": true,
+    "puanTurleri": [
+     "P3",
+     "P93",
+     "P94"
+    ],
+    "yil": "2026 KPSS (B)",
+    "aciklama": "2026 KPSS (B): lisans pozisyonları P3 en az 70, önlisans P93 en az 70 (koruma-güvenlik II. grup P93 60), ortaöğretim P94 en az 60. Her pozisyon için kontenjanın 3 katı aday sınava çağrılır."
+   },
+   "yas": {
+    "aciklama": "Son başvuru tarihi (25 Aralık 2026) itibarıyla 18 yaşını tamamlamış ve 35 yaşını doldurmamış olmak.",
+    "kurallar": [
+     {
+      "ogrenim": "*",
+      "enErken": "1991-12-26",
+      "metin": "35 yaşını doldurmamış olmak"
+     }
+    ]
+   },
+   "bolumTags": [],
+   "bolumAciklama": "Lisans: avukat (ruhsatlı), elektrik ve makine mühendisi, diyetisyen, büro personeli (muhasebe, arşiv). Önlisans: büro personeli (insan kaynakları, büro, muhasebe, halkla ilişkiler, çağrı merkezi, depo). Ortaöğretim: teknisyenler (iklimlendirme, tesisat, marangoz, kaynak, elektrik, bilgisayar vb.), koruma ve güvenlik görevlisi, şoför, temizlik, aşçı. Ayrıntılı bölüm şartları ilan metninde.",
+   "dagilim": [
+    "Destek personeli (temizlik): 98",
+    "Koruma ve güvenlik görevlisi (I–IV. grup): 60",
+    "Destek personeli (şoför): 20",
+    "Büro personeli ve teknisyenler: diğer kadrolar",
+    "Toplam: 255 (251 Ankara merkez, 4 İstanbul İl Temsilciliği)"
+   ],
+   "basvuru": {
+    "baslangic": "2026-12-14T00:00:00+03:00",
+    "bitis": "2026-12-25T23:59:00+03:00",
+    "yontem": "Kariyer Kapısı veya e-Devlet üzerinden; posta ya da şahsen başvuru kabul edilmez.",
+    "adres": "kariyerkapisi.gov.tr",
+    "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=54ca1398-d1f3-4153-b224-432afdb2fbfc"
+   },
+   "secim": "KPSS sıralamasıyla çağrılan adaylara Ankara'da sözlü sınav; koruma-güvenlik, şoför ve aşçı için ayrıca uygulamalı sınav. Başarı için en az 70 puan.",
+   "takvim": [
+    {
+     "tarih": "2026-12-14T00:00:00+03:00",
+     "olay": "Başvuru başladı"
+    },
+    {
+     "tarih": "2026-12-25T23:59:00+03:00",
+     "olay": "Son başvuru"
+    }
+   ],
+   "kisa": [
+    {
+     "e": "Öğrenim",
+     "d": "Lise, önlisans, lisans"
+    },
+    {
+     "e": "KPSS",
+     "d": "2026 P3/P93/P94"
+    },
+    {
+     "e": "Sınav",
+     "d": "Sözlü (bazılarına uygulamalı)"
+    },
+    {
+     "e": "Yer",
+     "d": "Ankara, İstanbul"
+    }
+   ],
+   "iller": [
+    "Ankara",
+    "İstanbul"
+   ],
+   "yerNot": "251 kadro Ankara merkez teşkilatı, 4 kadro İstanbul İl Temsilciliği.",
+   "eklenme": "2026-12-14",
+   "resmi": {
+    "baslik": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığından: Sözleşmeli (4/B) Personel Alım İlanı",
+    "yayin": "Resmî Gazete",
+    "tarih": "2026-12-14",
+    "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-1.pdf",
+    "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=54ca1398-d1f3-4153-b224-432afdb2fbfc",
+    "ekler": [
+     {
+      "ad": "Başvuru — Kariyer Kapısı",
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=54ca1398-d1f3-4153-b224-432afdb2fbfc"
+     },
+     {
+      "ad": "Pozisyon dağılım tablosu (Kariyer Kapısı)",
+      "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/071226-SGB-tablo1.pdf"
+     }
+    ]
+   },
+   "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-1.pdf",
+   "kaynaklar": [
+    {
+     "ad": "Resmî Gazete ilanı (PDF, 14 Aralık 2026)",
+     "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-1.pdf"
+    },
+    {
+     "ad": "İlan ve başvuru — Kariyer Kapısı",
+     "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=54ca1398-d1f3-4153-b224-432afdb2fbfc"
+    },
+    {
+     "ad": "Pozisyon dağılım tablosu (Kariyer Kapısı)",
+     "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/071226-SGB-tablo1.pdf"
+    }
+   ],
+   "sartlar": [
+    "Yalnızca bir pozisyona başvurulabilir.",
+    "Vardiyalı, 24 saat esasına göre çalışmaya engel durumu olmamak.",
+    "Koruma ve güvenlik görevlisi adayları geçerli silahlı özel güvenlik kimlik kartı ve devlet hastanesinden sağlık kurulu raporunu başvuruda yüklemeli.",
+    "Güvenlik soruşturması ve arşiv araştırması olumlu olmalı."
+   ]
+  },
+  {
+   "id": "ogm-koruma-guvenlik-76",
+   "kurum": "Tarım ve Orman Bakanlığı — Orman Genel Müdürlüğü",
+   "kurumKisa": "Orman GM",
+   "kurumTuru": "Genel Müdürlük",
+   "ikon": "tree",
+   "baslik": "Sözleşmeli koruma ve güvenlik görevlisi (silahlı)",
+   "kadroSayisi": 76,
+   "posterAlt": "koruma ve güvenlik görevlisi",
+   "tur": "kpssli",
+   "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "kpss": {
+    "gerekli": true,
+    "puanTurleri": [
+     "P94"
+    ],
+    "yil": "2026 KPSS (B)",
+    "aciklama": "2026 KPSS (B) P94 puanından en az 70 almış olmak; sıralamaya göre sınava çağrılır."
+   },
+   "yas": {
+    "aciklama": "29 Aralık 1991 veya sonrasında doğmuş olmak.",
+    "kurallar": [
+     {
+      "ogrenim": "*",
+      "enErken": "1991-12-29",
+      "metin": "29.12.1991 veya sonrası doğumlu olmak"
+     }
+    ]
+   },
+   "bolumTags": [],
+   "bolumAciklama": "Lise veya dengi herhangi bir alandan mezun olmak; önlisans/lisans mezunu olmamak ve örgün yükseköğretim kaydı bulunmamak. Geçerli silahlı özel güvenlik görevlisi kimlik kartı gerekir.",
+   "dagilim": [
+    "Erkek: 70",
+    "Kadın: 6"
+   ],
+   "basvuru": {
+    "baslangic": "2026-12-14T00:00:00+03:00",
+    "bitis": "2026-12-28T23:59:00+03:00",
+    "yontem": "Kariyer Kapısı veya e-Devlet üzerinden; posta ya da şahsen başvuru kabul edilmez.",
+    "adres": "kariyerkapisi.gov.tr",
+    "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+   },
+   "secim": "KPSS P94 sıralamasıyla çağrılan adaylara yazılı ve/veya sözlü sınav.",
+   "takvim": [
+    {
+     "tarih": "2026-12-14T00:00:00+03:00",
+     "olay": "Başvuru başladı"
+    },
+    {
+     "tarih": "2026-12-28T23:59:00+03:00",
+     "olay": "Son başvuru"
+    }
+   ],
+   "kisa": [
+    {
+     "e": "Öğrenim",
+     "d": "Lise"
+    },
+    {
+     "e": "KPSS",
+     "d": "2026 P94 (en az 70)"
+    },
+    {
+     "e": "Şart",
+     "d": "Silahlı ÖGG kartı"
+    },
+    {
+     "e": "Yer",
+     "d": "Ankara"
+    }
+   ],
+   "iller": [
+    "Ankara"
+   ],
+   "yerNot": "Kadroların tamamı Ankara'da.",
+   "eklenme": "2026-12-14",
+   "resmi": {
+    "baslik": "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden: 2026 Yılı 76 Adet Sözleşmeli Koruma ve Güvenlik Görevlisi Alım İlanı",
+    "yayin": "Resmî Gazete",
+    "tarih": "2026-12-14",
+    "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-4.pdf",
+    "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+    "ekler": [
+     {
+      "ad": "Başvuru — Kariyer Kapısı",
+      "url": "https://kariyerkapisi.gov.tr/isealim"
+     }
+    ]
+   },
+   "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-4.pdf",
+   "kaynaklar": [
+    {
+     "ad": "Resmî Gazete ilanı (PDF, 14 Aralık 2026)",
+     "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-4.pdf"
+    },
+    {
+     "ad": "İlan ve başvuru — Kariyer Kapısı",
+     "url": "https://kariyerkapisi.gov.tr/isealim"
+    }
+   ],
+   "sartlar": [
+    "Boy: erkeklerde en az 170 cm, kadınlarda en az 160 cm; kilo, boyun son iki hanesinden en fazla 20 fazla veya 20 eksik olmalı.",
+    "Sağlık kurulu raporu istenir.",
+    "Son başvuru tarihi itibarıyla geçerliliği süren silahlı özel güvenlik görevlisi kimlik kartı.",
+    "Kadın ve erkek adaylar yalnızca kendi kontenjanına başvurabilir."
+   ]
+  },
+  {
+   "id": "ataturk-uni-sozlesmeli-5",
+   "kurum": "Atatürk Üniversitesi",
+   "kurumKisa": "Atatürk Üni.",
+   "kurumTuru": "Üniversite",
+   "ikon": "building",
+   "baslik": "Sözleşmeli psikolog ve destek personeli (hastane)",
+   "kadroSayisi": 5,
+   "posterAlt": "sözleşmeli personel",
+   "tur": "kpssli",
+   "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+   "ogrenim": [
+    "ortaogretim",
+    "lisans"
+   ],
+   "kpss": {
+    "gerekli": true,
+    "puanTurleri": [
+     "P3",
+     "P94"
+    ],
+    "yil": "2026 KPSS (B)",
+    "aciklama": "2026 KPSS (B): psikolog P3 en az 60, destek personeli P94 en az 60; sınavsız, puan sıralamasıyla yerleştirme."
+   },
+   "yas": {
+    "aciklama": "Destek personeli için son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
+    "kurallar": [
+     {
+      "ogrenim": "ortaogretim",
+      "enErken": "1991-12-29",
+      "metin": "35 yaşını doldurmamış olmak",
+      "kapsam": "Destek personeli"
+     }
+    ]
+   },
+   "bolumTags": [],
+   "bolumAciklama": "Psikolog: psikoloji lisans + klinik psikoloji yüksek lisansı. Destek personeli: ortaöğretim kurumlarının Hasta ve Yaşlı Hizmetleri alanı mezunu.",
+   "dagilim": [
+    "Psikolog (P3): 3",
+    "Destek personeli — hasta ve yaşlı hizmetleri (P94): 2"
+   ],
+   "basvuru": {
+    "baslangic": "2026-12-14T09:00:00+03:00",
+    "bitis": "2026-12-28T13:00:00+03:00",
+    "yontem": "Kariyer Kapısı veya e-Devlet üzerinden; posta ya da şahsen başvuru kabul edilmez.",
+    "adres": "kariyerkapisi.gov.tr",
+    "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=6c29ceff-ac22-42b4-8f81-d71c4cea21d4"
+   },
+   "secim": "Sınavsız; KPSS puan sıralamasıyla yerleştirme.",
+   "takvim": [
+    {
+     "tarih": "2026-12-14T09:00:00+03:00",
+     "olay": "Başvuru başladı"
+    },
+    {
+     "tarih": "2026-12-28T13:00:00+03:00",
+     "olay": "Son başvuru (saat 13.00)"
+    }
+   ],
+   "kisa": [
+    {
+     "e": "Öğrenim",
+     "d": "Lise, lisans"
+    },
+    {
+     "e": "KPSS",
+     "d": "2026 P3/P94"
+    },
+    {
+     "e": "Sınav",
+     "d": "Yok"
+    },
+    {
+     "e": "Yer",
+     "d": "Erzurum"
+    }
+   ],
+   "iller": [
+    "Erzurum"
+   ],
+   "yerNot": "Sağlık Araştırma ve Uygulama Merkezi (hastane).",
+   "eklenme": "2026-12-14",
+   "resmi": {
+    "baslik": "Atatürk Üniversitesi Rektörlüğünden: Sözleşmeli Personel Alım İlanı",
+    "yayin": "Resmî Gazete",
+    "tarih": "2026-12-14",
+    "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-7.pdf",
+    "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=6c29ceff-ac22-42b4-8f81-d71c4cea21d4",
+    "ekler": [
+     {
+      "ad": "Başvuru — Kariyer Kapısı",
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6c29ceff-ac22-42b4-8f81-d71c4cea21d4"
+     },
+     {
+      "ad": "Pozisyon tablosu (Kariyer Kapısı)",
+      "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/atauni-101226.pdf"
+     }
+    ]
+   },
+   "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-7.pdf",
+   "kaynaklar": [
+    {
+     "ad": "Resmî Gazete ilanı (PDF, 14 Aralık 2026)",
+     "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-7.pdf"
+    },
+    {
+     "ad": "İlan ve başvuru — Kariyer Kapısı",
+     "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6c29ceff-ac22-42b4-8f81-d71c4cea21d4"
+    },
+    {
+     "ad": "Pozisyon tablosu (Kariyer Kapısı)",
+     "url": "https://kariyerkapisi.gov.tr/Ups/Evraklar/atauni-101226.pdf"
+    }
+   ]
+  },
+  {
+   "id": "gazi-uni-sozlesmeli-20",
+   "kurum": "Gazi Üniversitesi",
+   "kurumKisa": "Gazi Üni.",
+   "kurumTuru": "Üniversite",
+   "ikon": "building",
+   "baslik": "Sözleşmeli personel (hastane ve birimler)",
+   "kadroSayisi": 20,
+   "posterAlt": "sözleşmeli personel",
+   "tur": "kpssli",
+   "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+   "ogrenim": [
+    "ortaogretim",
+    "onlisans",
+    "lisans"
+   ],
+   "kpss": {
+    "gerekli": true,
+    "puanTurleri": [
+     "P3",
+     "P93",
+     "P94"
+    ],
+    "yil": "2026 KPSS (B)",
+    "aciklama": "Pozisyona göre 2026 KPSS (B) puan türü; sınavsız, puan sıralamasıyla yerleştirme."
+   },
+   "yas": {
+    "aciklama": "Yaş şartı pozisyona göre ilan tablosunda.",
+    "kurallar": []
+   },
+   "bolumTags": [],
+   "bolumAciklama": "Pozisyonlar ve öğrenim şartları ilan tablosunda; tablonun başında hastane temizlik hizmetleri için erkek destek personeli (KPSS P94) yer alıyor.",
+   "dagilim": [],
+   "basvuru": {
+    "baslangic": "2026-12-14T09:00:00+03:00",
+    "bitis": "2026-12-29T13:00:00+03:00",
+    "yontem": "Kariyer Kapısı veya e-Devlet üzerinden; posta ya da şahsen başvuru kabul edilmez.",
+    "adres": "kariyerkapisi.gov.tr",
+    "adresUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=445bafe2-59af-4147-8dc8-0c895c85c746"
+   },
+   "secim": "Sınavsız; KPSS puan sıralamasıyla yerleştirme. Sonuçlar başvuru bitiminden en geç 15 iş günü içinde ilan edilir.",
+   "takvim": [
+    {
+     "tarih": "2026-12-14T09:00:00+03:00",
+     "olay": "Başvuru başladı"
+    },
+    {
+     "tarih": "2026-12-29T13:00:00+03:00",
+     "olay": "Son başvuru (saat 13.00)"
+    }
+   ],
+   "kisa": [
+    {
+     "e": "Öğrenim",
+     "d": "Tabloya göre"
+    },
+    {
+     "e": "KPSS",
+     "d": "2026 KPSS (B)"
+    },
+    {
+     "e": "Sınav",
+     "d": "Yok"
+    },
+    {
+     "e": "Yer",
+     "d": "Ankara"
+    }
+   ],
+   "iller": [
+    "Ankara"
+   ],
+   "yerNot": "Üniversite birimleri ve Tıp Fakültesi Hastanesi.",
+   "eklenme": "2026-12-14",
+   "resmi": {
+    "baslik": "Gazi Üniversitesi Rektörlüğünden: Sözleşmeli Personel Alım İlanı",
+    "yayin": "Resmî Gazete",
+    "tarih": "2026-12-14",
+    "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-8.pdf",
+    "basvuruUrl": "https://kariyerkapisi.gov.tr/IlanDetay?i=445bafe2-59af-4147-8dc8-0c895c85c746",
+    "ekler": [
+     {
+      "ad": "Başvuru — Kariyer Kapısı",
+      "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=445bafe2-59af-4147-8dc8-0c895c85c746"
+     }
+    ]
+   },
+   "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-8.pdf",
+   "kaynaklar": [
+    {
+     "ad": "Resmî Gazete ilanı (PDF, 14 Aralık 2026)",
+     "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-8.pdf"
+    },
+    {
+     "ad": "İlan ve başvuru — Kariyer Kapısı",
+     "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=445bafe2-59af-4147-8dc8-0c895c85c746"
+    }
+   ],
+   "sartlar": [
+    "Yalnızca bir pozisyona başvurulabilir; birden fazla başvuru tümünü geçersiz kılar.",
+    "Vardiyalı, 24 saat esasına göre çalışmaya engel durumu olmamak."
+   ]
   }
  ]
 }
