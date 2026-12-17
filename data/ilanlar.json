@@ -44,7 +44,7 @@
                                          "tarih":  "2026-12-17T09:00:00+03:00",
                                          "olay":  "KPSS-2026/2 tercihleri başlıyor (17–24 Aralık)",
                                          "kurum":  "ÖSYM",
-                                         "ilan":  "kpss-2026-2-merkezi"
+                                         "ilan":  "kpss-2026-2-kilavuz"
                                      }
                                  ],
                  "kaynakIlkesi":  "Her ilan resmî ilan metnine bağlanır; bilgiler resmî metinden kontrol edilir. Aracı siteler yalnız tarama için kullanılabilir, kaynak olarak gösterilmez.",
@@ -3656,12 +3656,12 @@
                                   }
                     },
                     {
-                        "id":  "kpss-2026-2-merkezi",
+                        "id":  "kpss-2026-2-kilavuz",
                         "kurum":  "ÖSYM merkezi yerleştirme",
                         "kurumKisa":  "ÖSYM",
                         "kurumTuru":  "Merkezi yerleştirme",
                         "ikon":  "calendar",
-                        "baslik":  "KPSS-2026/2 merkezi yerleştirme",
+                        "baslik":  "KPSS-2026/2 merkezi yerleştirme tercih kılavuzu yayımlandı",
                         "kadroSayisi":  null,
                         "posterBuyuk":  "17–24 Ara",
                         "posterAlt":  "tercih dönemi",
@@ -3757,7 +3757,7 @@
                                           }
                                       ],
                         "resmiLink":  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
-                        "eklenme":  "2026-10-30",
+                        "eklenme":  "2026-12-17",
                         "sonEtiket":  "Tercihlerin son günü",
                         "iller":  [
                                       "*"
