@@ -1369,12 +1369,8 @@ body { background:
   </section>
 
   <section class="gorunum" id="v-robot" hidden aria-label="KPSS tercih robotu">
-    <div class="robot-giris">
-      <h1>KPSS tercih robotu</h1>
-      <p>Başarı sıranı, diplomanı ve belgelerini gir. Son iki merkezi yerleştirmenin (KPSS-2026/1 ve 2025/2) sonuçlarına göre hangi unvanlarda şansın olduğunu, 30 tercihini nasıl dağıtabileceğini ve şu an hangi ilanlara başvurabileceğini gösterelim.</p>
-    </div>
-    <div class="robot-grid">
-      <form class="optik" id="robot-form" autocomplete="off" novalidate>
+    <div class="robot-grid" style="grid-template-columns:minmax(0,1fr)">
+      <form class="optik" id="robot-form" hidden autocomplete="off" novalidate>
         <div class="robot-profil-ozet" id="robot-profil-ozet" hidden></div>
         <fieldset class="adim profil-alan">
           <legend><span class="no">1</span>Sınavın, puanın ve sıralaman</legend>
@@ -2766,28 +2762,10 @@ body { background:
     const uygunIlan = eslesmeler.filter(x => x.e.seviye !== 'degil').sort((a, b) => (a.e.seviye === 'uygun' ? 0 : 1) - (b.e.seviye === 'uygun' ? 0 : 1) || a.e.d.sira - b.e.d.sira);
     const uymayan = eslesmeler.length - uygunIlan.length;
 
-    let h = '';
-    const apr = aktifProfil();
-    if (apr) h += '<div class="ornek-serit profil-serit"><span class="avatar">' + esc(basHarf(apr)) + '</span><span><b>' + esc(apr.ad) + '</b> profilindeki bilgiler kullanılıyor; burada yaptığın değişiklikler profiline kaydedilir.</span><a class="btn" href="#profil">Profilim</a></div>';
-    else if (p.ornek) h += '<div class="ornek-serit"><span>Örnek bilgilerle gösteriliyor. Kendi bilgilerini girdiğinde sonuçlar anında güncellenir.</span><button type="button" class="btn" id="ornek-temizle">Formu boşalt</button></div>';
-    else h += '<div class="ornek-serit"><span>Bu bilgileri profiline kaydedersen ilan listesi de sana göre süzülür.</span><button type="button" class="btn ana" id="robot-profil-kaydet">Profilime kaydet</button></div>';
-
-    // Memurlar.net tarzı KPSS Tercih Robotu (Kadro, Nitelik Kodu ve 30'lu Tercih Listesi)
-    h += merkeziKadrolarHtml(p, puan);
-
-    // ÖSYM Nitelik Kodları Çözümleyici
-    h += '<div class="kart" id="nitelik-kart"><h2>ÖSYM nitelik kodu çözümleyici</h2>' +
-      '<p class="acik">Merkezi yerleştirme kılavuzundaki <b>4001, 3001, 6225, 6506, 7225</b> gibi kodların anlamını ara. ' +
-      '<b>Belge kuralı:</b> Kılavuzda istenen sertifika, ehliyet ve diploma şartları tercihlerin (KPSS-2026/2 için 24 Aralık 2026) son günü itibarıyla sağlanmış olmalıdır.</p>' +
-      '<div class="ar-filtre"><label class="genis"><span>Kod veya anahtar kelime</span><input id="nk-ara" type="search" placeholder="Örn. 4001, 6225, ehliyet, bilgisayar, hukuk"></label>' +
-      '<label><span>Tür</span><select id="nk-tur"><option value="hepsi">Tüm kodlar</option><option value="ogrenim">Öğrenim (2xxx / 3xxx / 4xxx)</option><option value="ozel">Özel şart (6xxx / 7xxx / 1xxx)</option></select></label></div>' +
-      '<div id="nk-sonuc"></div></div>';
-
-    $('#robot-sonuc').innerHTML = h;
+    $('#robot-sonuc').innerHTML = merkeziKadrolarHtml(p, puan);
     if (!S.robotIstat && location.hash === '#robot') { S.robotIstat = true; istatistik('robot-sonuc'); }
     robotOlaylari();
     merkeziKadrolarBagla(p, puan);
-    nitelikKodlariBagla();
   }
   const NITELIK_BOLUM = {
     '3003': /adalet|ceza infaz/, '3173': /muhasebe|vergi/, '3179': /buro yonetim|sekreter/, '3249': /bilgisayar|yazilim|bilisim/,
