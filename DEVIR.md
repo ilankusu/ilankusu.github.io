@@ -46,7 +46,7 @@ Kontrol 30 saatten uzun süre yapılmazsa `bayat-veri` işi depoda otomatik bir 
 ## 4. Alan adını bağlama (ilankusu.com)
 
 1. Alan adını yeni sahibin adına bir kayıt firmasından al.
-2. DNS'te: `A` kayıtları → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` için `CNAME` → `kadrovar-app.github.io`.
+2. DNS'te: `A` kayıtları → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` için `CNAME` → `ilankusu.github.io`.
 3. Depo kökünde tek satırlık `CNAME` dosyası oluştur: `ilankusu.com` (DNS çalışmadan önce ekleme; site açılmaz).
 4. GitHub → Settings → Pages → Custom domain: `ilankusu.com`, **Enforce HTTPS** işaretle.
 5. GitHub → Settings → Secrets and variables → Actions → **Variables** → `SITE_URL` = `https://ilankusu.com` (bildirim bağlantıları için).

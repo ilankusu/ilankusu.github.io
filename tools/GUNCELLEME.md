@@ -70,9 +70,9 @@ Resmî metin olduğu gibi kopyalanmaz: kendi cümlelerinle özetle, resmî metni
    Mobil paket: data/ilanlar.json'u /home/claude/paket/kamuradar/data/ altına da kopyala ve zip'i yeniden oluştur.
    OTOMATİK GÜNCELLEME (30 Kasım): depodaki .github/workflows/oto-guncelle.yml her gün 07.20/13.20/19.20'de .github/oto-guncelle.mjs'i çalıştırır, data/duyurular.json (ÖSYM KPSS duyuruları) ve data/canli.json'u (Kariyer Kapısı) yazıp commit'ler.
    GitHub sunucuları yurt dışında olduğu için Kariyer Kapısı (bağlantı zaman aşımı) ve MSB (bağlantı kapatılıyor) şu an ALINAMIYOR; yalnız ÖSYM çalışıyor. Bu yüzden Kariyer Kapısı ve MSB kontrolü yine bizim kontrollerimizde.
-   Depoya göndermeden ÖNCE mutlaka `git -C /home/claude/kadrovar-app.github.io pull --rebase` yap (otomatik commit'ler olabilir).
-   TELEFON UYGULAMASI (26 Kasım'dan beri yayında): https://kadrovar-app.github.io — depo kadrovar-app/kadrovar-app.github.io, klon /home/claude/kadrovar-app.github.io
-   (klon yoksa önce add_repo(owner kadrovar-app, repo kadrovar-app.github.io, access push), sonra git clone --depth 1). Her kontrolde data/*.json'u klona kopyala,
+   Depoya göndermeden ÖNCE mutlaka `git -C /home/claude/ilankusu.github.io pull --rebase` yap (otomatik commit'ler olabilir).
+   TELEFON UYGULAMASI (26 Kasım'dan beri yayında): https://ilankusu.github.io — depo kadrovar-app/ilankusu.github.io, klon /home/claude/ilankusu.github.io
+   (klon yoksa önce add_repo(owner kadrovar-app, repo ilankusu.github.io, access push), sonra git clone --depth 1). Her kontrolde data/*.json'u klona kopyala,
    `git -c user.name=KadroVar -c user.email=kadrovar-app@users.noreply.github.com commit -am "İlanlar güncellendi (tarih saat)"` ve `git -c push.negotiate=true push`.
    index.html değişirse onu da kopyala ve klondaki sw.js'de SURUM'u yeni tarihle değiştir (yüklü telefonlar yeni sürümü kendiliğinden alır). .github/ ve tools/ klasörlerini oraya koyma.
    Kullanıcı GitHub deposunu bağladıysa (ör. ebrukuskilic/kamuradar, add_repo ile push erişimi): klonda data/ilanlar.json'u güncelle, "İlanlar güncellendi (tarih saat)" mesajıyla commit edip push et; GitHub Pages'teki uygulama böylece güncel kalır.
@@ -89,9 +89,9 @@ Resmî metin olduğu gibi kopyalanmaz: kendi cümlelerinle özetle, resmî metni
 10. KPSS-2026/2 tercih kılavuzu (tercihler 17–24 Aralık) yayımlanırsa kaydı güncelle (resmi.metinUrl = kılavuz) ve kullanıcıya ayrıca haber ver; taban puan verisi çıkarsa data/kadrolar.json'u da güncelle.
     Sağlık Bakanlığı'nın büyük personel alımı için resmî ilan ya da kılavuz yayımlanırsa (23 Kasım'da resmî metin olmadığı için kayıt silindi) yeni kayıt olarak ekle.
 
-TELEFON BİLDİRİMİ (OneSignal): data/ilanlar.json'a yeni ilan id'si eklenip kadrovar-app.github.io'ya push edilince
+TELEFON BİLDİRİMİ (OneSignal): data/ilanlar.json'a yeni ilan id'si eklenip ilankusu.github.io'ya push edilince
 .github/workflows/bildirim.yml abonelere otomatik bildirim gönderir (1–3 ilan ayrı ayrı, fazlası özet). Ek işlem gerekmez.
-Test: gh api -X POST repos/kadrovar-app/kadrovar-app.github.io/actions/workflows/bildirim.yml/dispatches -f ref=main -f 'inputs[test]=evet'
+Test: gh api -X POST repos/kadrovar-app/ilankusu.github.io/actions/workflows/bildirim.yml/dispatches -f ref=main -f 'inputs[test]=evet'
 Anahtar GitHub secret ONESIGNAL_API_KEY'de (kullanıcı ekledi); asla koda/sohbete yazma. App ID: 45fa98e4-e855-459f-8f2f-b2826e92be55.
 Bildirim hedefleme: ilan.ogrenim'deki en alt düzeyden yukarısı (ortaogretim→onlisans→lisans) bildirim alır. İlan metni yalnızca o düzeyin mezunlarını kabul ediyorsa (ör. "sadece lise mezunu", "üst öğrenim mezunları başvuramaz") ilana "sadeceDuzey": true ekle.
 

@@ -26,9 +26,9 @@ KadroVar'ı abinin adına Google Play'e koymak için gerekenler: kim ne yapacak,
 
 ## 3. Android paketini oluşturma (PWABuilder)
 
-KadroVar bir web uygulaması; Play'e Google'ın "Trusted Web Activity" yöntemiyle girer. Paket, uygulamanın kendisini değil kadrovar-app.github.io adresini açan ince bir kabuktur; uygulamayı güncellediğimde Play'deki sürüm de kendiliğinden güncellenir.
+KadroVar bir web uygulaması; Play'e Google'ın "Trusted Web Activity" yöntemiyle girer. Paket, uygulamanın kendisini değil ilankusu.github.io adresini açan ince bir kabuktur; uygulamayı güncellediğimde Play'deki sürüm de kendiliğinden güncellenir.
 
-1. Bilgisayarda **pwabuilder.com** adresini aç, kutuya `https://kadrovar-app.github.io` yaz, **Start**'a bas.
+1. Bilgisayarda **pwabuilder.com** adresini aç, kutuya `https://ilankusu.github.io` yaz, **Start**'a bas.
 2. Puan ekranında **Package For Stores** → **Android** → **Generate Package**'a bas.
 3. Seçenekler:
    - **Package ID:** `com.kadrovar.app` (sonradan değiştirilemez)
@@ -68,13 +68,13 @@ Gizlilik: Hesap açmazsın; profil bilgilerin yalnızca kendi telefonunda saklan
 
 Önemli: KadroVar resmî bir devlet uygulaması değildir ve hiçbir kamu kurumuyla bağlantılı değildir. İlan bilgileri resmî kaynaklardan derlenir ve her ilanda resmî metne bağlantı verilir; başvuru şartları ve tarihler için her zaman resmî ilan metni esastır. Başvurular kurumların kendi sistemlerinden ya da e-Devlet'ten yapılır.
 
-**Kategori:** Eğitim · **Etiketler:** Eğitim, Verimlilik **İletişim e-postası:** abinin e-postası (mağazada görünür) **Gizlilik politikası:** https://kadrovar-app.github.io/gizlilik.html
+**Kategori:** Eğitim · **Etiketler:** Eğitim, Verimlilik **İletişim e-postası:** abinin e-postası (mağazada görünür) **Gizlilik politikası:** https://ilankusu.github.io/gizlilik.html
 
 ## 6. Uygulama içeriği formları
 
 | Form | Cevap |
 | --- | --- |
-| Gizlilik politikası | https://kadrovar-app.github.io/gizlilik.html |
+| Gizlilik politikası | https://ilankusu.github.io/gizlilik.html |
 | Uygulama erişimi | Tüm işlevler giriş yapmadan kullanılabilir |
 | Reklamlar | Uygulamada reklam yok |
 | İçerik derecelendirmesi | Kategori: Referans, Haber veya Eğitim; şiddet, cinsellik, kumar vb. sorularının hepsine Hayır |
