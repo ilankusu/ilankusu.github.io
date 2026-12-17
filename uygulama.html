@@ -2877,18 +2877,20 @@ body { background:
     '4459': /maliye/, '4503': /kamu yonetim|siyaset/, '4531': /bilgisayar|yazilim|bilisim/, '4605': /hemsire/,
     '4611': /elektrik|elektronik/, '4639': /makine/, '4669': /insaat/, '4747': /mimarlik/
   };
-  function merkeziKadroEslesir(k, p) {
-    if (!k || k.duzey !== p.duzey) return null;
+  function merkeziKadroEslesir(k, p, duzeySec) {
+    if (!k) return null;
+    const hedefDuzey = duzeySec && duzeySec !== 'hepsi' ? duzeySec : p.duzey;
+    if (k.duzey !== hedefDuzey) return null;
     const nits = k.nitelikler || [];
     const neden = [];
     let kontrol = false;
     const bAd = katla(bolumAdi(p) || '');
-    const genelKod = { ortaogretim: '2001', onlisans: '3001', lisans: '4001' }[p.duzey];
+    const genelKod = { ortaogretim: '2001', onlisans: '3001', lisans: '4001' }[hedefDuzey];
     const egitimKodlari = nits.filter(c => /^[234]\d{3}$/.test(c));
     if (egitimKodlari.length && !egitimKodlari.includes(genelKod)) {
       const eslesti = egitimKodlari.some(c => NITELIK_BOLUM[c] && NITELIK_BOLUM[c].test(bAd));
       if (!eslesti) {
-        if (!p.bolum || /^diger-/.test(p.bolum)) { kontrol = true; neden.push('Bölüm kodunu (' + egitimKodlari.join(', ') + ') kontrol et'); }
+        if (!p.bolum || /^diger-/.test(p.bolum) || hedefDuzey !== p.duzey) { kontrol = true; neden.push('Bölüm kodu: ' + egitimKodlari.join(', ')); }
         else return null;
       }
     }
@@ -2910,40 +2912,97 @@ body { background:
     const beklenen = S.merkeziMeta && S.merkeziMeta.durum === 'bekleniyor';
     const tablolar = (S.merkeziMeta && S.merkeziMeta.tablolar) || [];
     const tabloHtml = tablolar.length ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">' + tablolar.map(t => '<a class="btn kucuk" href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.ad) + '</a>').join('') + '</div>' : '';
-    return '<div class="kart" id="merkezi-kadrolar-kart"><h2>Profiline uygun merkezi kadrolar</h2>' +
-      '<p class="acik"><b>' + esc(donem) + '.</b> Öğrenim düzeyin, bölümün, belgelerin (bilgisayar, ehliyet, iş makinesi vb.) ve nitelik kodlarına göre otomatik süzülür.' + (beklenen ? ' Şu an referans kadrolarla önizleme gösteriliyor; ÖSYM kılavuzu çıktığı anda gerçek KPSS-2026/2 kadroları buraya yüklenecek.' : '') + '</p>' +
+    const iller = Array.from(new Set((S.merkeziKadrolar || []).map(k => k.sehir).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'tr'));
+    const kurumlar = Array.from(new Set((S.merkeziKadrolar || []).map(k => k.kurum).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'tr'));
+    const unvanlar = Array.from(new Set((S.merkeziKadrolar || []).map(k => k.unvan).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'tr'));
+    return '<div class="kart" id="merkezi-kadrolar-kart"><h2>KPSS Tercih Robotu (Kadro & Nitelik Süzgeci)</h2>' +
+      '<p class="acik"><b>' + esc(donem) + '.</b> Öğrenim düzeyi, il, kurum, unvan ve nitelik kodlarına göre kadroları süzün; tek dokunuşla 30 tercihlik listenize ekleyin.' + (beklenen ? ' Şu an referans kadrolarla önizleme gösteriliyor.' : '') + '</p>' +
       tabloHtml +
-      '<div class="ar-filtre"><label class="genis"><span>Kurum, unvan, şehir veya nitelik kodu ara</span><input id="mk-ara" type="search" placeholder="Örn. Ankara, VHKİ, 4001, 6225, 6516"></label>' +
-      '<label><span>Şehir</span><select id="mk-il"><option value="tum">Tüm iller</option><option value="profil">Sadece profilimdeki iller</option></select></label></div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn ana" id="mk-30-btn">Profilime göre 30 tercih oluştur</button><button type="button" class="btn" id="mk-30-kopyala" hidden>ÖSYM AİS listesini kopyala</button></div>' +
+      '<div class="ar-filtre">' +
+      '<label><span>Öğrenim</span><select id="mk-duzey"><option value="ortaogretim"' + (p.duzey === 'ortaogretim' ? ' selected' : '') + '>Ortaöğretim (Lise)</option><option value="onlisans"' + (p.duzey === 'onlisans' ? ' selected' : '') + '>Ön Lisans</option><option value="lisans"' + (p.duzey === 'lisans' ? ' selected' : '') + '>Lisans</option></select></label>' +
+      '<label><span>Şehir</span><select id="mk-il"><option value="tum">Tüm iller</option><option value="profil">Profilimdeki iller</option>' + iller.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('') + '</select></label>' +
+      '<label><span>Kurum</span><select id="mk-kurum"><option value="">Tüm kurumlar</option>' + kurumlar.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('') + '</select></label>' +
+      '<label><span>Unvan</span><select id="mk-unvan"><option value="">Tüm unvanlar</option>' + unvanlar.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('') + '</select></label>' +
+      '<label><span>Nitelik kodu</span><input id="mk-kod" type="search" placeholder="Örn. 4001, 6225, 6516"></label>' +
+      '<label class="genis"><span>Genel ara</span><input id="mk-ara" type="search" placeholder="Kurum, unvan, şehir veya kadro kodu"></label>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0">' +
+      '<label class="kabarcik"><input type="checkbox" id="mk-sadece-uygun"><span class="daire">✓</span>Sadece şartlarım tam uyanlar</label>' +
+      '<button type="button" class="btn ana" id="mk-30-btn">Profilime göre 30 tercih oluştur</button>' +
+      '<button type="button" class="btn" id="mk-30-kopyala" hidden>ÖSYM AİS listesini kopyala</button></div>' +
+      '<div id="mk-ozet" style="font-size:13px;color:var(--ink-2);margin-bottom:8px"></div>' +
       '<div id="mk-30-cikti" hidden style="margin-bottom:12px"></div>' +
       '<div id="mk-sonuc"></div></div>';
   }
   function merkeziKadrolarBagla(p, puan) {
-    const ara = $('#mk-ara'), ilSel = $('#mk-il'), out = $('#mk-sonuc'), btn30 = $('#mk-30-btn'), kopya30 = $('#mk-30-kopyala'), cikti30 = $('#mk-30-cikti');
+    const duzSel = $('#mk-duzey'), ilSel = $('#mk-il'), kurSel = $('#mk-kurum'), unvSel = $('#mk-unvan'), kodIn = $('#mk-kod'), ara = $('#mk-ara'), uymChk = $('#mk-sadece-uygun');
+    const out = $('#mk-sonuc'), ozet = $('#mk-ozet'), btn30 = $('#mk-30-btn'), kopya30 = $('#mk-30-kopyala'), cikti30 = $('#mk-30-cikti');
     if (!ara || !ilSel || !out) return;
-    const nkMap = new Map((S.nitelikKodlari || []).map(x => [x.kod, x.baslik]));
+    const nkMap = new Map((S.nitelikKodlari || []).map(x => [x.kod, x.baslik + ' — ' + x.aciklama]));
+    if (!S.mkSecili) S.mkSecili = [];
     const suz = () => {
-      const q = katla(ara.value.trim()), sadeceIl = ilSel.value === 'profil' && p.iller && p.iller.length;
-      return (S.merkeziKadrolar || []).map(k => ({ k, e: merkeziKadroEslesir(k, p) })).filter(x => {
+      const d = duzSel ? duzSel.value : p.duzey;
+      const ilV = ilSel.value;
+      const kurV = kurSel ? kurSel.value : '';
+      const unvV = unvSel ? unvSel.value : '';
+      const kodV = kodIn ? kodIn.value.trim() : '';
+      const q = katla(ara.value.trim());
+      const tamUygun = uymChk && uymChk.checked;
+      return (S.merkeziKadrolar || []).map(k => ({ k, e: merkeziKadroEslesir(k, p, d) })).filter(x => {
         if (!x.e) return false;
-        if (sadeceIl && !p.iller.includes(x.k.sehir)) return false;
+        if (tamUygun && x.e.seviye !== 'uygun') return false;
+        if (ilV === 'profil') { if (p.iller && p.iller.length && !p.iller.includes(x.k.sehir)) return false; }
+        else if (ilV !== 'tum' && x.k.sehir !== ilV) return false;
+        if (kurV && x.k.kurum !== kurV) return false;
+        if (unvV && x.k.unvan !== unvV) return false;
+        if (kodV && !(x.k.nitelikler || []).some(c => c.includes(kodV))) return false;
         if (q && !katla(x.k.kurum + ' ' + x.k.unvan + ' ' + x.k.sehir + ' ' + x.k.kod + ' ' + (x.k.nitelikler || []).join(' ')).includes(q)) return false;
         return true;
       }).sort((a, b) => (a.e.seviye === 'uygun' ? 0 : 1) - (b.e.seviye === 'uygun' ? 0 : 1) || (b.k.taban || 0) - (a.k.taban || 0));
     };
+    const listeCiz30 = () => {
+      if (!cikti30 || !S.mkSecili.length) { if (cikti30) cikti30.hidden = true; if (kopya30) kopya30.hidden = true; return; }
+      cikti30.hidden = false;
+      if (kopya30) kopya30.hidden = false;
+      cikti30.innerHTML = '<div style="padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--paper)"><b>Tercih Listem (' + S.mkSecili.length + '/30)</b><ol style="margin:8px 0 0 18px;padding:0;display:grid;gap:6px;font-size:13.5px">' +
+        S.mkSecili.map((k, idx) => '<li style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span><b>[' + esc(k.kod) + ']</b> ' + esc(k.kurum) + ' — ' + esc(k.unvan) + ' (' + esc(k.sehir) + ')' + (k.taban != null ? ' · Taban: ' + puanYaz(k.taban) : '') + '</span><button type="button" class="btn kucuk" data-mk-sil="' + idx + '">Çıkar</button></li>').join('') +
+        '</ol></div>';
+      cikti30.dataset.metin = S.mkSecili.map((k, idx) => (idx + 1) + '. [' + k.kod + '] ' + k.kurum + ' - ' + k.unvan + ' (' + k.sehir + ')').join('\n');
+      cikti30.querySelectorAll('[data-mk-sil]').forEach(b => b.addEventListener('click', () => {
+        S.mkSecili.splice(+b.dataset.mkSil, 1); listeCiz30(); ciz();
+      }));
+    };
     const ciz = () => {
       const liste = suz();
-      if (!liste.length) { out.innerHTML = '<p class="acik">Profilindeki öğrenim ve bölümle eşleşen kayıtlı kadro bulunamadı.</p>'; return; }
-      out.innerHTML = '<div class="eslesme">' + liste.slice(0, 30).map(({ k, e }) => {
-        const kodlar = (k.nitelikler || []).map(c => '<span title="' + esc(nkMap.get(c) || c) + '">' + esc(c) + '</span>').join(' · ');
-        return '<div style="display:grid;gap:4px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">' +
-          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b>' + esc(k.kurum) + ' — ' + esc(k.unvan) + '</b><span class="rozet ' + e.seviye + '">' + (e.seviye === 'uygun' ? 'Uygun' : 'Kontrol et') + '</span></div>' +
-          '<div style="font-size:13px;color:var(--ink-2)">' + esc(k.sehir) + ' · ' + sayi(k.kontenjan) + ' kadro' + (k.taban != null ? ' · Önceki taban: ' + puanYaz(k.taban) : '') + ' · Nitelik: ' + kodlar + '</div>' +
+      const topKont = liste.reduce((a, x) => a + (x.k.kontenjan || 0), 0);
+      if (ozet) ozet.textContent = liste.length + ' kadro · ' + sayi(topKont) + ' toplam kontenjan';
+      if (!liste.length) { out.innerHTML = '<p class="acik">Bu süzgeçlere uyan kayıtlı kadro bulunamadı.</p>'; return; }
+      const seciliKod = new Set(S.mkSecili.map(x => x.kod));
+      out.innerHTML = '<div class="eslesme">' + liste.slice(0, 50).map(({ k, e }) => {
+        const kodlar = (k.nitelikler || []).map(c => '<button type="button" class="tur-chip" data-nk-bilgi="' + esc(c) + '" style="cursor:pointer;border:1px solid var(--border)">' + esc(c) + '</button>').join(' ');
+        const ekli = seciliKod.has(k.kod);
+        return '<div style="display:grid;gap:6px;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><span><small style="color:var(--ink-2)">[' + esc(k.kod) + ']</small> <b>' + esc(k.kurum) + ' — ' + esc(k.unvan) + '</b></span><span class="rozet ' + e.seviye + '">' + (e.seviye === 'uygun' ? 'Uygun' : 'Kontrol et') + '</span></div>' +
+          '<div style="font-size:13px;color:var(--ink-2)">' + esc(k.sehir) + ' · ' + sayi(k.kontenjan) + ' kadro' + (k.taban != null ? ' · Önceki taban: ' + puanYaz(k.taban) : '') + '</div>' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><div>' + kodlar + '</div><button type="button" class="btn kucuk' + (ekli ? '' : ' ana') + '" data-mk-ekle="' + esc(k.kod) + '">' + (ekli ? '✓ Listede' : '+ Tercihime ekle') + '</button></div>' +
           (e.neden.length ? '<div style="font-size:12.5px;color:#b45309">Kontrol: ' + esc(e.neden.join(' · ')) + '</div>' : '') + '</div>';
       }).join('') + '</div>';
+      out.querySelectorAll('[data-nk-bilgi]').forEach(b => b.addEventListener('click', () => {
+        tost(b.dataset.nkBilgi + ': ' + (nkMap.get(b.dataset.nkBilgi) || 'Açıklama için ÖSYM kılavuzuna bakın.'));
+      }));
+      out.querySelectorAll('[data-mk-ekle]').forEach(b => b.addEventListener('click', () => {
+        const kod = b.dataset.mkEkle;
+        const ix = S.mkSecili.findIndex(x => x.kod === kod);
+        if (ix !== -1) { S.mkSecili.splice(ix, 1); }
+        else {
+          if (S.mkSecili.length >= 30) { tost('En fazla 30 tercih ekleyebilirsin'); return; }
+          const kad = (S.merkeziKadrolar || []).find(x => x.kod === kod);
+          if (kad) S.mkSecili.push(kad);
+        }
+        listeCiz30(); ciz();
+      }));
     };
-    if (btn30 && cikti30) btn30.addEventListener('click', () => {
+    if (btn30) btn30.addEventListener('click', () => {
       const ilTercih = new Set(p.iller || []);
       const adaylar = suz().sort((a, b) => {
         const sA = a.e.seviye === 'uygun' ? 0 : 1, sB = b.e.seviye === 'uygun' ? 0 : 1;
@@ -2951,20 +3010,17 @@ body { background:
         const iA = ilTercih.has(a.k.sehir) ? 0 : 1, iB = ilTercih.has(b.k.sehir) ? 0 : 1;
         if (iA !== iB) return iA - iB;
         return (b.k.taban || 0) - (a.k.taban || 0);
-      }).slice(0, 30);
+      }).slice(0, 30).map(x => x.k);
       if (!adaylar.length) { tost('Profilinle eşleşen kadro bulunamadı'); return; }
-      cikti30.hidden = false;
-      if (kopya30) kopya30.hidden = false;
-      cikti30.innerHTML = '<div style="padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--paper)"><b>Otomatik Tercih Önerisi (' + adaylar.length + '/30)</b><ol style="margin:8px 0 0 18px;padding:0;display:grid;gap:4px;font-size:13.5px">' +
-        adaylar.map(({ k }) => '<li><b>[' + esc(k.kod) + ']</b> ' + esc(k.kurum) + ' — ' + esc(k.unvan) + ' (' + esc(k.sehir) + ')' + (k.taban != null ? ' · Taban: ' + puanYaz(k.taban) : '') + '</li>').join('') +
-        '</ol></div>';
-      cikti30.dataset.metin = adaylar.map(({ k }, idx) => (idx + 1) + '. [' + k.kod + '] ' + k.kurum + ' - ' + k.unvan + ' (' + k.sehir + ')').join('\n');
+      S.mkSecili = adaylar;
+      listeCiz30(); ciz();
     });
     if (kopya30 && cikti30) kopya30.addEventListener('click', () => {
       if (cikti30.dataset.metin) kopyala(cikti30.dataset.metin);
     });
-    ara.addEventListener('input', ciz);
-    ilSel.addEventListener('change', ciz);
+    [duzSel, ilSel, kurSel, unvSel, uymChk].forEach(el => { if (el) el.addEventListener('change', ciz); });
+    [kodIn, ara].forEach(el => { if (el) el.addEventListener('input', ciz); });
+    listeCiz30();
     ciz();
   }
   function nitelikKodlariBagla() {
