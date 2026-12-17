@@ -589,9 +589,7 @@
                                                      }
                                                  ]
                                 },
-                        "bolumTags":  [
-
-                                      ],
+                        "bolumTags":  null,
                         "bolumAciklama":  "Lisansüstü şart: ilgili alanda doktora ya da tezli yüksek lisans ve en az 5 yıl deneyim. Ankara pozisyonu sosyal ve beşerî bilimler; mali hizmetler pozisyonu iktisat, işletme, maliye, finans, hukuk ve benzeri alanlar; İstanbul pozisyonu ayrı nitelikler.",
                         "sartlar":  [
                                         "Doktora sahibi olmak ya da tezli yüksek lisans ve alanında en az 5 yıl deneyim.",
@@ -1089,9 +1087,7 @@
                                                      }
                                                  ]
                                 },
-                        "bolumTags":  [
-
-                                      ],
+                        "bolumTags":  null,
                         "bolumAciklama":  "Her pozisyon belirli önlisans programlarına açık: tekniker için elektrik, inşaat, iklimlendirme, tesisat ve bilgisayar programları; şoför için otobüs şoförlüğü/kaptanlığı; koruma-güvenlik için özel güvenlik ve koruma, savunma ve güvenlik programları.",
                         "sartlar":  [
                                         "Şoför: geçerli D sınıfı sürücü belgesi.",
@@ -3177,9 +3173,7 @@
                                                      }
                                                  ]
                                 },
-                        "bolumTags":  [
-
-                                      ],
+                        "bolumTags":  null,
                         "bolumAciklama":  "Lisans: ilanda sayılan mühendislik, kamu yönetimi vb. bölümler; inşaat, çevre, veteriner, gıda mühendisliği. Önlisans: mahalli idareler, halkla ilişkiler, acil durum ve afet yönetimi gibi programlar.",
                         "sartlar":  [
                                         "Boy: erkek en az 1,67 m, kadın en az 1,60 m; kilo ile boyun 1 metreyi aşan kısmı arasındaki fark ±10 kg\u0027ı geçmemeli.",
@@ -3805,7 +3799,10 @@
                                                  ]
                                 },
                         "bolumTags":  [
-
+                                          "iibf",
+                                          "b:hukuk",
+                                          "b:insaat-muh",
+                                          "b:makine-muh"
                                       ],
                         "bolumAciklama":  "1. ve 2. grup: hukuk, iktisat, siyasal bilgiler, işletme, iktisadi ve idari bilimler fakülteleri. 3. grup: inşaat ve makine mühendisliği.",
                         "sartlar":  [
@@ -4746,9 +4743,7 @@
                                                      }
                                                  ]
                                 },
-                        "bolumTags":  [
-
-                                      ],
+                        "bolumTags":  null,
                         "bolumAciklama":  "Ortaöğretim, önlisans ve lisans mezunları; branşlara göre ayrıntı başvuru kılavuzunda.",
                         "sartlar":  [
                                         "Yalnızca erkek adaylar.",
@@ -4864,9 +4859,7 @@
                                                      }
                                                  ]
                                 },
-                        "bolumTags":  [
-
-                                      ],
+                        "bolumTags":  null,
                         "bolumAciklama":  "Önlisans mezunları. İlan tablosunda ayrıca program adı sayılmamış; program şartını resmî metinden kontrol edin.",
                         "sartlar":  [
                                         "Son başvuru tarihinde geçerliliğinin bitmesine en az 6 ay kalmış silahlı ya da silahsız özel güvenlik görevlisi kimlik kartı.",
@@ -5470,7 +5463,12 @@
                                                          "P94"
                                                      ],
                                      "yil":  "2026 KPSS (B)",
-                                     "aciklama":  "Sınavsız, 2026 KPSS (B) puan sıralamasıyla yerleştirme. Lisans pozisyonları P3 en az 70; önlisans (orman muhafaza memuru, tekniker) P93 en az 70; ortaöğretim (destek personeli, teknisyen) P94 en az 50."
+                                     "aciklama":  "Sınavsız, 2026 KPSS (B) puan sıralamasıyla yerleştirme. Lisans pozisyonları P3 en az 70; önlisans (orman muhafaza memuru, tekniker) P93 en az 70; ortaöğretim (destek personeli, teknisyen) P94 en az 50.",
+                                     "tabanlar":  {
+                                                      "P3":  70,
+                                                      "P93":  70,
+                                                      "P94":  50
+                                                  }
                                  },
                         "yas":  {
                                     "aciklama":  "657 sayılı Kanun\u0027un 48. maddesindeki genel şartlar; pozisyona özel koşullar ilan metninde.",
@@ -7649,7 +7647,13 @@
                                           }
                                       ],
                         "cinsiyet":  "erkek",
-                        "bolumSerbest":  true
+                        "bolumSerbest":  true,
+                        "sadeceDuzey":  true,
+                        "belgeler":  [
+                                         [
+                                             "ehliyet-b"
+                                         ]
+                                     ]
                     },
                     {
                         "id":  "comu-psikolog-2",
@@ -8675,7 +8679,12 @@
                                         "Sağlık kurulu raporu istenir.",
                                         "Son başvuru tarihi itibarıyla geçerliliği süren silahlı özel güvenlik görevlisi kimlik kartı.",
                                         "Kadın ve erkek adaylar yalnızca kendi kontenjanına başvurabilir."
-                                    ]
+                                    ],
+                        "belgeler":  [
+                                         [
+                                             "guvenlik-silahli"
+                                         ]
+                                     ]
                     },
                     {
                         "id":  "ataturk-uni-sozlesmeli-5",
