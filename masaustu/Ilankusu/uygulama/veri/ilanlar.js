@@ -5856,7 +5856,7 @@ window.__KR_ILANLAR = {
                                                  ]
                                 },
                         "bolumTags":  [
-
+                                          "havacilik"
                                       ],
                         "bolumAciklama":  "Öğrenim düzeyi şartı yok; pilotluk lisansı ve uçuş deneyimi aranır.",
                         "sartlar":  [
