@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "guncelleme": "2026-12-17",
+    "aciklama": "ÖSYM KPSS merkezi yerleştirme kılavuzlarında en sık geçen eğitim (öğrenim) ve özel şart nitelik kodları."
+  },
+  "kodlar": [
+    { "kod": "2001", "tur": "ogrenim", "duzey": "ortaogretim", "baslik": "Ortaöğretim (Lise) — Herhangi bir alan", "aciklama": "Ortaöğretim kurumlarının herhangi bir alanından mezun olmak." },
+    { "kod": "2023", "tur": "ogrenim", "duzey": "ortaogretim", "baslik": "Bilişim Teknolojileri (Ortaöğretim)", "aciklama": "Ortaöğretim kurumlarının Bilişim Teknolojileri alanından mezun olmak." },
+    { "kod": "2029", "tur": "ogrenim", "duzey": "ortaogretim", "baslik": "Elektrik-Elektronik Teknolojisi (Ortaöğretim)", "aciklama": "Ortaöğretim kurumlarının Elektrik-Elektronik Teknolojisi alanından mezun olmak." },
+    { "kod": "2061", "tur": "ogrenim", "duzey": "ortaogretim", "baslik": "Muhasebe ve Finansman (Ortaöğretim)", "aciklama": "Ortaöğretim kurumlarının Muhasebe ve Finansman alanından mezun olmak." },
+    { "kod": "2083", "tur": "ogrenim", "duzey": "ortaogretim", "baslik": "Hemşirelik / Sağlık Hizmetleri (Ortaöğretim)", "aciklama": "Sağlık meslek liselerinin ilgili hemşirelik / sağlık alanlarından mezun olmak." },
+
+    { "kod": "3001", "tur": "ogrenim", "duzey": "onlisans", "baslik": "Önlisans — Herhangi bir program", "aciklama": "Herhangi bir önlisans programından mezun olmak (düz memur / VHKİ / bilgisayar işletmeni kadrolarında sık görülür)." },
+    { "kod": "3003", "tur": "ogrenim", "duzey": "onlisans", "baslik": "Adalet / Ceza İnfaz ve Güvenlik", "aciklama": "Adalet önlisans veya Adalet Meslek Yüksekokulu programlarından mezun olmak." },
+    { "kod": "3173", "tur": "ogrenim", "duzey": "onlisans", "baslik": "Muhasebe ve Vergi Uygulamaları", "aciklama": "Muhasebe, Bilgisayarlı Muhasebe veya Muhasebe ve Vergi Uygulamaları önlisans programından mezun olmak." },
+    { "kod": "3179", "tur": "ogrenim", "duzey": "onlisans", "baslik": "Büro Yönetimi ve Yönetici Asistanlığı", "aciklama": "Büro Yönetimi, Sekreterlik veya Büro Yönetimi ve Yönetici Asistanlığı önlisans programından mezun olmak." },
+    { "kod": "3249", "tur": "ogrenim", "duzey": "onlisans", "baslik": "Bilgisayar Programcılığı / Teknolojisi", "aciklama": "Bilgisayar Programcılığı, Bilgisayar Teknolojisi veya İnternet ve Ağ Teknolojileri önlisans programlarından mezun olmak." },
+    { "kod": "3290", "tur": "ogrenim", "duzey": "onlisans", "baslik": "Elektrik / Elektronik Teknolojisi", "aciklama": "Elektrik veya Elektrik-Elektronik önlisans programlarından mezun olmak." },
+    { "kod": "3319", "tur": "ogrenim", "duzey": "onlisans", "baslik": "İnşaat Teknolojisi", "aciklama": "İnşaat Teknolojisi veya Yapı Ressamlığı önlisans programından mezun olmak." },
+    { "kod": "3366", "tur": "ogrenim", "duzey": "onlisans", "baslik": "Tıbbi Dokümantasyon ve Sekreterlik", "aciklama": "Tıbbi Dokümantasyon ve Sekreterlik önlisans programından mezun olmak." },
+
+    { "kod": "4001", "tur": "ogrenim", "duzey": "lisans", "baslik": "Lisans — Herhangi bir program", "aciklama": "Herhangi bir lisans programından mezun olmak (bölüm şartsız memur ve VHKİ kadroları)." },
+    { "kod": "4419", "tur": "ogrenim", "duzey": "lisans", "baslik": "Hukuk", "aciklama": "Hukuk lisans programından mezun olmak." },
+    { "kod": "4421", "tur": "ogrenim", "duzey": "lisans", "baslik": "Ekonomi / İktisat", "aciklama": "İktisat veya Ekonomi lisans programlarından mezun olmak." },
+    { "kod": "4426", "tur": "ogrenim", "duzey": "lisans", "baslik": "İşletme", "aciklama": "İşletme veya İşletme Yönetimi lisans programlarından mezun olmak." },
+    { "kod": "4431", "tur": "ogrenim", "duzey": "lisans", "baslik": "İşletme / İktisat / Maliye / Kamu Yönetimi (İİBF)", "aciklama": "İktisadi ve İdari Bilimler Fakültesi temel lisans programlarından mezun olmak." },
+    { "kod": "4459", "tur": "ogrenim", "duzey": "lisans", "baslik": "Maliye", "aciklama": "Maliye lisans programından mezun olmak." },
+    { "kod": "4503", "tur": "ogrenim", "duzey": "lisans", "baslik": "Kamu Yönetimi / Siyaset Bilimi", "aciklama": "Kamu Yönetimi veya Siyaset Bilimi ve Kamu Yönetimi lisans programından mezun olmak." },
+    { "kod": "4531", "tur": "ogrenim", "duzey": "lisans", "baslik": "Bilgisayar Mühendisliği / Yazılım Mühendisliği", "aciklama": "Bilgisayar Mühendisliği, Yazılım Mühendisliği veya Bilişim Sistemleri Mühendisliği lisans programlarından mezun olmak." },
+    { "kod": "4605", "tur": "ogrenim", "duzey": "lisans", "baslik": "Hemşirelik", "aciklama": "Hemşirelik veya Sağlık Memurluğu lisans programından mezun olmak." },
+    { "kod": "4611", "tur": "ogrenim", "duzey": "lisans", "baslik": "Elektrik-Elektronik Mühendisliği", "aciklama": "Elektrik Mühendisliği veya Elektrik-Elektronik Mühendisliği lisans programından mezun olmak." },
+    { "kod": "4639", "tur": "ogrenim", "duzey": "lisans", "baslik": "Makine Mühendisliği", "aciklama": "Makine Mühendisliği lisans programından mezun olmak." },
+    { "kod": "4669", "tur": "ogrenim", "duzey": "lisans", "baslik": "İnşaat Mühendisliği", "aciklama": "İnşaat Mühendisliği lisans programından mezun olmak." },
+    { "kod": "4747", "tur": "ogrenim", "duzey": "lisans", "baslik": "Mimarlık", "aciklama": "Mimarlık lisans programından mezun olmak." },
+
+    { "kod": "1101", "tur": "ozel", "duzey": "hepsi", "baslik": "Yalnızca Erkek Adaylar", "aciklama": "Bu kadroyu yalnızca erkek adaylar tercih edebilir." },
+    { "kod": "1103", "tur": "ozel", "duzey": "hepsi", "baslik": "Yalnızca Kadın Adaylar", "aciklama": "Bu kadroyu yalnızca kadın adaylar tercih edebilir." },
+    { "kod": "6225", "tur": "ozel", "duzey": "hepsi", "baslik": "MEB Onaylı Bilgisayar İşletmeni Sertifikası", "aciklama": "MEB onaylı bilgisayar işletmeni sertifikasına sahip olmak ya da öğrenimi sırasında zorunlu/seçmeli bilgisayar dersi aldığını transkript ile belgelemek." },
+    { "kod": "6506", "tur": "ozel", "duzey": "hepsi", "baslik": "B Sınıfı Sürücü Belgesi", "aciklama": "Tercih işlemlerinin son günü itibarıyla en az B sınıfı sürücü belgesine sahip olmak." },
+    { "kod": "6510", "tur": "ozel", "duzey": "hepsi", "baslik": "C / CE Sınıfı Sürücü Belgesi", "aciklama": "Ağır vasıta (C veya yeni tip CE sınıfı) sürücü belgesine sahip olmak." },
+    { "kod": "6512", "tur": "ozel", "duzey": "hepsi", "baslik": "D / DE Sınıfı Sürücü Belgesi", "aciklama": "Otobüs/yolcu taşımacılığı (D veya DE sınıfı) sürücü belgesine sahip olmak." },
+    { "kod": "6514", "tur": "ozel", "duzey": "hepsi", "baslik": "SRC Belgesi ve Psikoteknik", "aciklama": "Şoför kadrolarında SRC mesleki yeterlilik belgesi ve psikoteknik değerlendirme raporuna sahip olmak." },
+    { "kod": "7111", "tur": "ozel", "duzey": "hepsi", "baslik": "Özel Güvenlik Görevlisi Kimlik Kartı (Silahsız/Silahlı)", "aciklama": "5188 sayılı Kanun kapsamında geçerlilik süresi dolmamış özel güvenlik görevlisi kimlik kartına sahip olmak." },
+    { "kod": "7225", "tur": "ozel", "duzey": "hepsi", "baslik": "Güvenlik Soruşturması ve Arşiv Araştırması", "aciklama": "Atama öncesinde yapılacak güvenlik soruşturması ve/veya arşiv araştırmasının olumlu sonuçlanması." },
+    { "kod": "7247", "tur": "ozel", "duzey": "hepsi", "baslik": "Vardiyalı Çalışmaya Engel Olmaması", "aciklama": "24 saat esasına göre vardiyalı ve nöbet usulü çalışmaya sağlık yönünden engeli bulunmamak." },
+    { "kod": "7248", "tur": "ozel", "duzey": "hepsi", "baslik": "Arazi / Seyahat Şartı", "aciklama": "Şehir dışı görevlere, şantiye ve arazi şartlarında çalışmaya elverişli olmak." },
+    { "kod": "7300", "tur": "ozel", "duzey": "hepsi", "baslik": "Kurum Özel Şartları / Kılavuz Notu", "aciklama": "Bu kadro için kılavuzun sonundaki ilgili kurumun özel açıklamalar bölümünü mutlaka okuyun." },
+    { "kod": "7361", "tur": "ozel", "duzey": "lisans", "baslik": "YDS / e-YDS İngilizce Şartı", "aciklama": "Son başvuru tarihi itibarıyla geçerli YDS veya ÖSYM eşdeğer yabancı dil puanına sahip olmak (düzey kılavuzda belirtilir)." }
+  ]
+}

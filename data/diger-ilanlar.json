@@ -1,411 +1,411 @@
 {
- "meta": {
-  "aciklama": "İşçi ve diğer daimi kamu ilanları (aylık net yaklaşık 65 bin TL ve üstü). Geçici, TYP/İUP ve belediye şirketi ilanları yer almaz.",
-  "sonKontrol": "2026-12-12T21:05:00+03:00"
- },
- "ilanlar": [
-  {
-   "id": "dsi-5-bolge-isci-11",
-   "kategori": "isci",
-   "kurum": "DSİ 5. Bölge Müdürlüğü",
-   "baslik": "Beden işçisi (engelli ve eski hükümlü/TMY kontenjanı)",
-   "kadroSayisi": 11,
-   "iller": [
-    "Ankara",
-    "Çorum",
-    "Düzce"
-   ],
-   "secim": "Noter kurası (23 Aralık)",
-   "baslangic": "2026-12-07",
-   "bitis": "2026-12-11T23:59:00+03:00",
-   "aciklama": "Sürekli (daimi) işçi; yalnız engelli ve eski hükümlü/TMY adaylar başvurabilir. Başvuru İŞKUR e-Şube \"Açık İş İlanları\" bölümünden.",
-   "kaynakUrl": "https://esube.iskur.gov.tr",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "eti-maden-proses-13",
-   "kategori": "kit",
-   "kurum": "Eti Maden İşletmeleri Genel Müdürlüğü",
-   "baslik": "Proses işçisi (7 engelli, 6 eski hükümlü/TMY)",
-   "kadroSayisi": 13,
-   "iller": [
-    "Balıkesir",
-    "Eskişehir",
-    "Kütahya"
-   ],
-   "ogrenimMetin": "Lise",
-   "secim": "İŞKUR ilanı, kura/sınav",
-   "baslangic": "2026-12-07",
-   "bitis": "2026-12-11T23:59:00+03:00",
-   "aciklama": "Bandırma, Bigadiç, Emet ve Kırka bor işletmeleri için daimi işçi. Başvuru e-Devlet, İŞKUR e-Şube, İŞKUR Mobil ya da ALO 170.",
-   "kaynakUrl": "https://esube.iskur.gov.tr",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "zafer-ka-uzman-2",
-   "kategori": "ajans",
-   "kurum": "Zafer Kalkınma Ajansı",
-   "baslik": "Uzman personel",
-   "kadroSayisi": 2,
-   "iller": [
-    "Kütahya",
-    "Afyonkarahisar",
-    "Manisa",
-    "Uşak"
-   ],
-   "ogrenimMetin": "Lisans",
-   "secim": "Yazılı/sözlü sınav",
-   "baslangic": "2026-11-25",
-   "bitis": "2026-12-14T23:59:00+03:00",
-   "aciklama": "Belirsiz süreli iş sözleşmesi. Mülakata çağrılacaklar 18 Aralık'ta açıklanacak. Başvuru Kariyer Kapısı'ndan.",
-   "kaynakUrl": "https://kariyerkapisi.gov.tr/isealim",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "dika-uzman-4",
-   "kategori": "ajans",
-   "kurum": "Dicle Kalkınma Ajansı",
-   "baslik": "Uzman personel",
-   "kadroSayisi": 4,
-   "iller": [
-    "Mardin",
-    "Batman",
-    "Siirt",
-    "Şırnak"
-   ],
-   "ogrenimMetin": "Lisans",
-   "secim": "Yazılı/sözlü sınav",
-   "baslangic": "2026-12-04",
-   "bitis": "2026-12-18T23:59:00+03:00",
-   "aciklama": "Kalkınma Ajansları Personel Yönetmeliğine göre belirsiz süreli. İlan 14 Kasım 2026 Resmî Gazete'de; başvuru Kariyer Kapısı'ndan.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261114-4.htm",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "ankara-ka-2",
-   "kategori": "ajans",
-   "kurum": "Ankara Kalkınma Ajansı",
-   "baslik": "1 uzman, 1 destek personeli (büro görevlisi)",
-   "kadroSayisi": 2,
-   "iller": [
-    "Ankara"
-   ],
-   "ogrenimMetin": "Lisans",
-   "secim": "Sözlü sınav",
-   "baslangic": "2026-12-25",
-   "bitis": "2027-01-11T23:59:00+03:00",
-   "aciklama": "Uzman: KPSS P3 en az 80 ve YDS en az 70; büro görevlisi: KPSS P3 en az 70. Başvurular 25 Aralık'ta Kariyer Kapısı'nda açılıyor; sözlü sınava çağrılacaklar 20 Ocak 2027'de açıklanacak.",
-   "kaynakUrl": "https://kariyerkapisi.gov.tr/isealim",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "kuzka-uzman-4",
-   "kategori": "ajans",
-   "kurum": "Kuzey Anadolu Kalkınma Ajansı",
-   "baslik": "Uzman personel",
-   "kadroSayisi": 4,
-   "iller": [
-    "Kastamonu",
-    "Çankırı",
-    "Sinop"
-   ],
-   "ogrenimMetin": "Lisans",
-   "secim": "Yarışma sınavı",
-   "bitis": "2027-01-14T23:59:00+03:00",
-   "aciklama": "2025 veya 2026 KPSS puanıyla 29 lisans bölümünden başvuru; seyahat engeli olmamak. İlan 4 Aralık 2026 Resmî Gazete'de; başvuru Kariyer Kapısı'ndan.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4.htm",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "gtu-akademik-9",
-   "kategori": "akademik",
-   "kurum": "Gebze Teknik Üniversitesi",
-   "baslik": "4 araştırma görevlisi, 5 öğretim üyesi",
-   "kadroSayisi": 9,
-   "iller": [
-    "Kocaeli"
-   ],
-   "ogrenimMetin": "Lisans ve üstü",
-   "secim": "ALES ve giriş sınavı",
-   "bitis": "2026-12-21T23:59:00+03:00",
-   "aciklama": "İlan 7 Aralık 2026 Resmî Gazete'de. Araştırma görevlisi başvurularında son gün 21 Aralık, mesai bitimi.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4.htm",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "mersin-uni-akademik-103",
-   "kategori": "akademik",
-   "kurum": "Mersin Üniversitesi",
-   "baslik": "Öğretim üyesi ve öğretim elemanı (4 arş. gör., 20 öğr. gör., 79 öğretim üyesi)",
-   "kadroSayisi": 103,
-   "iller": [
-    "Mersin"
-   ],
-   "ogrenimMetin": "Lisans ve üstü",
-   "secim": "ALES ve giriş sınavı",
-   "bitis": "2026-12-17T23:59:00+03:00",
-   "aciklama": "Öğretim görevlisi kadrolarında genellikle ALES en az 70 isteniyor; kadro bazında şartlar ilan tablosunda.",
-   "kaynakUrl": "https://www.mersin.edu.tr",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "neu-akademik-7",
-   "kategori": "akademik",
-   "kurum": "Necmettin Erbakan Üniversitesi",
-   "baslik": "5 araştırma görevlisi, 2 öğretim görevlisi",
-   "kadroSayisi": 7,
-   "iller": [
-    "Konya"
-   ],
-   "ogrenimMetin": "Lisans ve üstü",
-   "secim": "ALES ve giriş sınavı (24 Aralık)",
-   "bitis": "2026-12-17T23:59:00+03:00",
-   "aciklama": "Ön değerlendirme 21 Aralık, sınav 24 Aralık 2026.",
-   "kaynakUrl": "https://www.erbakan.edu.tr",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "yalova-uni-akademik-10",
-   "kategori": "akademik",
-   "kurum": "Yalova Üniversitesi",
-   "baslik": "7 araştırma görevlisi, 3 öğretim görevlisi",
-   "kadroSayisi": 10,
-   "iller": [
-    "Yalova"
-   ],
-   "ogrenimMetin": "Lisans ve üstü",
-   "secim": "ALES ve giriş sınavı",
-   "bitis": "2026-12-16T23:59:00+03:00",
-   "kaynakUrl": "https://www.yalova.edu.tr",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "medeniyet-akademik-6",
-   "kategori": "akademik",
-   "kurum": "İstanbul Medeniyet Üniversitesi",
-   "baslik": "1 araştırma görevlisi, 1 öğretim görevlisi, 4 öğretim üyesi",
-   "kadroSayisi": 6,
-   "iller": [
-    "İstanbul"
-   ],
-   "ogrenimMetin": "Lisans ve üstü",
-   "secim": "ALES ve giriş sınavı",
-   "bitis": "2026-12-18T23:59:00+03:00",
-   "kaynakUrl": "https://www.medeniyet.edu.tr",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "maku-akademik-25",
-   "kategori": "akademik",
-   "kurum": "Burdur Mehmet Akif Ersoy Üniversitesi",
-   "baslik": "2 araştırma görevlisi, 23 öğretim görevlisi",
-   "kadroSayisi": 25,
-   "iller": [
-    "Burdur"
-   ],
-   "ogrenimMetin": "Lisans ve üstü",
-   "secim": "ALES ve giriş sınavı",
-   "bitis": "2026-12-14T23:59:00+03:00",
-   "kaynakUrl": "https://www.mehmetakif.edu.tr",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "btu-ogretim-uyesi",
-   "kategori": "akademik",
-   "kurum": "Bursa Teknik Üniversitesi",
-   "baslik": "Öğretim üyesi (mühendislik, uluslararası ilişkiler, sosyoloji)",
-   "iller": [
-    "Bursa"
-   ],
-   "ogrenimMetin": "Doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-22T23:59:00+03:00",
-   "kaynakUrl": "https://www.btu.edu.tr",
-   "eklenme": "2026-12-09"
-  },
-  {
-   "id": "inonu-ogretim-uyesi",
-   "kategori": "akademik",
-   "kurum": "İnönü Üniversitesi",
-   "baslik": "Öğretim üyesi",
-   "iller": [
-    "Malatya"
-   ],
-   "ogrenimMetin": "Doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-23T23:59:00+03:00",
-   "aciklama": "Başvuru akademi.inonu.edu.tr üzerinden çevrim içi.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-10.pdf",
-   "eklenme": "2026-12-10"
-  },
-  {
-   "id": "ahbv-ogretim-uyesi",
-   "kategori": "akademik",
-   "kurum": "Ankara Hacı Bayram Veli Üniversitesi",
-   "baslik": "Öğretim üyesi",
-   "iller": [
-    "Ankara"
-   ],
-   "ogrenimMetin": "Doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-23T23:59:00+03:00",
-   "aciklama": "Başvuru ilan.hacibayram.edu.tr üzerinden; şahsen veya postayla başvuru alınmaz.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-8.pdf",
-   "eklenme": "2026-12-10"
-  },
-  {
-   "id": "alku-ogretim-uyesi",
-   "kategori": "akademik",
-   "kurum": "Alanya Alaaddin Keykubat Üniversitesi",
-   "baslik": "Öğretim üyesi (2026/04)",
-   "iller": [
-    "Antalya"
-   ],
-   "ogrenimMetin": "Doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-24T23:59:00+03:00",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-19.pdf",
-   "eklenme": "2026-12-10"
-  },
-  {
-   "id": "sinop-ogretim-uyesi",
-   "kategori": "akademik",
-   "kurum": "Sinop Üniversitesi",
-   "baslik": "Öğretim üyesi",
-   "iller": [
-    "Sinop"
-   ],
-   "ogrenimMetin": "Doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-24T23:59:00+03:00",
-   "aciklama": "Başvuru personelilan.sinop.edu.tr üzerinden.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-21.pdf",
-   "eklenme": "2026-12-10"
-  },
-  {
-   "id": "bogazici-ogretim-uyesi",
-   "kategori": "akademik",
-   "kurum": "Boğaziçi Üniversitesi",
-   "baslik": "Öğretim üyesi",
-   "iller": [
-    "İstanbul"
-   ],
-   "ogrenimMetin": "Doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-25T23:59:00+03:00",
-   "aciklama": "Son başvuru tarihi için resmî ilana bakın (yayımdan itibaren 15 gün).",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-16.pdf",
-   "eklenme": "2026-12-11"
-  },
-  {
-   "id": "klu-ogretim-uyesi",
-   "kategori": "akademik",
-   "kurum": "Kırklareli Üniversitesi",
-   "baslik": "Öğretim üyesi",
-   "iller": [
-    "Kırklareli"
-   ],
-   "ogrenimMetin": "Doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-27T23:59:00+03:00",
-   "aciklama": "Başvuru yayımdan itibaren 15 gün; ayrıntı için resmî ilana bakın.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261212-4-8.pdf",
-   "eklenme": "2026-12-12"
-  },
-  {
-   "id": "tcdd-engelli-eski-hukumlu-67",
-   "kategori": "kit",
-   "kurum": "TCDD İşletmesi Genel Müdürlüğü",
-   "baslik": "Sürekli işçi: 47 engelli, 20 eski hükümlü/TMY",
-   "kadroSayisi": 67,
-   "iller": [
-    "*"
-   ],
-   "ogrenimMetin": "İŞKUR ilanına göre",
-   "secim": "İŞKUR listesi arasından noter kurası",
-   "baslangic": "2026-12-14T00:00:00+03:00",
-   "bitis": "2026-12-18T23:59:00+03:00",
-   "aciklama": "Başvurular İŞKUR'un ilgili il ilanlarından (esube.iskur.gov.tr); yalnızca engelli ve eski hükümlü/terör mağduru kontenjanı.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-5.pdf",
-   "eklenme": "2026-12-14"
-  },
-  {
-   "id": "ipekyolu-ka-2",
-   "kategori": "ajans",
-   "kurum": "İpekyolu Kalkınma Ajansı",
-   "baslik": "1 uzman, 1 destek personeli (büro görevlisi)",
-   "kadroSayisi": 2,
-   "iller": [
-    "Gaziantep",
-    "Adıyaman",
-    "Kilis"
-   ],
-   "secim": "Sözlü yarışma sınavı",
-   "baslangic": "2027-01-06T00:00:00+03:00",
-   "bitis": "2027-01-20T23:59:00+03:00",
-   "aciklama": "Sınava katılmaya hak kazananlar 25 Ocak 2027'de ilan edilir; başvuru Kariyer Kapısı'ndan.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-3.pdf",
-   "eklenme": "2026-12-14"
-  },
-  {
-   "id": "balikesir-ogretim-uyesi-1412",
-   "kategori": "akademik",
-   "kurum": "Balıkesir Üniversitesi",
-   "baslik": "Öğretim üyesi",
-   "iller": [
-    "Balıkesir"
-   ],
-   "ogrenimMetin": "Doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-29T23:59:00+03:00",
-   "aciklama": "Başvuru yayımdan itibaren 15 gün; ayrıntı için resmî ilana bakın.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-2.pdf",
-   "eklenme": "2026-12-14"
-  },
-  {
-   "id": "kafkas-ogretim-uyesi-1412",
-   "kategori": "akademik",
-   "kurum": "Kafkas Üniversitesi",
-   "baslik": "Öğretim üyesi ve öğretim görevlisi",
-   "iller": [
-    "Kars"
-   ],
-   "ogrenimMetin": "Yüksek lisans / doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-29T23:59:00+03:00",
-   "aciklama": "Başvuru yayımdan itibaren 15 gün; ayrıntı için resmî ilana bakın.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-10.pdf",
-   "eklenme": "2026-12-14"
-  },
-  {
-   "id": "suleyman-ogretim-uyesi-1412",
-   "kategori": "akademik",
-   "kurum": "Süleyman Demirel Üniversitesi",
-   "baslik": "Öğretim üyesi",
-   "iller": [
-    "Isparta"
-   ],
-   "ogrenimMetin": "Doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-29T23:59:00+03:00",
-   "aciklama": "Başvuru yayımdan itibaren 15 gün; ayrıntı için resmî ilana bakın.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-11.pdf",
-   "eklenme": "2026-12-14"
-  },
-  {
-   "id": "sirnak-ogretim-uyesi-1412",
-   "kategori": "akademik",
-   "kurum": "Şırnak Üniversitesi",
-   "baslik": "Öğretim üyesi",
-   "iller": [
-    "Şırnak"
-   ],
-   "ogrenimMetin": "Doktora",
-   "secim": "Bilimsel değerlendirme",
-   "bitis": "2026-12-29T23:59:00+03:00",
-   "aciklama": "Başvuru yayımdan itibaren 15 gün; ayrıntı için resmî ilana bakın.",
-   "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-12.pdf",
-   "eklenme": "2026-12-14"
-  }
- ]
+    "meta":  {
+                 "aciklama":  "İşçi ve diğer daimi kamu ilanları (aylık net yaklaşık 65 bin TL ve üstü). Geçici, TYP/İUP ve belediye şirketi ilanları yer almaz.",
+                 "sonKontrol":  "2026-12-17T11:40:00+03:00"
+             },
+    "ilanlar":  [
+                    {
+                        "id":  "dsi-5-bolge-isci-11",
+                        "kategori":  "isci",
+                        "kurum":  "DSİ 5. Bölge Müdürlüğü",
+                        "baslik":  "Beden işçisi (engelli ve eski hükümlü/TMY kontenjanı)",
+                        "kadroSayisi":  11,
+                        "iller":  [
+                                      "Ankara",
+                                      "Çorum",
+                                      "Düzce"
+                                  ],
+                        "secim":  "Noter kurası (23 Aralık)",
+                        "baslangic":  "2026-12-07",
+                        "bitis":  "2026-12-11T23:59:00+03:00",
+                        "aciklama":  "Sürekli (daimi) işçi; yalnız engelli ve eski hükümlü/TMY adaylar başvurabilir. Başvuru İŞKUR e-Şube \"Açık İş İlanları\" bölümünden.",
+                        "kaynakUrl":  "https://esube.iskur.gov.tr",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "eti-maden-proses-13",
+                        "kategori":  "kit",
+                        "kurum":  "Eti Maden İşletmeleri Genel Müdürlüğü",
+                        "baslik":  "Proses işçisi (7 engelli, 6 eski hükümlü/TMY)",
+                        "kadroSayisi":  13,
+                        "iller":  [
+                                      "Balıkesir",
+                                      "Eskişehir",
+                                      "Kütahya"
+                                  ],
+                        "ogrenimMetin":  "Lise",
+                        "secim":  "İŞKUR ilanı, kura/sınav",
+                        "baslangic":  "2026-12-07",
+                        "bitis":  "2026-12-11T23:59:00+03:00",
+                        "aciklama":  "Bandırma, Bigadiç, Emet ve Kırka bor işletmeleri için daimi işçi. Başvuru e-Devlet, İŞKUR e-Şube, İŞKUR Mobil ya da ALO 170.",
+                        "kaynakUrl":  "https://esube.iskur.gov.tr",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "zafer-ka-uzman-2",
+                        "kategori":  "ajans",
+                        "kurum":  "Zafer Kalkınma Ajansı",
+                        "baslik":  "Uzman personel",
+                        "kadroSayisi":  2,
+                        "iller":  [
+                                      "Kütahya",
+                                      "Afyonkarahisar",
+                                      "Manisa",
+                                      "Uşak"
+                                  ],
+                        "ogrenimMetin":  "Lisans",
+                        "secim":  "Yazılı/sözlü sınav",
+                        "baslangic":  "2026-11-25",
+                        "bitis":  "2026-12-14T23:59:00+03:00",
+                        "aciklama":  "Belirsiz süreli iş sözleşmesi. Mülakata çağrılacaklar 18 Aralık\u0027ta açıklanacak. Başvuru Kariyer Kapısı\u0027ndan.",
+                        "kaynakUrl":  "https://kariyerkapisi.gov.tr/isealim",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "dika-uzman-4",
+                        "kategori":  "ajans",
+                        "kurum":  "Dicle Kalkınma Ajansı",
+                        "baslik":  "Uzman personel",
+                        "kadroSayisi":  4,
+                        "iller":  [
+                                      "Mardin",
+                                      "Batman",
+                                      "Siirt",
+                                      "Şırnak"
+                                  ],
+                        "ogrenimMetin":  "Lisans",
+                        "secim":  "Yazılı/sözlü sınav",
+                        "baslangic":  "2026-12-04",
+                        "bitis":  "2026-12-18T23:59:00+03:00",
+                        "aciklama":  "Kalkınma Ajansları Personel Yönetmeliğine göre belirsiz süreli. İlan 14 Kasım 2026 Resmî Gazete\u0027de; başvuru Kariyer Kapısı\u0027ndan.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261114-4.htm",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "ankara-ka-2",
+                        "kategori":  "ajans",
+                        "kurum":  "Ankara Kalkınma Ajansı",
+                        "baslik":  "1 uzman, 1 destek personeli (büro görevlisi)",
+                        "kadroSayisi":  2,
+                        "iller":  [
+                                      "Ankara"
+                                  ],
+                        "ogrenimMetin":  "Lisans",
+                        "secim":  "Sözlü sınav",
+                        "baslangic":  "2026-12-25",
+                        "bitis":  "2027-01-11T23:59:00+03:00",
+                        "aciklama":  "Uzman: KPSS P3 en az 80 ve YDS en az 70; büro görevlisi: KPSS P3 en az 70. Başvurular 25 Aralık\u0027ta Kariyer Kapısı\u0027nda açılıyor; sözlü sınava çağrılacaklar 20 Ocak 2027\u0027de açıklanacak.",
+                        "kaynakUrl":  "https://kariyerkapisi.gov.tr/isealim",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "kuzka-uzman-4",
+                        "kategori":  "ajans",
+                        "kurum":  "Kuzey Anadolu Kalkınma Ajansı",
+                        "baslik":  "Uzman personel",
+                        "kadroSayisi":  4,
+                        "iller":  [
+                                      "Kastamonu",
+                                      "Çankırı",
+                                      "Sinop"
+                                  ],
+                        "ogrenimMetin":  "Lisans",
+                        "secim":  "Yarışma sınavı",
+                        "bitis":  "2027-01-14T23:59:00+03:00",
+                        "aciklama":  "2025 veya 2026 KPSS puanıyla 29 lisans bölümünden başvuru; seyahat engeli olmamak. İlan 4 Aralık 2026 Resmî Gazete\u0027de; başvuru Kariyer Kapısı\u0027ndan.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4.htm",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "gtu-akademik-9",
+                        "kategori":  "akademik",
+                        "kurum":  "Gebze Teknik Üniversitesi",
+                        "baslik":  "4 araştırma görevlisi, 5 öğretim üyesi",
+                        "kadroSayisi":  9,
+                        "iller":  [
+                                      "Kocaeli"
+                                  ],
+                        "ogrenimMetin":  "Lisans ve üstü",
+                        "secim":  "ALES ve giriş sınavı",
+                        "bitis":  "2026-12-21T23:59:00+03:00",
+                        "aciklama":  "İlan 7 Aralık 2026 Resmî Gazete\u0027de. Araştırma görevlisi başvurularında son gün 21 Aralık, mesai bitimi.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4.htm",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "mersin-uni-akademik-103",
+                        "kategori":  "akademik",
+                        "kurum":  "Mersin Üniversitesi",
+                        "baslik":  "Öğretim üyesi ve öğretim elemanı (4 arş. gör., 20 öğr. gör., 79 öğretim üyesi)",
+                        "kadroSayisi":  103,
+                        "iller":  [
+                                      "Mersin"
+                                  ],
+                        "ogrenimMetin":  "Lisans ve üstü",
+                        "secim":  "ALES ve giriş sınavı",
+                        "bitis":  "2026-12-17T23:59:00+03:00",
+                        "aciklama":  "Öğretim görevlisi kadrolarında genellikle ALES en az 70 isteniyor; kadro bazında şartlar ilan tablosunda.",
+                        "kaynakUrl":  "https://www.mersin.edu.tr",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "neu-akademik-7",
+                        "kategori":  "akademik",
+                        "kurum":  "Necmettin Erbakan Üniversitesi",
+                        "baslik":  "5 araştırma görevlisi, 2 öğretim görevlisi",
+                        "kadroSayisi":  7,
+                        "iller":  [
+                                      "Konya"
+                                  ],
+                        "ogrenimMetin":  "Lisans ve üstü",
+                        "secim":  "ALES ve giriş sınavı (24 Aralık)",
+                        "bitis":  "2026-12-17T23:59:00+03:00",
+                        "aciklama":  "Ön değerlendirme 21 Aralık, sınav 24 Aralık 2026.",
+                        "kaynakUrl":  "https://www.erbakan.edu.tr",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "yalova-uni-akademik-10",
+                        "kategori":  "akademik",
+                        "kurum":  "Yalova Üniversitesi",
+                        "baslik":  "7 araştırma görevlisi, 3 öğretim görevlisi",
+                        "kadroSayisi":  10,
+                        "iller":  [
+                                      "Yalova"
+                                  ],
+                        "ogrenimMetin":  "Lisans ve üstü",
+                        "secim":  "ALES ve giriş sınavı",
+                        "bitis":  "2026-12-16T23:59:00+03:00",
+                        "kaynakUrl":  "https://www.yalova.edu.tr",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "medeniyet-akademik-6",
+                        "kategori":  "akademik",
+                        "kurum":  "İstanbul Medeniyet Üniversitesi",
+                        "baslik":  "1 araştırma görevlisi, 1 öğretim görevlisi, 4 öğretim üyesi",
+                        "kadroSayisi":  6,
+                        "iller":  [
+                                      "İstanbul"
+                                  ],
+                        "ogrenimMetin":  "Lisans ve üstü",
+                        "secim":  "ALES ve giriş sınavı",
+                        "bitis":  "2026-12-18T23:59:00+03:00",
+                        "kaynakUrl":  "https://www.medeniyet.edu.tr",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "maku-akademik-25",
+                        "kategori":  "akademik",
+                        "kurum":  "Burdur Mehmet Akif Ersoy Üniversitesi",
+                        "baslik":  "2 araştırma görevlisi, 23 öğretim görevlisi",
+                        "kadroSayisi":  25,
+                        "iller":  [
+                                      "Burdur"
+                                  ],
+                        "ogrenimMetin":  "Lisans ve üstü",
+                        "secim":  "ALES ve giriş sınavı",
+                        "bitis":  "2026-12-14T23:59:00+03:00",
+                        "kaynakUrl":  "https://www.mehmetakif.edu.tr",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "btu-ogretim-uyesi",
+                        "kategori":  "akademik",
+                        "kurum":  "Bursa Teknik Üniversitesi",
+                        "baslik":  "Öğretim üyesi (mühendislik, uluslararası ilişkiler, sosyoloji)",
+                        "iller":  [
+                                      "Bursa"
+                                  ],
+                        "ogrenimMetin":  "Doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-22T23:59:00+03:00",
+                        "kaynakUrl":  "https://www.btu.edu.tr",
+                        "eklenme":  "2026-12-09"
+                    },
+                    {
+                        "id":  "inonu-ogretim-uyesi",
+                        "kategori":  "akademik",
+                        "kurum":  "İnönü Üniversitesi",
+                        "baslik":  "Öğretim üyesi",
+                        "iller":  [
+                                      "Malatya"
+                                  ],
+                        "ogrenimMetin":  "Doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-23T23:59:00+03:00",
+                        "aciklama":  "Başvuru akademi.inonu.edu.tr üzerinden çevrim içi.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-10.pdf",
+                        "eklenme":  "2026-12-10"
+                    },
+                    {
+                        "id":  "ahbv-ogretim-uyesi",
+                        "kategori":  "akademik",
+                        "kurum":  "Ankara Hacı Bayram Veli Üniversitesi",
+                        "baslik":  "Öğretim üyesi",
+                        "iller":  [
+                                      "Ankara"
+                                  ],
+                        "ogrenimMetin":  "Doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-23T23:59:00+03:00",
+                        "aciklama":  "Başvuru ilan.hacibayram.edu.tr üzerinden; şahsen veya postayla başvuru alınmaz.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261209-4-8.pdf",
+                        "eklenme":  "2026-12-10"
+                    },
+                    {
+                        "id":  "alku-ogretim-uyesi",
+                        "kategori":  "akademik",
+                        "kurum":  "Alanya Alaaddin Keykubat Üniversitesi",
+                        "baslik":  "Öğretim üyesi (2026/04)",
+                        "iller":  [
+                                      "Antalya"
+                                  ],
+                        "ogrenimMetin":  "Doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-24T23:59:00+03:00",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-19.pdf",
+                        "eklenme":  "2026-12-10"
+                    },
+                    {
+                        "id":  "sinop-ogretim-uyesi",
+                        "kategori":  "akademik",
+                        "kurum":  "Sinop Üniversitesi",
+                        "baslik":  "Öğretim üyesi",
+                        "iller":  [
+                                      "Sinop"
+                                  ],
+                        "ogrenimMetin":  "Doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-24T23:59:00+03:00",
+                        "aciklama":  "Başvuru personelilan.sinop.edu.tr üzerinden.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261210-4-21.pdf",
+                        "eklenme":  "2026-12-10"
+                    },
+                    {
+                        "id":  "bogazici-ogretim-uyesi",
+                        "kategori":  "akademik",
+                        "kurum":  "Boğaziçi Üniversitesi",
+                        "baslik":  "Öğretim üyesi",
+                        "iller":  [
+                                      "İstanbul"
+                                  ],
+                        "ogrenimMetin":  "Doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-25T23:59:00+03:00",
+                        "aciklama":  "Son başvuru tarihi için resmî ilana bakın (yayımdan itibaren 15 gün).",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261211-4-16.pdf",
+                        "eklenme":  "2026-12-11"
+                    },
+                    {
+                        "id":  "klu-ogretim-uyesi",
+                        "kategori":  "akademik",
+                        "kurum":  "Kırklareli Üniversitesi",
+                        "baslik":  "Öğretim üyesi",
+                        "iller":  [
+                                      "Kırklareli"
+                                  ],
+                        "ogrenimMetin":  "Doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-27T23:59:00+03:00",
+                        "aciklama":  "Başvuru yayımdan itibaren 15 gün; ayrıntı için resmî ilana bakın.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261212-4-8.pdf",
+                        "eklenme":  "2026-12-12"
+                    },
+                    {
+                        "id":  "tcdd-engelli-eski-hukumlu-67",
+                        "kategori":  "kit",
+                        "kurum":  "TCDD İşletmesi Genel Müdürlüğü",
+                        "baslik":  "Sürekli işçi: 47 engelli, 20 eski hükümlü/TMY",
+                        "kadroSayisi":  67,
+                        "iller":  [
+                                      "*"
+                                  ],
+                        "ogrenimMetin":  "İŞKUR ilanına göre",
+                        "secim":  "İŞKUR listesi arasından noter kurası",
+                        "baslangic":  "2026-12-14T00:00:00+03:00",
+                        "bitis":  "2026-12-18T23:59:00+03:00",
+                        "aciklama":  "Başvurular İŞKUR\u0027un ilgili il ilanlarından (esube.iskur.gov.tr); yalnızca engelli ve eski hükümlü/terör mağduru kontenjanı.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-5.pdf",
+                        "eklenme":  "2026-12-14"
+                    },
+                    {
+                        "id":  "ipekyolu-ka-2",
+                        "kategori":  "ajans",
+                        "kurum":  "İpekyolu Kalkınma Ajansı",
+                        "baslik":  "1 uzman, 1 destek personeli (büro görevlisi)",
+                        "kadroSayisi":  2,
+                        "iller":  [
+                                      "Gaziantep",
+                                      "Adıyaman",
+                                      "Kilis"
+                                  ],
+                        "secim":  "Sözlü yarışma sınavı",
+                        "baslangic":  "2027-01-06T00:00:00+03:00",
+                        "bitis":  "2027-01-20T23:59:00+03:00",
+                        "aciklama":  "Sınava katılmaya hak kazananlar 25 Ocak 2027\u0027de ilan edilir; başvuru Kariyer Kapısı\u0027ndan.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-3.pdf",
+                        "eklenme":  "2026-12-14"
+                    },
+                    {
+                        "id":  "balikesir-ogretim-uyesi-1412",
+                        "kategori":  "akademik",
+                        "kurum":  "Balıkesir Üniversitesi",
+                        "baslik":  "Öğretim üyesi",
+                        "iller":  [
+                                      "Balıkesir"
+                                  ],
+                        "ogrenimMetin":  "Doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-29T23:59:00+03:00",
+                        "aciklama":  "Başvuru yayımdan itibaren 15 gün; ayrıntı için resmî ilana bakın.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-2.pdf",
+                        "eklenme":  "2026-12-14"
+                    },
+                    {
+                        "id":  "kafkas-ogretim-uyesi-1412",
+                        "kategori":  "akademik",
+                        "kurum":  "Kafkas Üniversitesi",
+                        "baslik":  "Öğretim üyesi ve öğretim görevlisi",
+                        "iller":  [
+                                      "Kars"
+                                  ],
+                        "ogrenimMetin":  "Yüksek lisans / doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-29T23:59:00+03:00",
+                        "aciklama":  "Başvuru yayımdan itibaren 15 gün; ayrıntı için resmî ilana bakın.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-10.pdf",
+                        "eklenme":  "2026-12-14"
+                    },
+                    {
+                        "id":  "suleyman-ogretim-uyesi-1412",
+                        "kategori":  "akademik",
+                        "kurum":  "Süleyman Demirel Üniversitesi",
+                        "baslik":  "Öğretim üyesi",
+                        "iller":  [
+                                      "Isparta"
+                                  ],
+                        "ogrenimMetin":  "Doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-29T23:59:00+03:00",
+                        "aciklama":  "Başvuru yayımdan itibaren 15 gün; ayrıntı için resmî ilana bakın.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-11.pdf",
+                        "eklenme":  "2026-12-14"
+                    },
+                    {
+                        "id":  "sirnak-ogretim-uyesi-1412",
+                        "kategori":  "akademik",
+                        "kurum":  "Şırnak Üniversitesi",
+                        "baslik":  "Öğretim üyesi",
+                        "iller":  [
+                                      "Şırnak"
+                                  ],
+                        "ogrenimMetin":  "Doktora",
+                        "secim":  "Bilimsel değerlendirme",
+                        "bitis":  "2026-12-29T23:59:00+03:00",
+                        "aciklama":  "Başvuru yayımdan itibaren 15 gün; ayrıntı için resmî ilana bakın.",
+                        "kaynakUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261214-4-12.pdf",
+                        "eklenme":  "2026-12-14"
+                    }
+                ]
 }

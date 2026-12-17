@@ -1,0 +1,24 @@
+﻿İlankuşu masaüstü uygulaması
+============================
+
+KURULUM
+1. Bu zip dosyasını bir klasöre çıkar (zip'in içinden doğrudan çalıştırma).
+2. Kur.cmd dosyasına çift tıkla. Windows "Yayımcı doğrulanamadı" diye sorarsa "Çalıştır"ı seç.
+3. Kurulum bitince masaüstünde ve Başlat menüsünde İlankuşu simgesi olur.
+
+Yönetici izni gerekmez. Uygulama C:\Users\<kullanıcı>\AppData\Local\İlankuşu klasörüne kurulur.
+Kurulumdan sonra çıkardığın klasörü silebilirsin.
+
+NASIL ÇALIŞIR
+- İlankuşu kendi penceresinde açılır (bilgisayardaki Chrome ya da Edge ile, adres çubuğu olmadan).
+  İkisi de yoksa varsayılan tarayıcıda açılır.
+- İnternet varsa her açılışta sitenin en güncel sürümü açılır: yeni ilanlar ve uygulama
+  yenilikleri kendiliğinden gelir, ayrıca bir şey indirmen gerekmez.
+- İnternet yoksa bilgisayardaki kopya açılır; bu kopyadaki ilanlar saat başı arka planda
+  güncellenir (ayarlar.json -> veriAdresi).
+
+KALDIRMA
+Kaldir.cmd dosyasına çift tıkla (AppData\Local\İlankuşu klasöründe de var).
+Saatlik görev, kısayollar ve uygulama klasörü silinir.
+
+Sorun olursa: AppData\Local\İlankuşu\guncelleme.log dosyasında güncelleme kayıtları var.
