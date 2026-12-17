@@ -2771,82 +2771,9 @@ body { background:
     if (apr) h += '<div class="ornek-serit profil-serit"><span class="avatar">' + esc(basHarf(apr)) + '</span><span><b>' + esc(apr.ad) + '</b> profilindeki bilgiler kullanılıyor; burada yaptığın değişiklikler profiline kaydedilir.</span><a class="btn" href="#profil">Profilim</a></div>';
     else if (p.ornek) h += '<div class="ornek-serit"><span>Örnek bilgilerle gösteriliyor. Kendi bilgilerini girdiğinde sonuçlar anında güncellenir.</span><button type="button" class="btn" id="ornek-temizle">Formu boşalt</button></div>';
     else h += '<div class="ornek-serit"><span>Bu bilgileri profiline kaydedersen ilan listesi de sana göre süzülür.</span><button type="button" class="btn ana" id="robot-profil-kaydet">Profilime kaydet</button></div>';
-    // Özet
-    h += '<div class="kart"><h2>Özet</h2><div class="puan-ozet">' +
-      '<div><div class="buyuk">' + (puan && puan.siraIle ? sayi(puan.sira) + '<small>' + pt + ' başarı sıran' + (puan.siraTahmini ? ' (puanından tahmini)' : '') + '</small>' : puan ? puanYaz(puan.deger) + '<small>' + pt + '</small>' : '–<small>' + pt + ' başarı sıran</small>') + '</div></div>' +
-      '<div class="kucuk"><b>' + uygunlar.length + '</b><span>bölümüne uygun unvan</span></div>' +
-      '<div class="kucuk"><b>' + yuksek + '</b><span>unvanda şansın yüksek</span></div>' +
-      '<div class="kucuk"><b>' + uygunIlan.length + '</b><span>açık veya yakında ilan</span></div></div>' +
-      (puan && genel.enDusuk != null && genel.enYuksek != null ? konumHtml(puan.deger, genel, pt, !!puan.siraIle) : '') +
-      (puan && puan.siraIle ? '<p class="sira-not">' + (puan.siraTahmini ? pt + ' puanından tahmin edilen başarı sıran ≈ ' + sayi(puan.sira) + '. ' : '') + 'Bu sıra, tabanların oluştuğu ' + SIRA_YIL().taban + ' sınavında yaklaşık <b>' + puanYaz(puan.deger) + '</b> ' + pt + ' puanına denk geliyor. Sınav yılları farklı olduğu için robot unvan tabanlarıyla bu karşılığı, yani başarı sıranı kıyaslar.' + (puan.belirsiz ? ' Ortaöğretim için sıra karşılıkları daha az veriye dayanıyor; sonuçları yaklaşık oku.' : '') + '</p>' : '') +
-      '<p class="acik">' + [bolumAdi(p) ? esc(bolumAdi(p)) : '', puan && puan.ham != null && puan.siraIle ? pt + ' puanın ' + puanYaz(puan.ham) : ''].filter(Boolean).map(s => s + '. ').join('') + 'Son merkezi yerleştirmede (KPSS-2026/1) ' + esc(OGRENIM[p.duzey].toLocaleLowerCase('tr')) + ' düzeyinde ' + sayi(genel.kontenjan) + ' kontenjana ' + sayi(genel.tercihYapan) + ' aday tercih yaptı; yerleşme puanları ' + puanYaz(genel.enDusuk) + ' ile ' + puanYaz(genel.enYuksek) + ' arasındaydı.</p>' +
-      (!puan ? '<p class="uyari-kutu">' + pt + ' başarı sıranı (ya da puanını) girmeden şans hesaplanamaz. İkisi de ÖSYM sonuç belgende yazıyor.</p>' : '') + '</div>';
 
-    // Unvanlar
-    const gosterilen = S.tumUnvan ? sonuc : uygunlar;
-    const lo = 60, hi = 100, yuzde = v => clamp((v - lo) / (hi - lo) * 100, 0, 100);
-    h += '<div class="kart"><h2>Unvanlara göre şansın</h2><p class="acik">Mavi çubuk, KPSS-2026/1\'de bu unvana yerleşenlerin en düşük ve en yüksek puanı; altındaki ince çizgi 2025/2. Siyah işaret ' + (puan && puan.siraIle ? 'başarı sırana karşılık gelen ' + SIRA_YIL().taban + ' puanı' : 'senin puanın') + ', kesikli çizgi hesaba kattığımız güvenlik payı. Satırlardaki "taban sıra", en son yerleşen adayın yaklaşık başarı sırasıdır.</p>' +
-      '<div class="olcek" aria-hidden="true"><span></span><div class="eksen">' + [60, 70, 80, 90, 100].map(v => '<span style="left:' + yuzde(v) + '%">' + v + '</span>').join('') + '</div></div><div class="unvanlar">';
-    if (!gosterilen.length) h += '<p class="acik">Bu öğrenim düzeyi ve bölüm için kayıtlı unvan bulunamadı.</p>';
-    gosterilen.forEach(x => {
-      const k = x.k, r = x.r;
-      const sansHtml = x.uygunluk === 'degil' ? '<span class="sans" style="color:var(--muted)">Bölümün uymuyor</span>' : x.sans ? '<span class="sans s' + x.sans.kod + '"><span class="metre m' + x.sans.kod + '" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' + SANS[x.sans.kod].ad + (r && r.azVeri ? ' (az veri)' : '') + '</span>' : '<span class="sans" style="color:var(--muted)">' + (r ? 'Puan girilmedi' : 'Veri yok') + '</span>';
-      let bar = '<div class="ray"></div>';
-      if (k.d1 && k.d1.taban != null) bar += '<span class="ar1" style="left:' + yuzde(k.d1.taban) + '%;width:' + Math.max(1.2, yuzde(k.d1.tavan != null ? k.d1.tavan : k.d1.taban) - yuzde(k.d1.taban)) + '%"></span>';
-      if (k.d2 && k.d2.taban != null) bar += '<span class="ar2" style="left:' + yuzde(k.d2.taban) + '%;width:' + Math.max(1.2, yuzde(k.d2.tavan != null ? k.d2.tavan : k.d2.taban) - yuzde(k.d2.taban)) + '%"></span>';
-      if (x.sans && x.sans.pay > 0) bar += '<span class="pay" style="left:' + yuzde(x.sans.T) + '%" title="Güvenlik paylı taban"></span>';
-      if (puan) bar += '<span class="ben" style="left:' + yuzde(puan.deger) + '%"><i></i><b></b></span>';
-      const T24 = siraTablosu(SIRA_YIL().taban, pt);
-      const tSira = d => T24 && d.taban != null ? ' · taban sıra ≈ ' + siraKisa(puandanSira(T24, d.taban)) : '';
-      const d1 = k.d1 && k.d1.taban != null ? '<span>2026/1: ' + (k.d1.kontenjan != null ? sayi(k.d1.kontenjan) + ' kadro, ' : '') + puanYaz(k.d1.taban) + (k.d1.tavan != null && k.d1.tavan !== k.d1.taban ? '–' + puanYaz(k.d1.tavan) : '') + tSira(k.d1) + '</span>' : '<span>2026/1: kadro açılmadı</span>';
-      const d2 = k.d2 && k.d2.taban != null ? '<span>2025/2: ' + (k.d2.kontenjan != null ? (k.d2.yaklasik ? '~' : '') + sayi(k.d2.kontenjan) + ' kadro, ' : '') + puanYaz(k.d2.taban) + (k.d2.tavan != null && k.d2.tavan !== k.d2.taban ? '–' + puanYaz(k.d2.tavan) : '') + tSira(k.d2) + '</span>' : '';
-      const uyari = [];
-      if (x.belge === 'eksik') uyari.push(k.sertifika.not);
-      if (x.belge === 'kismi') uyari.push(k.sertifika.not);
-      if (x.uygunluk !== 'degil' && k.bolumNot) uyari.push(k.bolumNot);
-      if (k.not) uyari.push(k.not);
-      h += '<div class="unvan"><div class="ad"><b>' + esc(k.unvan) + '</b>' + sansHtml + '<br><button type="button" class="ilgi" data-ilgi="' + k.id + '" aria-pressed="' + (p.ilgi[k.id] ? 'true' : 'false') + '">' + (p.ilgi[k.id] ? 'İlgileniyorum' : 'İlgileniyorum olarak işaretle') + '</button></div>' +
-        '<div class="bar" role="img" aria-label="' + esc(k.unvan + ' puan aralığı') + '">' + bar + '</div>' +
-        '<div class="detay-satir">' + d1 + d2 + '</div>' +
-        (uyari.length ? '<div class="uyari-satir">' + uyari.map(esc).join(' ') + '</div>' : '') +
-        (k.ornekler && k.ornekler.length ? '<details><summary>Örnek kadrolar</summary><ul>' + k.ornekler.map(o => '<li>' + esc(o[0]) + ', ' + esc(o[1]) + ': ' + sayi(o[2]) + ' kadro, en düşük ' + puanYaz(o[3]) + ' (' + esc(o[4]) + ')</li>').join('') + '</ul></details>' : '') +
-        '</div>';
-    });
-    h += '</div>';
-    const uymayanUnvan = sonuc.length - uygunlar.length;
-    if (uymayanUnvan > 0) h += '<button type="button" class="btn goster-tum" id="tum-unvan">' + (S.tumUnvan ? 'Sadece bölümüme uygun unvanları göster' : 'Bölümüne uymayan ' + uymayanUnvan + ' unvanı da göster') + '</button>';
-    h += '</div>';
-
-    // Plan
-    h += '<div class="kart"><h2>30 tercihin için dağılım önerisi</h2>';
-    if (!plan.satirlar.length) h += '<p class="acik">' + (puan ? 'Puanın bu dönemin unvan tabanlarına yetmiyor görünüyor. Kurum ilanlarını ve KPSS\'siz alımları takip et; güvenlik payını kapatıp tekrar bakabilirsin.' : 'Plan için puanını veya netlerini gir.') + '</p>';
-    else {
-      const balon = [];
-      plan.satirlar.forEach(s => { for (let i = s.bas; i <= s.son; i++) balon.push('<span class="g-' + s.grup + '">' + i + '</span>'); });
-      for (let i = plan.toplam + 1; i <= 30; i++) balon.push('<span>' + i + '</span>');
-      const grupAd = { iddiali: 'İddialı', hedef: 'Hedef', guvenli: 'Güvenli' };
-      const say = g => plan.satirlar.filter(x => x.grup === g).reduce((a, x) => a + x.adet, 0);
-      h += '<div class="plan-lejant">' + ['iddiali', 'hedef', 'guvenli'].map(g => '<span><i class="g-' + g + '"></i>' + grupAd[g] + ' <b>' + say(g) + '</b></span>').join('') + (plan.toplam < 30 ? '<span><i></i>Boş <b>' + (30 - plan.toplam) + '</b></span>' : '') + '</div>' +
-        '<div class="kabarcik-serit" aria-hidden="true">' + balon.join('') + '</div>' +
-        '<ul class="plan-liste">' + plan.satirlar.map(s => '<li class="g-' + s.grup + '"><span class="aralik">' + s.bas + (s.son > s.bas ? '–' + s.son : '') + '</span><span><b>' + grupAd[s.grup] + ':</b> ' + esc(s.x.k.unvan) + ' (' + s.adet + ' tercih). ' + esc(planNotu(s)) + '</span></li>').join('') + '</ul>' +
-        '<p class="kural"><b>Sıralama kuralı:</b> ÖSYM önce puanı yüksek adayı yerleştirir ve seni listende puanının yettiği ilk tercihe yerleştirir. Bu yüzden listeyi gerçekten en çok istediğin kadrodan başlat; üstteki iddialı tercihler alttaki güvenli tercihlere yerleşmeni engellemez. Gitmeyeceğin bir kadroyu hiç yazma.</p>';
-    }
-    h += '</div>';
-
-    // İlanlar
-    h += '<div class="kart"><h2>Şu an başvurabileceğin ilanlar</h2><p class="acik">Merkezi yerleştirme dışında kurumların kendi ilanları da var. Öğrenim, puan türü, yaş ve bölüm bilgine göre süzdük.</p><div class="eslesme">';
-    if (!uygunIlan.length) h += '<p class="acik">Şu an temel şartlarına uyan açık ilan görünmüyor.</p>';
-    uygunIlan.forEach(({ il, e }) => {
-      const tt = TUR[il.tur] || TUR.kpssli;
-      h += '<a href="#ilan-' + esc(il.id) + '"><span class="mini-ikon" style="--tile:' + tt.tile + '" aria-hidden="true">' + svgIkon(il.ikon, 17) + '</span><span class="rozet ' + e.seviye + '">' + (e.seviye === 'uygun' ? 'Uygun görünüyor' : 'Kontrol et') + '</span><span class="metin"><b>' + esc(il.kurumKisa || il.kurum) + ': ' + (il.kadroSayisi != null ? sayi(il.kadroSayisi) + ' ' : '') + esc(il.posterAlt || il.baslik) + '</b><span class="neden">' + esc(e.neden.slice(0, 3).join('. ')) + '</span></span><span class="pill ' + e.d.kod + '">' + esc(e.d.metin) + '</span></a>';
-    });
-    h += '</div>' + (uymayan ? '<p class="acik">' + uymayan + ' ilan öğrenim, puan, yaş veya bölüm şartın nedeniyle sana uygun görünmüyor.</p>' : '') + '</div>';
-
-    // Merkezi yerleştirme kadroları (nitelik kodlarıyla)
+    // Memurlar.net tarzı KPSS Tercih Robotu (Kadro, Nitelik Kodu ve 30'lu Tercih Listesi)
     h += merkeziKadrolarHtml(p, puan);
-
-    // Tercih listem
-    h += tercihListesiHtml(puan);
 
     // ÖSYM Nitelik Kodları Çözümleyici
     h += '<div class="kart" id="nitelik-kart"><h2>ÖSYM nitelik kodu çözümleyici</h2>' +
@@ -2855,14 +2782,6 @@ body { background:
       '<div class="ar-filtre"><label class="genis"><span>Kod veya anahtar kelime</span><input id="nk-ara" type="search" placeholder="Örn. 4001, 6225, ehliyet, bilgisayar, hukuk"></label>' +
       '<label><span>Tür</span><select id="nk-tur"><option value="hepsi">Tüm kodlar</option><option value="ogrenim">Öğrenim (2xxx / 3xxx / 4xxx)</option><option value="ozel">Özel şart (6xxx / 7xxx / 1xxx)</option></select></label></div>' +
       '<div id="nk-sonuc"></div></div>';
-
-    // Yöntem
-    h += '<details class="kart yontem"><summary>Nasıl hesaplıyoruz?</summary>' +
-      '<p>Taban ve tavan puanlar ÖSYM\'nin KPSS-2026/1 (sonuçlar 24 Temmuz 2026) ve KPSS-2025/2 yerleştirme sonuçlarından unvan bazında derlendi. 2026/1\'de 2024 KPSS puanları kullanıldı; KPSS-2026/2\'de (tercihler 17–24 Aralık) 2026 puanlarının kullanılması bekleniyor, bu yüzden tabanlar kayabilir.</p>' +
-      '<p>Şans etiketi, puanının unvanın en düşük ve en yüksek yerleşme puanı arasındaki konumuna göre verilir. Temkinli hesap açıkken tabanlara 1,5 puan eklenir; "kendi bölgemde" seçeneği 1, "sadece büyükşehir" seçeneği 3 puan daha ekler, çünkü popüler illerde tabanlar yüksek oluşur.</p>' +
-      '<p>Yerleştirmede adaylar puana göre sıralanır; başarı sırası bu sıralamadaki yeri gösterir. Tabanlar 2024 KPSS puanlarıyla oluştuğu, sen ise 2026 sınavına girdiğin için robot karşılaştırmayı başarı sırası üzerinden yapar: sıran, 2024 sınavında aynı sıraya denk gelen puana çevrilir. Bu çeviri, adayların paylaştığı 2024 sonuç belgeleri ve yayımlanan 2026 dağılım tahminleriyle kurulmuş yaklaşık bir tabloya dayanır; lisans için daha çok, ön lisans ve ortaöğretim için daha az veri vardır. KPSS-2026/2 sonuçları açıklanınca tabanlar 2026 puanlarıyla güncellenecek.</p>' +
-      '<p>Kadro bazında kesin uygunluk, kılavuzdaki nitelik kodlarına bağlıdır. Tercih yapmadan önce ÖSYM kılavuzunu mutlaka oku.</p>' +
-      '<ul>' + (S.kadroMeta.kaynaklar || []).map(k => '<li><a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a></li>').join('') + '</ul></details>';
 
     $('#robot-sonuc').innerHTML = h;
     if (!S.robotIstat && location.hash === '#robot') { S.robotIstat = true; istatistik('robot-sonuc'); }
