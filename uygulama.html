@@ -1758,7 +1758,7 @@ body { background:
   const ORNEK_PROFIL = { ornek: true, duzey: 'lisans', puan: '78,40', siralama: '', puanlar: { P3: { puan: '78,40', sira: '' } }, dogum: '1999-06-15', bolum: 'isletme', belgeler: ['ehliyet-b'], yds: '', ydsDil: 'İngilizce', esneklik: 'her', risk: 'dengeli', temkin: true, ilgi: {} };
 
   /* ---------- Durum ---------- */
-  const S = { meta: {}, ilanlar: [], kadroMeta: {}, kadrolar: [], nitelikKodlari: [], filtre: { tur: 'hepsi', durum: 'aktif', ogrenim: 'hepsi', puan: 'hepsi', ara: '', sira: 'aciliyet', ziyaret: false, akis: 'tum', il: '', kurumTur: 'hepsi', sinavsiz: false, herBolum: false }, gorunum: 'liste', posterBicim: 'gonderi', hesap: null, bulut: null, profilForm: null, eslesmeOnbellek: null, secili: null, dl: null, profil: null, liste: [], tumUnvan: false, tumIlan: false, gecmis: false, ziyaretYeni: new Set(), posterler: new Map(), veriImza: '', sonYukleme: 0 };
+  const S = { meta: {}, ilanlar: [], kadroMeta: {}, kadrolar: [], nitelikKodlari: [], merkeziMeta: {}, merkeziKadrolar: [], filtre: { tur: 'hepsi', durum: 'aktif', ogrenim: 'hepsi', puan: 'hepsi', ara: '', sira: 'aciliyet', ziyaret: false, akis: 'tum', il: '', kurumTur: 'hepsi', sinavsiz: false, herBolum: false }, gorunum: 'liste', posterBicim: 'gonderi', hesap: null, bulut: null, profilForm: null, eslesmeOnbellek: null, secili: null, dl: null, profil: null, liste: [], tumUnvan: false, tumIlan: false, gecmis: false, ziyaretYeni: new Set(), posterler: new Map(), veriImza: '', sonYukleme: 0 };
 
   /* ---------- Yardımcılar ---------- */
   const $ = (s, el) => (el || document).querySelector(s);
@@ -2842,6 +2842,9 @@ body { background:
     });
     h += '</div>' + (uymayan ? '<p class="acik">' + uymayan + ' ilan öğrenim, puan, yaş veya bölüm şartın nedeniyle sana uygun görünmüyor.</p>' : '') + '</div>';
 
+    // Merkezi yerleştirme kadroları (nitelik kodlarıyla)
+    h += merkeziKadrolarHtml(p, puan);
+
     // Tercih listem
     h += tercihListesiHtml(puan);
 
@@ -2864,7 +2867,76 @@ body { background:
     $('#robot-sonuc').innerHTML = h;
     if (!S.robotIstat && location.hash === '#robot') { S.robotIstat = true; istatistik('robot-sonuc'); }
     robotOlaylari();
+    merkeziKadrolarBagla(p, puan);
     nitelikKodlariBagla();
+  }
+  const NITELIK_BOLUM = {
+    '3003': /adalet|ceza infaz/, '3173': /muhasebe|vergi/, '3179': /buro yonetim|sekreter/, '3249': /bilgisayar|yazilim|bilisim/,
+    '3290': /elektrik|elektronik/, '3319': /insaat|yapi ressam/, '3366': /tibbi dokumantasyon|sekreter/,
+    '4419': /hukuk/, '4421': /iktisat|ekonomi/, '4426': /isletme/, '4431': /isletme|iktisat|maliye|kamu yonetim|siyaset/,
+    '4459': /maliye/, '4503': /kamu yonetim|siyaset/, '4531': /bilgisayar|yazilim|bilisim/, '4605': /hemsire/,
+    '4611': /elektrik|elektronik/, '4639': /makine/, '4669': /insaat/, '4747': /mimarlik/
+  };
+  function merkeziKadroEslesir(k, p) {
+    if (!k || k.duzey !== p.duzey) return null;
+    const nits = k.nitelikler || [];
+    const neden = [];
+    let kontrol = false;
+    const bAd = katla(bolumAdi(p) || '');
+    const genelKod = { ortaogretim: '2001', onlisans: '3001', lisans: '4001' }[p.duzey];
+    const egitimKodlari = nits.filter(c => /^[234]\d{3}$/.test(c));
+    if (egitimKodlari.length && !egitimKodlari.includes(genelKod)) {
+      const eslesti = egitimKodlari.some(c => NITELIK_BOLUM[c] && NITELIK_BOLUM[c].test(bAd));
+      if (!eslesti) {
+        if (!p.bolum || /^diger-/.test(p.bolum)) { kontrol = true; neden.push('Bölüm kodunu (' + egitimKodlari.join(', ') + ') kontrol et'); }
+        else return null;
+      }
+    }
+    const belgeler = p.belgeler || [];
+    if (nits.includes('1101')) { if (p.cinsiyet === 'kadin') return null; if (!p.cinsiyet) { kontrol = true; neden.push('Yalnız erkek (1101)'); } }
+    if (nits.includes('1103')) { if (p.cinsiyet === 'erkek') return null; if (!p.cinsiyet) { kontrol = true; neden.push('Yalnız kadın (1103)'); } }
+    if (nits.includes('6225') && !belgeler.includes('bilgisayar')) { kontrol = true; neden.push('Bilgisayar sertifikası/dersi (6225)'); }
+    if (nits.includes('6506') && !belgeler.some(b => /^ehliyet-/.test(b))) { kontrol = true; neden.push('B sınıfı ehliyet (6506)'); }
+    if (nits.includes('6510') && !belgeler.includes('ehliyet-c') && !belgeler.includes('ehliyet-d')) { kontrol = true; neden.push('C/CE ehliyet (6510)'); }
+    if (nits.includes('6512') && !belgeler.includes('ehliyet-d')) { kontrol = true; neden.push('D/DE ehliyet (6512)'); }
+    if (nits.includes('6514') && !belgeler.includes('src')) { kontrol = true; neden.push('SRC ve psikoteknik (6514)'); }
+    if (nits.includes('7111') && !belgeler.includes('guvenlik-silahsiz') && !belgeler.includes('guvenlik-silahli')) { kontrol = true; neden.push('Özel güvenlik kimlik kartı (7111)'); }
+    if (nits.includes('7361')) { kontrol = true; neden.push('YDS şartı (7361)'); }
+    return { seviye: kontrol ? 'kontrol' : 'uygun', neden };
+  }
+  function merkeziKadrolarHtml(p, puan) {
+    const donem = (S.merkeziMeta && S.merkeziMeta.donem) || 'KPSS-2026/2';
+    const beklenen = S.merkeziMeta && S.merkeziMeta.durum === 'bekleniyor';
+    return '<div class="kart" id="merkezi-kadrolar-kart"><h2>Profiline uygun merkezi kadrolar</h2>' +
+      '<p class="acik"><b>' + esc(donem) + '.</b> Öğrenim düzeyin, bölümün, belgelerin ve nitelik kodlarına göre otomatik süzülür.' + (beklenen ? ' Şu an referans kadrolarla önizleme gösteriliyor; ÖSYM kılavuzu çıktığı anda gerçek KPSS-2026/2 kadroları buraya yüklenecek.' : '') + '</p>' +
+      '<div class="ar-filtre"><label class="genis"><span>Kurum, unvan, şehir veya nitelik kodu ara</span><input id="mk-ara" type="search" placeholder="Örn. Ankara, VHKİ, 4001, 6225"></label>' +
+      '<label><span>Şehir</span><select id="mk-il"><option value="tum">Tüm iller</option><option value="profil">Sadece profilimdeki iller</option></select></label></div>' +
+      '<div id="mk-sonuc"></div></div>';
+  }
+  function merkeziKadrolarBagla(p, puan) {
+    const ara = $('#mk-ara'), ilSel = $('#mk-il'), out = $('#mk-sonuc');
+    if (!ara || !ilSel || !out) return;
+    const nkMap = new Map((S.nitelikKodlari || []).map(x => [x.kod, x.baslik]));
+    const ciz = () => {
+      const q = katla(ara.value.trim()), sadeceIl = ilSel.value === 'profil' && p.iller && p.iller.length;
+      const liste = (S.merkeziKadrolar || []).map(k => ({ k, e: merkeziKadroEslesir(k, p) })).filter(x => {
+        if (!x.e) return false;
+        if (sadeceIl && !p.iller.includes(x.k.sehir)) return false;
+        if (q && !katla(x.k.kurum + ' ' + x.k.unvan + ' ' + x.k.sehir + ' ' + x.k.kod + ' ' + (x.k.nitelikler || []).join(' ')).includes(q)) return false;
+        return true;
+      }).sort((a, b) => (a.e.seviye === 'uygun' ? 0 : 1) - (b.e.seviye === 'uygun' ? 0 : 1) || (a.k.taban || 0) - (b.k.taban || 0));
+      if (!liste.length) { out.innerHTML = '<p class="acik">Profilindeki öğrenim ve bölümle eşleşen kayıtlı kadro bulunamadı.</p>'; return; }
+      out.innerHTML = '<div class="eslesme">' + liste.slice(0, 30).map(({ k, e }) => {
+        const kodlar = (k.nitelikler || []).map(c => '<span title="' + esc(nkMap.get(c) || c) + '">' + esc(c) + '</span>').join(' · ');
+        return '<div style="display:grid;gap:4px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg)">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b>' + esc(k.kurum) + ' — ' + esc(k.unvan) + '</b><span class="rozet ' + e.seviye + '">' + (e.seviye === 'uygun' ? 'Uygun' : 'Kontrol et') + '</span></div>' +
+          '<div style="font-size:13px;color:var(--ink-2)">' + esc(k.sehir) + ' · ' + sayi(k.kontenjan) + ' kadro' + (k.taban != null ? ' · Önceki taban: ' + puanYaz(k.taban) : '') + ' · Nitelik: ' + kodlar + '</div>' +
+          (e.neden.length ? '<div style="font-size:12.5px;color:#b45309">Kontrol: ' + esc(e.neden.join(' · ')) + '</div>' : '') + '</div>';
+      }).join('') + '</div>';
+    };
+    ara.addEventListener('input', ciz);
+    ilSel.addEventListener('change', ciz);
+    ciz();
   }
   function nitelikKodlariBagla() {
     const ara = $('#nk-ara'), tur = $('#nk-tur'), out = $('#nk-sonuc');
@@ -4576,6 +4648,7 @@ body { background:
         S.canli = S.canli || null; // canli.json artık üretilmiyor (Kariyer Kapısı taraması elle yapılıyor)
         S.duyuruOto = await al('data/duyurular.json').then(JSON.parse).catch(() => S.duyuruOto || null);
         S.nitelikKodlari = await al('data/nitelik-kodlari.json').then(JSON.parse).then(x => x.kodlar || []).catch(() => S.nitelikKodlari || []);
+        await al('data/merkezi-kadrolar.json').then(JSON.parse).then(x => { S.merkeziMeta = x.meta || {}; S.merkeziKadrolar = x.kadrolar || []; }).catch(() => {});
       }
     }
     S.bilinenGuid = null;

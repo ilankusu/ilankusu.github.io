@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "donem": "KPSS-2026/2 (ÖSYM kılavuzu bekleniyor — referans kadrolarla önizleme)",
+    "durum": "bekleniyor",
+    "guncelleme": "2026-12-17",
+    "aciklama": "ÖSYM KPSS-2026/2 kılavuzu yayımlandığında tüm kadrolar ve nitelik kodları otomatik olarak bu dosyaya işlenecektir."
+  },
+  "kadrolar": [
+    { "kod": "2026-1-001", "kurum": "Gelir İdaresi Başkanlığı", "unvan": "Veri Hazırlama ve Kontrol İşletmeni", "sehir": "Ankara", "duzey": "lisans", "kontenjan": 15, "nitelikler": ["4001", "6225", "7225"], "taban": 86.4, "ornek": true },
+    { "kod": "2026-1-002", "kurum": "Karayolları Genel Müdürlüğü", "unvan": "Memur", "sehir": "İstanbul", "duzey": "lisans", "kontenjan": 8, "nitelikler": ["4431", "7225"], "taban": 84.1, "ornek": true },
+    { "kod": "2026-1-003", "kurum": "Devlet Su İşleri Genel Müdürlüğü", "unvan": "Mühendis (İnşaat)", "sehir": "İzmir", "duzey": "lisans", "kontenjan": 6, "nitelikler": ["4669", "7248"], "taban": 85.8, "ornek": true },
+    { "kod": "2026-1-004", "kurum": "TEİAŞ Genel Müdürlüğü", "unvan": "Mühendis (Elektrik-Elektronik)", "sehir": "Ankara", "duzey": "lisans", "kontenjan": 10, "nitelikler": ["4611", "7361"], "taban": 87.2, "ornek": true },
+    { "kod": "2026-1-005", "kurum": "TCDD Taşımacılık A.Ş.", "unvan": "Memur", "sehir": "Eskişehir", "duzey": "onlisans", "kontenjan": 12, "nitelikler": ["3001", "7247"], "taban": 82.9, "ornek": true },
+    { "kod": "2026-1-006", "kurum": "Sosyal Güvenlik Kurumu", "unvan": "Büro Personeli / VHKİ", "sehir": "Bursa", "duzey": "onlisans", "kontenjan": 10, "nitelikler": ["3179", "6225"], "taban": 80.5, "ornek": true },
+    { "kod": "2026-1-007", "kurum": "Üniversite Hastaneleri", "unvan": "Tıbbi Sekreter", "sehir": "Konya", "duzey": "onlisans", "kontenjan": 14, "nitelikler": ["3366"], "taban": 78.4, "ornek": true },
+    { "kod": "2026-1-008", "kurum": "Milli Eğitim Bakanlığı (Merkez/Taşra)", "unvan": "Hizmetli / Destek", "sehir": "Ankara", "duzey": "ortaogretim", "kontenjan": 20, "nitelikler": ["2001"], "taban": 81.2, "ornek": true },
+    { "kod": "2026-1-009", "kurum": "DHMİ Genel Müdürlüğü", "unvan": "Şoför", "sehir": "Antalya", "duzey": "ortaogretim", "kontenjan": 5, "nitelikler": ["2001", "6506", "6514"], "taban": 79.6, "ornek": true },
+    { "kod": "2026-1-010", "kurum": "Toprak Mahsulleri Ofisi (TMO)", "unvan": "Koruma ve Güvenlik Görevlisi", "sehir": "Adana", "duzey": "ortaogretim", "kontenjan": 6, "nitelikler": ["2001", "7111", "7247"], "taban": 77.8, "ornek": true }
+  ]
+}
