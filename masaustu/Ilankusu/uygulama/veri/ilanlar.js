@@ -1,6 +1,6 @@
 window.__KR_ILANLAR = {
     "meta":  {
-                 "sonKontrol":  "2026-12-17T11:40:00+03:00",
+                 "sonKontrol":  "2026-12-17T15:25:00+03:00",
                  "sonrakiKontrol":  "2026-12-08T17:00:00+03:00",
                  "kontrolSikligi":  "her gün 09.00, 17.00 ve 21.00",
                  "kaynaklar":  [
@@ -3680,8 +3680,8 @@ window.__KR_ILANLAR = {
                                                          "P94"
                                                      ],
                                      "taban":  null,
-                                     "yil":  "2026 KPSS (beklenen)",
-                                     "aciklama":  "Lisans P3, önlisans P93, ortaöğretim P94. Kadro sayısı ve nitelik kodları kılavuzla açıklanacak."
+                                     "yil":  "2026 KPSS (P3: 6 Eyl, P93: 4 Eki, P94: 25 Eki)",
+                                     "aciklama":  "Lisans P3, önlisans P93, ortaöğretim P94. Kadro ve nitelik kodları yayımlanan ÖSYM kılavuzunda yer almaktadır."
                                  },
                         "yas":  {
                                     "aciklama":  "Kadroya göre kılavuzda.",
@@ -3692,25 +3692,26 @@ window.__KR_ILANLAR = {
                         "bolumTags":  null,
                         "bolumAciklama":  "Nitelik kodlarına göre.",
                         "sartlar":  [
-                                        "Tercih kılavuzu 17 Kasım itibarıyla yayımlanmadı.",
-                                        "2026/1\u0027de en fazla 30 tercih yapılabildi, tercih ücreti 170 TL\u0027ydi.",
-                                        "2026/1\u0027de 2.083 kontenjana 249.297 aday tercih yaptı."
+                                        "Tercihler 17 Aralık 2026 saat 14.45\u0027te başladı; 24 Aralık 2026 saat 23.59\u0027da sona erer (süre uzatılmayacaktır).",
+                                        "En fazla 30 tercih yapılabilir; tercih ücreti alınmamaktadır.",
+                                        "Özel koşullarda istenen sertifika, ehliyet ve belgeler 24 Aralık 2026 itibarıyla sağlanmış olmalıdır."
                                     ],
                         "dagilim":  [
-                                        "Kontenjan kılavuzla açıklanacak"
+                                        "Ortaöğretim (Tablo-1), Ön Lisans (Tablo-2) ve Lisans (Tablo-3) kadroları ÖSYM kılavuzunda."
                                     ],
                         "basvuru":  {
-                                        "baslangic":  "2026-12-17T00:00:00+03:00",
+                                        "baslangic":  "2026-12-17T14:45:00+03:00",
                                         "bitis":  "2026-12-24T23:59:00+03:00",
                                         "yontem":  "ÖSYM Aday İşlemleri Sistemi (ais.osym.gov.tr).",
                                         "adres":  "ais.osym.gov.tr",
-                                        "adresUrl":  "https://ais.osym.gov.tr"
+                                        "adresUrl":  "https://ais.osym.gov.tr",
+                                        "ucret":  "Yok"
                                     },
                         "secim":  "Puan üstünlüğü ve tercih sırasına göre ÖSYM yerleştirmesi.",
                         "takvim":  [
 
                                    ],
-                        "not":  "Tarihler ÖSYM takvimindeki tercih dönemidir; kesin bilgi kılavuzla gelir.",
+                        "not":  "KPSS-2026/2 Tercih Kılavuzu 17 Aralık 2026\u0027da yayımlandı. Tercihler 24 Aralık 2026 saat 23.59\u0027a kadar ais.osym.gov.tr üzerinden yapılır.",
                         "kisa":  [
                                      {
                                          "e":  "Kimler",
@@ -3718,32 +3719,44 @@ window.__KR_ILANLAR = {
                                      },
                                      {
                                          "e":  "Puan",
-                                         "d":  "P3 / P93 / P94"
+                                         "d":  "2026 P3 / P93 / P94"
                                      },
                                      {
                                          "e":  "Tercih",
-                                         "d":  "En fazla 30 (2026/1)"
+                                         "d":  "En fazla 30, ücretsiz"
                                      },
                                      {
-                                         "e":  "Yer",
-                                         "d":  "ÖSYM AİS"
+                                         "e":  "Son gün",
+                                         "d":  "24 Aralık, 23.59"
                                      }
                                  ],
                         "kaynaklar":  [
                                           {
-                                              "ad":  "Resmî ilan metni — ÖSYM, 23 Kasım 2026",
-                                              "url":  "https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR"
+                                              "ad":  "Resmî duyuru — ÖSYM, 17 Aralık 2026",
+                                              "url":  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi"
                                           },
                                           {
-                                              "ad":  "Başvuru sayfası",
+                                              "ad":  "Başvuru sayfası — ÖSYM AİS",
                                               "url":  "https://ais.osym.gov.tr"
                                           },
                                           {
-                                              "ad":  "KPSS-2026/1 yerleştirme sayısal bilgileri (ÖSYM)",
-                                              "url":  "https://dokuman.osym.gov.tr/web/2026/7/kpss-20261-yerlestirme-sonuclarina-liskin-sayisal-bilgiler-24vo0pj5.pdf"
+                                              "ad":  "Tercih Kılavuzu ve Tablolar",
+                                              "url":  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+                                          },
+                                          {
+                                              "ad":  "Tablo-1 Ortaöğretim (PDF)",
+                                              "url":  "https://dokuman.osym.gov.tr/web/2026/12/tablo-1ortaogretim-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-wc0ydr-16151005.pdf"
+                                          },
+                                          {
+                                              "ad":  "Tablo-2 Ön Lisans (PDF)",
+                                              "url":  "https://dokuman.osym.gov.tr/web/2026/12/tablo-2on-lisans-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-mbv6da-16151005.pdf"
+                                          },
+                                          {
+                                              "ad":  "Tablo-3 Lisans (PDF)",
+                                              "url":  "https://dokuman.osym.gov.tr/web/2026/12/tablo-3-lisans-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-9h81io-16151244.pdf"
                                           }
                                       ],
-                        "resmiLink":  "https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR",
+                        "resmiLink":  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
                         "eklenme":  "2026-10-30",
                         "sonEtiket":  "Tercihlerin son günü",
                         "iller":  [
@@ -3752,16 +3765,36 @@ window.__KR_ILANLAR = {
                         "resmi":  {
                                       "baslik":  "KPSS-2026/2: Bazı Kurum ve Kuruluşların Kadro ve Pozisyonlarına 2. Yerleştirme",
                                       "yayin":  "ÖSYM",
-                                      "tarih":  "2026-11-23",
-                                      "metinUrl":  "https://www.osym.gov.tr/Sayfa/SinavTakvimi/tr-TR",
+                                      "tarih":  "2026-12-17",
+                                      "metinUrl":  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
                                       "basvuruUrl":  "https://ais.osym.gov.tr",
                                       "ekler":  [
                                                     {
-                                                        "ad":  "KPSS-2026/1 yerleştirme sayısal bilgileri (ÖSYM)",
-                                                        "url":  "https://dokuman.osym.gov.tr/web/2026/7/kpss-20261-yerlestirme-sonuclarina-liskin-sayisal-bilgiler-24vo0pj5.pdf"
+                                                        "ad":  "Kılavuz ve Tablolar Sayfası (ÖSYM)",
+                                                        "url":  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+                                                    },
+                                                    {
+                                                        "ad":  "Genel Bilgiler (PDF)",
+                                                        "url":  "https://dokuman.osym.gov.tr/web/2026/12/genel-bilgiler-60s0z5-16151004.pdf"
+                                                    },
+                                                    {
+                                                        "ad":  "Tablo-1 Ortaöğretim Kadroları (PDF)",
+                                                        "url":  "https://dokuman.osym.gov.tr/web/2026/12/tablo-1ortaogretim-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-wc0ydr-16151005.pdf"
+                                                    },
+                                                    {
+                                                        "ad":  "Tablo-2 Ön Lisans Kadroları (PDF)",
+                                                        "url":  "https://dokuman.osym.gov.tr/web/2026/12/tablo-2on-lisans-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-mbv6da-16151005.pdf"
+                                                    },
+                                                    {
+                                                        "ad":  "Tablo-3 Lisans Kadroları (PDF)",
+                                                        "url":  "https://dokuman.osym.gov.tr/web/2026/12/tablo-3-lisans-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-9h81io-16151244.pdf"
+                                                    },
+                                                    {
+                                                        "ad":  "Özel Koşullar (PDF)",
+                                                        "url":  "https://dokuman.osym.gov.tr/web/2026/12/ozel-kosullar-5mwc6p-16151653.pdf"
                                                     }
                                                 ],
-                                      "kontrol":  "2026-11-23"
+                                      "kontrol":  "2026-12-17"
                                   },
                         "yerNot":  "81 il; kadrolar ve iller tercih kılavuzunda yer alacak."
                     },

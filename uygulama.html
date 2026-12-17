@@ -2908,8 +2908,11 @@ body { background:
   function merkeziKadrolarHtml(p, puan) {
     const donem = (S.merkeziMeta && S.merkeziMeta.donem) || 'KPSS-2026/2';
     const beklenen = S.merkeziMeta && S.merkeziMeta.durum === 'bekleniyor';
+    const tablolar = (S.merkeziMeta && S.merkeziMeta.tablolar) || [];
+    const tabloHtml = tablolar.length ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">' + tablolar.map(t => '<a class="btn kucuk" href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.ad) + '</a>').join('') + '</div>' : '';
     return '<div class="kart" id="merkezi-kadrolar-kart"><h2>Profiline uygun merkezi kadrolar</h2>' +
       '<p class="acik"><b>' + esc(donem) + '.</b> Öğrenim düzeyin, bölümün, belgelerin (bilgisayar, ehliyet, iş makinesi vb.) ve nitelik kodlarına göre otomatik süzülür.' + (beklenen ? ' Şu an referans kadrolarla önizleme gösteriliyor; ÖSYM kılavuzu çıktığı anda gerçek KPSS-2026/2 kadroları buraya yüklenecek.' : '') + '</p>' +
+      tabloHtml +
       '<div class="ar-filtre"><label class="genis"><span>Kurum, unvan, şehir veya nitelik kodu ara</span><input id="mk-ara" type="search" placeholder="Örn. Ankara, VHKİ, 4001, 6225, 6516"></label>' +
       '<label><span>Şehir</span><select id="mk-il"><option value="tum">Tüm iller</option><option value="profil">Sadece profilimdeki iller</option></select></label></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn ana" id="mk-30-btn">Profilime göre 30 tercih oluştur</button><button type="button" class="btn" id="mk-30-kopyala" hidden>ÖSYM AİS listesini kopyala</button></div>' +

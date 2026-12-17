@@ -4,7 +4,7 @@
      Hiç açılmamış bir ilan sayfası çevrimdışı istenirse uygulamadaki ilana yönlendirilir.
    - İlan verisi her zaman önce internetten çekilir.
    Site dosyaları değişince SURUM'u güncelle. */
-const SURUM = 'ilankusu-site-2026-12-17-v12';
+const SURUM = 'ilankusu-site-2026-12-17-v13';
 const KABUK = [
   './',
   './uygulama.html',
