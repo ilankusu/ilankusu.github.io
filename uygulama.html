@@ -1283,6 +1283,7 @@ body { background:
   <select id="hp-il"></select>
   <div class="hp-butonlar"><button type="button" class="hp-kaydet" id="hp-kaydet">Profilimi oluştur</button><a href="#profil" id="hp-detay">Ayrıntılı profil (puan, bölüm)</a><button type="button" class="hp-sonra" id="hp-sonra">Sonra</button></div>
 </section>
+<div class="bildirim-serit" id="ilankusu-gecis" hidden><span class="bs-ikon" aria-hidden="true">🐦</span><span class="bs-metin"><b>KadroVar artık İlankuşu oldu!</b> Yeni adresimiz <b>ilankusu.github.io</b> — ana ekran kısayolunu güncelle.</span><a class="bs-ac" href="kur.html" style="text-decoration:none">Kısayolu güncelle</a><button type="button" class="bs-kapat" id="ig-kapat" aria-label="Duyuruyu kapat">✕</button></div>
 <div class="bildirim-serit" id="bildirim-serit" hidden><span class="bs-ikon" aria-hidden="true">🔔</span><span class="bs-metin"><b>Sana uygun yeni ilanları kaçırma.</b> Uygulama kapalıyken de telefonuna yalnızca profiline uyan ilanlar için bildirim gelsin.</span><button type="button" class="bs-ac" id="bs-ac">Bildirimleri aç</button><button type="button" class="bs-kapat" id="bs-kapat" aria-label="Şeridi kapat">✕</button></div>
 <div class="ozet" id="ozet"></div>
     <div class="akis-bar" id="akis-bar"></div>
@@ -4848,6 +4849,12 @@ body { background:
     });
     try { if (/[?&]kur=1/.test(location.search)) setTimeout(() => { const b = $('#yukle-btn'); if (b && !b.hidden) b.click(); else if (typeof kurulumAc === 'function' && !UYGULAMA) kurulumAc(); }, 1200); } catch (e) {}
     try {
+      const ig = $('#ilankusu-gecis'), igk = $('#ig-kapat');
+      if (ig) {
+        let igKapali = false; try { igKapali = !!localStorage.getItem('kr-ilankusu-gecis-kapat'); } catch (e) {}
+        ig.hidden = igKapali;
+        if (igk) igk.addEventListener('click', () => { try { localStorage.setItem('kr-ilankusu-gecis-kapat', '1'); } catch (e) {} ig.hidden = true; });
+      }
       const ba = $('#bs-ac'), bk = $('#bs-kapat');
       if (ba) ba.addEventListener('click', () => telefonBildirimAc());
       if (bk) bk.addEventListener('click', () => { try { localStorage.setItem('kr-bildirim-serit-kapat', '1'); } catch (e) {} bildirimSeritGuncelle(); });
