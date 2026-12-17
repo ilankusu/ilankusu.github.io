@@ -2895,11 +2895,12 @@ body { background:
     const belgeler = p.belgeler || [];
     if (nits.includes('1101')) { if (p.cinsiyet === 'kadin') return null; if (!p.cinsiyet) { kontrol = true; neden.push('Yalnız erkek (1101)'); } }
     if (nits.includes('1103')) { if (p.cinsiyet === 'erkek') return null; if (!p.cinsiyet) { kontrol = true; neden.push('Yalnız kadın (1103)'); } }
-    if (nits.includes('6225') && !belgeler.includes('bilgisayar')) { kontrol = true; neden.push('Bilgisayar sertifikası/dersi (6225)'); }
-    if (nits.includes('6506') && !belgeler.some(b => /^ehliyet-/.test(b))) { kontrol = true; neden.push('B sınıfı ehliyet (6506)'); }
-    if (nits.includes('6510') && !belgeler.includes('ehliyet-c') && !belgeler.includes('ehliyet-d')) { kontrol = true; neden.push('C/CE ehliyet (6510)'); }
-    if (nits.includes('6512') && !belgeler.includes('ehliyet-d')) { kontrol = true; neden.push('D/DE ehliyet (6512)'); }
-    if (nits.includes('6514') && !belgeler.includes('src')) { kontrol = true; neden.push('SRC ve psikoteknik (6514)'); }
+    BELGELER.forEach(b => {
+      if (!b.kod || !nits.includes(b.kod)) return;
+      const varMi = b.kod === '6506' ? belgeler.some(x => /^ehliyet-/.test(x)) : belgeler.includes(b.id);
+      if (!varMi) { kontrol = true; neden.push(b.ad + ' (' + b.kod + ')'); }
+    });
+    if (nits.includes('6514') && !belgeler.includes('src') && !belgeler.includes('ehliyet-d')) { kontrol = true; neden.push('SRC / D sınıfı (6514)'); }
     if (nits.includes('7111') && !belgeler.includes('guvenlik-silahsiz') && !belgeler.includes('guvenlik-silahli')) { kontrol = true; neden.push('Özel güvenlik kimlik kartı (7111)'); }
     if (nits.includes('7361')) { kontrol = true; neden.push('YDS şartı (7361)'); }
     return { seviye: kontrol ? 'kontrol' : 'uygun', neden };
@@ -2908,23 +2909,28 @@ body { background:
     const donem = (S.merkeziMeta && S.merkeziMeta.donem) || 'KPSS-2026/2';
     const beklenen = S.merkeziMeta && S.merkeziMeta.durum === 'bekleniyor';
     return '<div class="kart" id="merkezi-kadrolar-kart"><h2>Profiline uygun merkezi kadrolar</h2>' +
-      '<p class="acik"><b>' + esc(donem) + '.</b> Öğrenim düzeyin, bölümün, belgelerin ve nitelik kodlarına göre otomatik süzülür.' + (beklenen ? ' Şu an referans kadrolarla önizleme gösteriliyor; ÖSYM kılavuzu çıktığı anda gerçek KPSS-2026/2 kadroları buraya yüklenecek.' : '') + '</p>' +
-      '<div class="ar-filtre"><label class="genis"><span>Kurum, unvan, şehir veya nitelik kodu ara</span><input id="mk-ara" type="search" placeholder="Örn. Ankara, VHKİ, 4001, 6225"></label>' +
+      '<p class="acik"><b>' + esc(donem) + '.</b> Öğrenim düzeyin, bölümün, belgelerin (bilgisayar, ehliyet, iş makinesi vb.) ve nitelik kodlarına göre otomatik süzülür.' + (beklenen ? ' Şu an referans kadrolarla önizleme gösteriliyor; ÖSYM kılavuzu çıktığı anda gerçek KPSS-2026/2 kadroları buraya yüklenecek.' : '') + '</p>' +
+      '<div class="ar-filtre"><label class="genis"><span>Kurum, unvan, şehir veya nitelik kodu ara</span><input id="mk-ara" type="search" placeholder="Örn. Ankara, VHKİ, 4001, 6225, 6516"></label>' +
       '<label><span>Şehir</span><select id="mk-il"><option value="tum">Tüm iller</option><option value="profil">Sadece profilimdeki iller</option></select></label></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn ana" id="mk-30-btn">Profilime göre 30 tercih oluştur</button><button type="button" class="btn" id="mk-30-kopyala" hidden>ÖSYM AİS listesini kopyala</button></div>' +
+      '<div id="mk-30-cikti" hidden style="margin-bottom:12px"></div>' +
       '<div id="mk-sonuc"></div></div>';
   }
   function merkeziKadrolarBagla(p, puan) {
-    const ara = $('#mk-ara'), ilSel = $('#mk-il'), out = $('#mk-sonuc');
+    const ara = $('#mk-ara'), ilSel = $('#mk-il'), out = $('#mk-sonuc'), btn30 = $('#mk-30-btn'), kopya30 = $('#mk-30-kopyala'), cikti30 = $('#mk-30-cikti');
     if (!ara || !ilSel || !out) return;
     const nkMap = new Map((S.nitelikKodlari || []).map(x => [x.kod, x.baslik]));
-    const ciz = () => {
+    const suz = () => {
       const q = katla(ara.value.trim()), sadeceIl = ilSel.value === 'profil' && p.iller && p.iller.length;
-      const liste = (S.merkeziKadrolar || []).map(k => ({ k, e: merkeziKadroEslesir(k, p) })).filter(x => {
+      return (S.merkeziKadrolar || []).map(k => ({ k, e: merkeziKadroEslesir(k, p) })).filter(x => {
         if (!x.e) return false;
         if (sadeceIl && !p.iller.includes(x.k.sehir)) return false;
         if (q && !katla(x.k.kurum + ' ' + x.k.unvan + ' ' + x.k.sehir + ' ' + x.k.kod + ' ' + (x.k.nitelikler || []).join(' ')).includes(q)) return false;
         return true;
-      }).sort((a, b) => (a.e.seviye === 'uygun' ? 0 : 1) - (b.e.seviye === 'uygun' ? 0 : 1) || (a.k.taban || 0) - (b.k.taban || 0));
+      }).sort((a, b) => (a.e.seviye === 'uygun' ? 0 : 1) - (b.e.seviye === 'uygun' ? 0 : 1) || (b.k.taban || 0) - (a.k.taban || 0));
+    };
+    const ciz = () => {
+      const liste = suz();
       if (!liste.length) { out.innerHTML = '<p class="acik">Profilindeki öğrenim ve bölümle eşleşen kayıtlı kadro bulunamadı.</p>'; return; }
       out.innerHTML = '<div class="eslesme">' + liste.slice(0, 30).map(({ k, e }) => {
         const kodlar = (k.nitelikler || []).map(c => '<span title="' + esc(nkMap.get(c) || c) + '">' + esc(c) + '</span>').join(' · ');
@@ -2934,6 +2940,26 @@ body { background:
           (e.neden.length ? '<div style="font-size:12.5px;color:#b45309">Kontrol: ' + esc(e.neden.join(' · ')) + '</div>' : '') + '</div>';
       }).join('') + '</div>';
     };
+    if (btn30 && cikti30) btn30.addEventListener('click', () => {
+      const ilTercih = new Set(p.iller || []);
+      const adaylar = suz().sort((a, b) => {
+        const sA = a.e.seviye === 'uygun' ? 0 : 1, sB = b.e.seviye === 'uygun' ? 0 : 1;
+        if (sA !== sB) return sA - sB;
+        const iA = ilTercih.has(a.k.sehir) ? 0 : 1, iB = ilTercih.has(b.k.sehir) ? 0 : 1;
+        if (iA !== iB) return iA - iB;
+        return (b.k.taban || 0) - (a.k.taban || 0);
+      }).slice(0, 30);
+      if (!adaylar.length) { tost('Profilinle eşleşen kadro bulunamadı'); return; }
+      cikti30.hidden = false;
+      if (kopya30) kopya30.hidden = false;
+      cikti30.innerHTML = '<div style="padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--paper)"><b>Otomatik Tercih Önerisi (' + adaylar.length + '/30)</b><ol style="margin:8px 0 0 18px;padding:0;display:grid;gap:4px;font-size:13.5px">' +
+        adaylar.map(({ k }) => '<li><b>[' + esc(k.kod) + ']</b> ' + esc(k.kurum) + ' — ' + esc(k.unvan) + ' (' + esc(k.sehir) + ')' + (k.taban != null ? ' · Taban: ' + puanYaz(k.taban) : '') + '</li>').join('') +
+        '</ol></div>';
+      cikti30.dataset.metin = adaylar.map(({ k }, idx) => (idx + 1) + '. [' + k.kod + '] ' + k.kurum + ' - ' + k.unvan + ' (' + k.sehir + ')').join('\n');
+    });
+    if (kopya30 && cikti30) kopya30.addEventListener('click', () => {
+      if (cikti30.dataset.metin) kopyala(cikti30.dataset.metin);
+    });
     ara.addEventListener('input', ciz);
     ilSel.addEventListener('change', ciz);
     ciz();
