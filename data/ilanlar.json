@@ -1,6 +1,6 @@
 {
     "meta":  {
-                 "sonKontrol":  "2026-12-18T08:00:00+03:00",
+                 "sonKontrol":  "2026-12-18T13:00:00+03:00",
                  "sonrakiKontrol":  "2026-12-08T17:00:00+03:00",
                  "kontrolSikligi":  "her gün 09.00, 17.00 ve 21.00",
                  "kaynaklar":  [
@@ -75,6 +75,107 @@
                                ]
              },
     "ilanlar":  [
+                    {
+                        "id":  "diyanet-muhasebeci-3",
+                        "kurum":  "Diyanet İşleri Başkanlığı (Döner Sermaye)",
+                        "kurumKisa":  "Diyanet",
+                        "kurumTuru":  "Başkanlık",
+                        "ikon":  "building",
+                        "baslik":  "Muhasebeci alımı (Merkez Teşkilatı)",
+                        "kadroSayisi":  3,
+                        "posterAlt":  "muhasebeci",
+                        "tur":  "kpssli",
+                        "statu":  "657 sayılı Kanun 4/A kadrolu memur (GİH)",
+                        "ogrenim":  [
+                                        "lisans"
+                                    ],
+                        "kpss":  {
+                                     "gerekli":  true,
+                                     "puanTurleri":  [
+                                                         "P3"
+                                                     ],
+                                     "taban":  60,
+                                     "yil":  "2026 KPSS",
+                                     "aciklama":  "2026 KPSS P3 en az 60; boş kadronun 3 katı aday sözlü sınava çağrılır."
+                                 },
+                        "yas":  {
+                                    "aciklama":  "657 sayılı Kanun\u0027un 48. maddesindeki genel şartlar.",
+                                    "kurallar":  [
+
+                                                 ]
+                                },
+                        "bolumTags":  [
+                                          "b:maliye",
+                                          "b:y-muhasebe-ve-finans-yonetimi",
+                                          "iibf"
+                                      ],
+                        "bolumAciklama":  "Muhasebe ve Finans Yönetimi veya Maliye lisans programları (ya da YÖK denkliği).",
+                        "sartlar":  [
+                                        "Başvuru ekranında 1.000 karakteri aşmayacak özgeçmiş girilmesi gerekir.",
+                                        "Sözlü sınavda başarılı sayılmak için en az 70 puan almak gerekir."
+                                    ],
+                        "dagilim":  [
+                                        "Muhasebeci (GİH, Ankara Merkez): 3"
+                                    ],
+                        "basvuru":  {
+                                        "baslangic":  "2026-12-18T00:00:00+03:00",
+                                        "bitis":  "2026-12-28T16:30:00+03:00",
+                                        "yontem":  "Elektronik ortamda sinav.diyanet.gov.tr üzerinden.",
+                                        "adres":  "sinav.diyanet.gov.tr",
+                                        "adresUrl":  "https://sinav.diyanet.gov.tr"
+                                    },
+                        "secim":  "KPSS P3 sırasıyla 3 katı aday Ankara\u0027da sözlü sınava çağrılır (baraj 70).",
+                        "takvim":  [
+                                       {
+                                           "tarih":  "2026-12-18T00:00:00+03:00",
+                                           "olay":  "Başvuru başladı"
+                                       },
+                                       {
+                                           "tarih":  "2026-12-28T16:30:00+03:00",
+                                           "olay":  "Son başvuru (16.30)"
+                                       }
+                                   ],
+                        "kisa":  [
+                                     {
+                                         "e":  "Öğrenim",
+                                         "d":  "Maliye / Muhasebe ve Finans"
+                                     },
+                                     {
+                                         "e":  "KPSS",
+                                         "d":  "2026 P3 en az 60"
+                                     },
+                                     {
+                                         "e":  "Sınav",
+                                         "d":  "Sözlü (Ankara)"
+                                     },
+                                     {
+                                         "e":  "Son başvuru",
+                                         "d":  "28 Aralık, 16.30"
+                                     }
+                                 ],
+                        "iller":  [
+                                      "Ankara"
+                                  ],
+                        "eklenme":  "2026-12-18",
+                        "resmi":  {
+                                      "baslik":  "Diyanet İşleri Başkanlığı Döner Sermaye İşletme Müdürlüğü Muhasebeci Alım İlanı",
+                                      "yayin":  "Kurum sitesi (Diyanet İşleri Başkanlığı)",
+                                      "tarih":  "2026-12-17",
+                                      "metinUrl":  "https://sinav.diyanet.gov.tr",
+                                      "basvuruUrl":  "https://sinav.diyanet.gov.tr",
+                                      "ekler":  [
+
+                                                ],
+                                      "kontrol":  "2026-12-18"
+                                  },
+                        "resmiLink":  "https://sinav.diyanet.gov.tr",
+                        "kaynaklar":  [
+                                          {
+                                              "ad":  "Diyanet Sınav ve Başvuru Sistemi",
+                                              "url":  "https://sinav.diyanet.gov.tr"
+                                          }
+                                      ]
+                    },
                     {
                         "id":  "kgm-sozlesmeli-14",
                         "kurum":  "Karayolları Genel Müdürlüğü (KGM)",
