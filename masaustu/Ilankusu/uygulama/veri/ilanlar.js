@@ -51,24 +51,24 @@ window.__KR_ILANLAR = {
                  "duyurular":  [
                                    {
                                        "id":  "saglik-38bin-2026",
-                                       "tarih":  "2026-11-30T13:00:00+03:00",
+                                       "tarih":  "2026-12-16T12:00:00+03:00",
                                        "tur":  "beklenen",
                                        "kurum":  "Sağlık Bakanlığı",
-                                       "baslik":  "Sağlık Bakanlığı 38 bin hekim dışı sağlık personeli alımı bekleniyor",
-                                       "url":  "https://www.sabah.com.tr/yasam/saglik-bakanligi-38-bin-personel-alimi-ne-zaman-basvurular-icin-gozler-ilanda-7712296",
-                                       "detay":  "Cumhurbaşkanı 17 Ekim 2026\u0027da 38 bin hekim dışı personel alımını duyurdu ve ilanın 2026 bitmeden yayımlanacağını söyledi. Sağlık Bakanı Memişoğlu 16 Kasım\u0027da TBMM bütçe görüşmelerinde hazırlıkların son aşamada olduğunu belirtti. Başvuru tarihi, branş/kadro dağılımı ve KPSS şartları henüz açıklanmadı; ilanın Aralık\u0027ta çıkması bekleniyor; 1 Aralık itibarıyla resmî duyuru yok. Resmî ilan yayımlanınca İlankuşu\u0027na eklenecek. Sürekli işçi alımı ayrı bir İŞKUR ilanıyla yapılacak; İlankuşu yalnızca memur ve sözleşmeli kadroları gösterir.",
+                                       "baslik":  "Sağlık Bakanlığı 38.000 personel alımı kadro dağılımı açıklandı (29.061 sözleşmeli + 8.939 sürekli işçi)",
+                                       "url":  "https://yhgm.saglik.gov.tr",
+                                       "detay":  "Sağlık Bakanlığı YHGM 16 Aralık 2026 duyurusuna göre toplam 38.000 personel alımı planlandı: 29.061 sözleşmeli personel KPSS ile ÖSYM üzerinden (Hemşire 12.966, Sağlık Teknikeri/Teknisyeni 9.678, Ebe 3.246, Diğer Hizmet Sınıfları 1.950, Sağlık Lisansiyeri 1.221) ve 8.939 sürekli işçi İŞKUR üzerinden alınacak. Kılavuzlar ÖSYM ve İŞKUR\u0027a iletildi; başvuru tarihleri açıklanınca ilana eklenecek.",
                                        "kaynaklar":  [
                                                          {
-                                                             "ad":  "Sabah, 30 Kasım 2026",
-                                                             "url":  "https://www.sabah.com.tr/yasam/saglik-bakanligi-38-bin-personel-alimi-ne-zaman-basvurular-icin-gozler-ilanda-7712296"
-                                                         },
-                                                         {
-                                                             "ad":  "Milli Gazete, 27 Kasım 2026",
-                                                             "url":  "https://www.milligazete.com.tr/saglik-bakanligi-38-bin-personel-alimi-kadro-dagilimi-nasil-hangi-illerde-alim-yapilacak-kac-kpss-puani-gerekiyor-basvurular-ne-zaman"
-                                                         },
-                                                         {
-                                                             "ad":  "Sağlık Bakanlığı Yönetim Hizmetleri GM duyuruları",
+                                                             "ad":  "Sağlık Bakanlığı YHGM",
                                                              "url":  "https://yhgm.saglik.gov.tr"
+                                                         },
+                                                         {
+                                                             "ad":  "İŞKUR e-Şube",
+                                                             "url":  "https://esube.iskur.gov.tr"
+                                                         },
+                                                         {
+                                                             "ad":  "ÖSYM",
+                                                             "url":  "https://www.osym.gov.tr"
                                                          }
                                                      ]
                                    }
