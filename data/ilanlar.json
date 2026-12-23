@@ -1,6 +1,6 @@
 {
     "meta":  {
-                 "sonKontrol":  "2026-12-19T19:22:25+03:00",
+                 "sonKontrol":  "2026-12-23T11:05:00+03:00",
                  "sonrakiKontrol":  "2026-12-08T17:00:00+03:00",
                  "kontrolSikligi":  "her gün 09.00, 17.00 ve 21.00",
                  "kaynaklar":  [
@@ -51,12 +51,12 @@
                  "duyurular":  [
                                    {
                                        "id":  "saglik-38bin-2026",
-                                       "tarih":  "2026-12-16T12:00:00+03:00",
+                                       "tarih":  "2026-12-22T09:00:00+03:00",
                                        "tur":  "beklenen",
                                        "kurum":  "Sağlık Bakanlığı",
-                                       "baslik":  "Sağlık Bakanlığı 38.000 personel alımı kadro dağılımı açıklandı (29.061 sözleşmeli + 8.939 sürekli işçi)",
+                                       "baslik":  "Sağlık Bakanlığı 8.939 sürekli işçi alımı başladı (22–28 Aralık, İŞKUR)",
                                        "url":  "https://yhgm.saglik.gov.tr",
-                                       "detay":  "Sağlık Bakanlığı YHGM 16 Aralık 2026 duyurusuna göre toplam 38.000 personel alımı planlandı: 29.061 sözleşmeli personel KPSS ile ÖSYM üzerinden (Hemşire 12.966, Sağlık Teknikeri/Teknisyeni 9.678, Ebe 3.246, Diğer Hizmet Sınıfları 1.950, Sağlık Lisansiyeri 1.221) ve 8.939 sürekli işçi İŞKUR üzerinden alınacak. Kılavuzlar ÖSYM ve İŞKUR\u0027a iletildi; başvuru tarihleri açıklanınca ilana eklenecek.",
+                                       "detay":  "56 ilde 7.209 temizlik görevlisi, 874 silahsız güvenlik görevlisi ve 856 klinik destek elemanı olmak üzere 8.939 sürekli işçi alımı başvuruları 22–28 Aralık 2026 arasında İŞKUR e-Şube üzerinden alınıyor (KPSS yok, noter kurası). Kalan 29.061 sözleşmeli sağlık personeli için ÖSYM tercih kılavuzu bekleniyor.",
                                        "kaynaklar":  [
                                                          {
                                                              "ad":  "Sağlık Bakanlığı YHGM",
@@ -75,6 +75,212 @@
                                ]
              },
     "ilanlar":  [
+                    {
+                        "id":  "balikesir-uni-guvenlik-2",
+                        "kurum":  "Balıkesir Üniversitesi",
+                        "kurumKisa":  "Balıkesir Üni.",
+                        "kurumTuru":  "Üniversite",
+                        "ikon":  "shield",
+                        "baslik":  "Sözleşmeli koruma ve güvenlik görevlisi (erkek)",
+                        "kadroSayisi":  2,
+                        "posterAlt":  "koruma ve güvenlik",
+                        "tur":  "kpssli",
+                        "statu":  "657 sayılı Kanun 4/B sözleşmeli personel",
+                        "ogrenim":  [
+                                        "onlisans"
+                                    ],
+                        "cinsiyet":  "erkek",
+                        "kpss":  {
+                                     "gerekli":  true,
+                                     "puanTurleri":  [
+                                                         "P93"
+                                                     ],
+                                     "yil":  "2026 KPSS (B)",
+                                     "aciklama":  "2026 KPSS P93 puan sıralamasıyla, sınavsız yerleştirme."
+                                 },
+                        "yas":  {
+                                    "aciklama":  "657 sayılı Kanun\u0027un 48. maddesindeki genel şartlar; özel yaş/boy şartları ilanda.",
+                                    "kurallar":  [
+
+                                                 ]
+                                },
+                        "bolumTags":  null,
+                        "bolumAciklama":  "Özel güvenlik ve koruma / savunma ve güvenlik önlisans programları (ilanda).",
+                        "sartlar":  [
+                                        "Yalnız erkek adaylar başvurabilir.",
+                                        "Geçerli özel güvenlik görevlisi kimlik kartına sahip olmak."
+                                    ],
+                        "dagilim":  [
+                                        "Koruma ve güvenlik görevlisi (Üniversite Hastanesi, erkek): 2"
+                                    ],
+                        "basvuru":  {
+                                        "baslangic":  "2026-12-23T00:00:00+03:00",
+                                        "bitis":  "2027-01-06T23:59:00+03:00",
+                                        "yontem":  "e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu üzerinden.",
+                                        "adres":  "kariyerkapisi.gov.tr",
+                                        "adresUrl":  "https://kariyerkapisi.gov.tr/isealim"
+                                    },
+                        "secim":  "Sınav yok; 2026 KPSS P93 puan sıralamasına göre yerleştirme.",
+                        "takvim":  [
+                                       {
+                                           "tarih":  "2026-12-23T00:00:00+03:00",
+                                           "olay":  "Başvuru başladı"
+                                       },
+                                       {
+                                           "tarih":  "2027-01-06T23:59:00+03:00",
+                                           "olay":  "Son başvuru"
+                                       }
+                                   ],
+                        "kisa":  [
+                                     {
+                                         "e":  "Öğrenim",
+                                         "d":  "Önlisans"
+                                     },
+                                     {
+                                         "e":  "KPSS",
+                                         "d":  "2026 P93, sıralama"
+                                     },
+                                     {
+                                         "e":  "Cinsiyet",
+                                         "d":  "Erkek"
+                                     },
+                                     {
+                                         "e":  "Son başvuru",
+                                         "d":  "6 Ocak 2027"
+                                     }
+                                 ],
+                        "belgeler":  [
+                                         [
+                                             "guvenlik-silahsiz"
+                                         ]
+                                     ],
+                        "iller":  [
+                                      "Balıkesir"
+                                  ],
+                        "eklenme":  "2026-12-23",
+                        "resmi":  {
+                                      "baslik":  "Balıkesir Üniversitesi Sözleşmeli Koruma ve Güvenlik Görevlisi Alım İlanı",
+                                      "yayin":  "Kariyer Kapısı",
+                                      "tarih":  "2026-12-23",
+                                      "metinUrl":  "https://kariyerkapisi.gov.tr/isealim",
+                                      "basvuruUrl":  "https://kariyerkapisi.gov.tr/isealim",
+                                      "ekler":  [
+
+                                                ],
+                                      "kontrol":  "2026-12-23"
+                                  },
+                        "resmiLink":  "https://kariyerkapisi.gov.tr/isealim",
+                        "kaynaklar":  [
+                                          {
+                                              "ad":  "Kariyer Kapısı",
+                                              "url":  "https://kariyerkapisi.gov.tr/isealim"
+                                          }
+                                      ]
+                    },
+                    {
+                        "id":  "devlet-arsivleri-30",
+                        "kurum":  "Devlet Arşivleri Başkanlığı",
+                        "kurumKisa":  "Devlet Arşivleri",
+                        "kurumTuru":  "Cumhurbaşkanlığına bağlı kuruluş",
+                        "ikon":  "building",
+                        "baslik":  "Sözleşmeli personel alımı (arşiv uzmanı, büro, güvenlik, tekniker)",
+                        "kadroSayisi":  30,
+                        "posterAlt":  "sözleşmeli personel",
+                        "tur":  "kpssli",
+                        "statu":  "657 sayılı Kanun 4/B sözleşmeli personel",
+                        "ogrenim":  [
+                                        "lisans",
+                                        "onlisans",
+                                        "ortaogretim"
+                                    ],
+                        "kpss":  {
+                                     "gerekli":  true,
+                                     "puanTurleri":  [
+                                                         "P3",
+                                                         "P93",
+                                                         "P94"
+                                                     ],
+                                     "yil":  "2026 KPSS (B)",
+                                     "aciklama":  "Lisans P3, önlisans P93, ortaöğretim P94 puanı esas alınır."
+                                 },
+                        "yas":  {
+                                    "aciklama":  "657 sayılı Kanun\u0027un 48. maddesindeki genel şartlar; pozisyona özel şartlar ilanda.",
+                                    "kurallar":  [
+
+                                                 ]
+                                },
+                        "bolumTags":  null,
+                        "bolumAciklama":  "Pozisyona göre arşiv uzmanı, büro personeli, koruma-güvenlik, tekniker ve teknisyen alanları (ilanda).",
+                        "sartlar":  [
+                                        "Pozisyonların özel şartları ve belgeleri resmî ilanda belirtilmiştir."
+                                    ],
+                        "dagilim":  [
+                                        "Ankara ve İstanbul birimleri (arşiv uzmanı, büro, koruma-güvenlik, tekniker, teknisyen): toplam 30"
+                                    ],
+                        "basvuru":  {
+                                        "baslangic":  "2026-12-21T00:00:00+03:00",
+                                        "bitis":  "2026-12-31T23:59:00+03:00",
+                                        "yontem":  "e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu üzerinden.",
+                                        "adres":  "kariyerkapisi.gov.tr",
+                                        "adresUrl":  "https://kariyerkapisi.gov.tr/isealim"
+                                    },
+                        "secim":  "KPSS puan sıralaması ve/veya sözlü sınav (pozisyona göre ilanda).",
+                        "takvim":  [
+                                       {
+                                           "tarih":  "2026-12-21T00:00:00+03:00",
+                                           "olay":  "Başvuru başladı"
+                                       },
+                                       {
+                                           "tarih":  "2026-12-31T23:59:00+03:00",
+                                           "olay":  "Son başvuru"
+                                       }
+                                   ],
+                        "kisa":  [
+                                     {
+                                         "e":  "Öğrenim",
+                                         "d":  "Lise, önlisans, lisans"
+                                     },
+                                     {
+                                         "e":  "KPSS",
+                                         "d":  "2026 P3 / P93 / P94"
+                                     },
+                                     {
+                                         "e":  "Yer",
+                                         "d":  "Ankara, İstanbul"
+                                     },
+                                     {
+                                         "e":  "Son başvuru",
+                                         "d":  "31 Aralık"
+                                     }
+                                 ],
+                        "iller":  [
+                                      "Ankara",
+                                      "İstanbul"
+                                  ],
+                        "eklenme":  "2026-12-21",
+                        "resmi":  {
+                                      "baslik":  "Devlet Arşivleri Başkanlığı 30 Sözleşmeli Personel Alım İlanı",
+                                      "yayin":  "Kurum sitesi (Devlet Arşivleri Başkanlığı)",
+                                      "tarih":  "2026-12-21",
+                                      "metinUrl":  "https://www.devletarsivleri.gov.tr",
+                                      "basvuruUrl":  "https://kariyerkapisi.gov.tr/isealim",
+                                      "ekler":  [
+
+                                                ],
+                                      "kontrol":  "2026-12-23"
+                                  },
+                        "resmiLink":  "https://www.devletarsivleri.gov.tr",
+                        "kaynaklar":  [
+                                          {
+                                              "ad":  "Devlet Arşivleri Başkanlığı",
+                                              "url":  "https://www.devletarsivleri.gov.tr"
+                                          },
+                                          {
+                                              "ad":  "Kariyer Kapısı",
+                                              "url":  "https://kariyerkapisi.gov.tr/isealim"
+                                          }
+                                      ]
+                    },
                     {
                         "id":  "diyanet-muhasebeci-3",
                         "kurum":  "Diyanet İşleri Başkanlığı (Döner Sermaye)",
@@ -1778,138 +1984,6 @@
                                       ]
                     },
                     {
-                        "id":  "mersin-uni-bilisim-1",
-                        "kurum":  "Mersin Üniversitesi",
-                        "kurumKisa":  "Mersin Üni.",
-                        "kurumTuru":  "Üniversite",
-                        "ikon":  "code",
-                        "baslik":  "Sözleşmeli bilişim personeli (sistem yöneticisi)",
-                        "kadroSayisi":  1,
-                        "posterAlt":  "bilişim personeli",
-                        "tur":  "kpsssiz",
-                        "statu":  "Tam zamanlı sözleşmeli bilişim personeli (375 sayılı KHK ek 6. madde)",
-                        "ogrenim":  [
-                                        "lisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  "opsiyonel",
-                                     "puanTurleri":  [
-                                                         "P3"
-                                                     ],
-                                     "taban":  null,
-                                     "yil":  "2026 KPSS",
-                                     "aciklama":  "Sıralamada 2026 KPSS P3 puanının %70\u0027i ile İngilizce YDS (veya denk) puanının %30\u0027u esas alınır; KPSS puanı olmayana 70, dil puanı olmayana 0 sayılır. Kadronun 10 katı aday sınava çağrılır."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "Son başvuru günü itibarıyla 45 yaşından gün almamış olmak.",
-                                    "kurallar":  [
-                                                     {
-                                                         "ogrenim":  "lisans",
-                                                         "enErken":  "1981-12-10",
-                                                         "metin":  "son başvuru günü (10 Aralık 2026) itibarıyla 45 yaşından gün almamış olanlar (10 Aralık 1981 ve sonrası doğanlar)"
-                                                     }
-                                                 ]
-                                },
-                        "bolumTags":  [
-                                          "muhendislik",
-                                          "istatistik",
-                                          "matematik"
-                                      ],
-                        "bolumAciklama":  "Sözleşmeli bilişim personeli yönetmeliğinin 6(b) maddesinde sayılan bölümler (bilgisayar, yazılım, elektrik-elektronik vb. mühendislikler; ayrıntı ilanda).",
-                        "sartlar":  [
-                                        "Sistem yönetimi alanında en az 5 yıl belgelenmiş mesleki deneyim.",
-                                        "Linux ve Windows Server, sanallaştırma (VMware, Hyper-V, Proxmox vb.) ve Apache/Nginx yönetiminde fiilen görev aldığını belgelemek.",
-                                        "Güncel programlama dillerinden en az ikisini bildiğini belgelemek.",
-                                        "Erkek adaylar için askerlikle ilişiği olmamak."
-                                    ],
-                        "dagilim":  [
-                                        "Sistem yöneticisi (ücret tavanının 3 katı): 1"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-11-26T00:01:00+03:00",
-                                        "bitis":  "2026-12-10T23:59:00+03:00",
-                                        "yontem":  "Kariyer Kapısı üzerinden e-Devlet ile.",
-                                        "adres":  "kariyerkapisi.gov.tr",
-                                        "adresUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=6119f52b-afb3-478d-aeb0-23fda9009aa5"
-                                    },
-                        "secim":  "Yazılı (%30) ve uygulamalı (%70) sınav; toplamı en az 70 olanlar başarılı sayılır. Sınavlar 31 Aralık\u0027ta Mühendislik Fakültesi bilgisayar laboratuvarında.",
-                        "takvim":  [
-                                       {
-                                           "tarih":  "2026-12-18T00:00:00+03:00",
-                                           "olay":  "Ön değerlendirme sonuçları"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-25T00:00:00+03:00",
-                                           "olay":  "Ön değerlendirme kesin sonuçları"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-31T09:00:00+03:00",
-                                           "olay":  "Yazılı sınav (09.00) ve uygulamalı sınav (13.00)"
-                                       },
-                                       {
-                                           "tarih":  "2027-01-12T00:00:00+03:00",
-                                           "olay":  "Kesin sonuçlar"
-                                       }
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "Lisans (bilişim bölümleri)"
-                                     },
-                                     {
-                                         "e":  "Deneyim",
-                                         "d":  "5 yıl sistem yönetimi"
-                                     },
-                                     {
-                                         "e":  "Yaş",
-                                         "d":  "45 altı"
-                                     },
-                                     {
-                                         "e":  "Başvuru",
-                                         "d":  "26 Kasım–10 Aralık"
-                                     }
-                                 ],
-                        "belgeler":  [
-                                         [
-                                             "prog-iki-dil"
-                                         ]
-                                     ],
-                        "iller":  [
-                                      "Mersin"
-                                  ],
-                        "eklenme":  "2026-11-26",
-                        "resmi":  {
-                                      "baslik":  "Mersin Üniversitesi Rektörlüğü - 1 Adet Sözleşmeli Bilişim Personel Alım İlanı",
-                                      "yayin":  "Kariyer Kapısı",
-                                      "tarih":  "2026-11-26",
-                                      "ilanNo":  "ILN00003035",
-                                      "metinUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=6119f52b-afb3-478d-aeb0-23fda9009aa5",
-                                      "basvuruUrl":  "https://www.turkiye.gov.tr/mersin-universitesi-kariyer-kapisi-kamu-ise-alim",
-                                      "ekler":  [
-                                                    {
-                                                        "ad":  "Resmî Gazete ilanı, 26 Kasım 2026",
-                                                        "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261126-4-13.pdf"
-                                                    }
-                                                ],
-                                      "kontrol":  "2026-11-26"
-                                  },
-                        "resmiLink":  "https://kariyerkapisi.gov.tr/IlanDetay?i=6119f52b-afb3-478d-aeb0-23fda9009aa5",
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Kariyer Kapısı, 26 Kasım 2026",
-                                              "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=6119f52b-afb3-478d-aeb0-23fda9009aa5"
-                                          },
-                                          {
-                                              "ad":  "Başvuru sayfası",
-                                              "url":  "https://www.turkiye.gov.tr/mersin-universitesi-kariyer-kapisi-kamu-ise-alim"
-                                          },
-                                          {
-                                              "ad":  "Resmî Gazete ilanı, 26 Kasım 2026",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261126-4-13.pdf"
-                                          }
-                                      ]
-                    },
-                    {
                         "id":  "suen-bilgisayar-muh-1",
                         "kurum":  "Türkiye Su Enstitüsü (Tarım ve Orman Bakanlığı)",
                         "kurumKisa":  "SUEN",
@@ -2637,220 +2711,6 @@
                         "surecDevam":  true
                     },
                     {
-                        "id":  "gop-zabita-36",
-                        "kurum":  "İstanbul Gaziosmanpaşa Belediyesi",
-                        "kurumKisa":  "Gaziosmanpaşa Bld.",
-                        "kurumTuru":  "Belediye",
-                        "ikon":  "city",
-                        "baslik":  "Zabıta memuru alımı",
-                        "kadroSayisi":  36,
-                        "posterAlt":  "zabıta memuru",
-                        "tur":  "kpssli",
-                        "statu":  "Memur (açıktan atama, GİH)",
-                        "ogrenim":  [
-                                        "onlisans",
-                                        "lisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  true,
-                                     "puanTurleri":  [
-                                                         "P3",
-                                                         "P93"
-                                                     ],
-                                     "taban":  65,
-                                     "yil":  "2026 KPSS (B)",
-                                     "aciklama":  "Lisans kadroları P3, önlisans kadroları P93; en az 65."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "Sınav tarihinde (28 Aralık 2026) 30 yaşını doldurmamış olmak.",
-                                    "kurallar":  [
-                                                     {
-                                                         "ogrenim":  "*",
-                                                         "enErken":  "1996-12-29"
-                                                     }
-                                                 ]
-                                },
-                        "bolumTags":  null,
-                        "bolumAciklama":  "Lisans: ilanda sayılan mühendislik, kamu yönetimi vb. bölümler; inşaat, çevre, veteriner, gıda mühendisliği. Önlisans: mahalli idareler, halkla ilişkiler, acil durum ve afet yönetimi gibi programlar.",
-                        "sartlar":  [
-                                        "Boy: erkek en az 1,67 m, kadın en az 1,60 m; kilo ile boyun 1 metreyi aşan kısmı arasındaki fark ±10 kg\u0027ı geçmemeli.",
-                                        "En az B sınıfı sürücü belgesi.",
-                                        "Yalnızca bir kadroya başvurulabilir."
-                                    ],
-                        "dagilim":  [
-                                        "Zabıta memuru, 9. derece (lisans): 18",
-                                        "Zabıta memuru, 9. derece (inşaat, çevre, veteriner, gıda müh.): 5",
-                                        "Zabıta memuru, 10. derece (önlisans): 13"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-12-07T09:30:00+03:00",
-                                        "bitis":  "2026-12-11T16:30:00+03:00",
-                                        "yontem":  "Şahsen: Gaziosmanpaşa Kültür Merkezi, Yazı İşleri Müdürlüğü (09.30–16.30). Posta ile başvuru kabul edilmez.",
-                                        "adres":  "Gaziosmanpaşa Kültür Merkezi",
-                                        "adresUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261101-4-2.pdf"
-                                    },
-                        "secim":  "Kadronun 5 katı aday sözlü ve uygulamalı sınava çağrılır; ortalama en az 60. Atama puanı sınav puanı ile KPSS puanının ortalaması.",
-                        "takvim":  [
-                                       {
-                                           "tarih":  "2026-12-18T09:00:00+03:00",
-                                           "olay":  "Sınava çağrılanlar ilan edilir"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-28T10:00:00+03:00",
-                                           "olay":  "Sözlü ve uygulamalı sınav"
-                                       }
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "Önlisans ve lisans"
-                                     },
-                                     {
-                                         "e":  "KPSS",
-                                         "d":  "P3 / P93 en az 65"
-                                     },
-                                     {
-                                         "e":  "Yaş",
-                                         "d":  "30\u0027u doldurmamış"
-                                     },
-                                     {
-                                         "e":  "Şart",
-                                         "d":  "Boy-kilo, B ehliyet"
-                                     }
-                                 ],
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Resmî Gazete, 1 Kasım 2026",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261101-4-2.pdf"
-                                          }
-                                      ],
-                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261101-4-2.pdf",
-                        "eklenme":  "2026-11-01",
-                        "iller":  [
-                                      "İstanbul"
-                                  ],
-                        "belgeler":  [
-                                         [
-                                             "ehliyet-b"
-                                         ]
-                                     ],
-                        "resmi":  {
-                                      "baslik":  "İlk Defa Atanmak Üzere Zabıta Memuru Alım İlanı",
-                                      "yayin":  "Resmî Gazete",
-                                      "tarih":  "2026-11-01",
-                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261101-4-2.pdf",
-                                      "kontrol":  "2026-11-23"
-                                  }
-                    },
-                    {
-                        "id":  "eyyubiye-zabita-9",
-                        "kurum":  "Şanlıurfa Eyyübiye Belediyesi",
-                        "kurumKisa":  "Eyyübiye Bld.",
-                        "kurumTuru":  "Belediye",
-                        "ikon":  "city",
-                        "baslik":  "Zabıta memuru alımı",
-                        "kadroSayisi":  9,
-                        "posterAlt":  "zabıta memuru",
-                        "tur":  "kpssli",
-                        "statu":  "Memur (açıktan atama, GİH 11. derece)",
-                        "ogrenim":  [
-                                        "lisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  true,
-                                     "puanTurleri":  [
-                                                         "P3"
-                                                     ],
-                                     "taban":  60,
-                                     "yil":  "2026 KPSS (B)",
-                                     "aciklama":  "P3 puan türünden en az 60."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "Sınav tarihinde (30 Aralık 2026) 30 yaşını doldurmamış olmak.",
-                                    "kurallar":  [
-                                                     {
-                                                         "ogrenim":  "*",
-                                                         "enErken":  "1996-12-31"
-                                                     }
-                                                 ]
-                                },
-                        "bolumTags":  [
-
-                                      ],
-                        "bolumAciklama":  "Herhangi bir lisans programı.",
-                        "sartlar":  [
-                                        "Boy: erkek en az 1,67 m, kadın en az 1,60 m; boy-kilo farkı 10 kg\u0027ı geçmemeli.",
-                                        "En az B sınıfı sürücü belgesi."
-                                    ],
-                        "dagilim":  [
-                                        "Kadın: 3",
-                                        "Erkek: 6"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-12-07T08:00:00+03:00",
-                                        "bitis":  "2026-12-10T17:00:00+03:00",
-                                        "yontem":  "Şahsen: Eyyübiye Belediyesi Millet Bahçesi Konferans Salonu (mesai saatleri). Posta ile başvuru kabul edilmez.",
-                                        "adres":  "Millet Bahçesi Konferans Salonu, Eyyübiye",
-                                        "adresUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261101-4-3.pdf"
-                                    },
-                        "secim":  "Sözlü (30 Aralık) ve uygulamalı (31 Aralık) sınav; ortalama en az 60. Atama puanı sınav ile KPSS ortalaması.",
-                        "takvim":  [
-                                       {
-                                           "tarih":  "2026-12-23T09:00:00+03:00",
-                                           "olay":  "Sınava çağrılanlar ilan edilir"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-30T09:30:00+03:00",
-                                           "olay":  "Sözlü sınav"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-31T10:00:00+03:00",
-                                           "olay":  "Uygulamalı sınav"
-                                       }
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "Herhangi bir lisans"
-                                     },
-                                     {
-                                         "e":  "KPSS",
-                                         "d":  "P3 en az 60"
-                                     },
-                                     {
-                                         "e":  "Yaş",
-                                         "d":  "30\u0027u doldurmamış"
-                                     },
-                                     {
-                                         "e":  "Şart",
-                                         "d":  "Boy-kilo, B ehliyet"
-                                     }
-                                 ],
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Resmî Gazete, 1 Kasım 2026",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261101-4-3.pdf"
-                                          }
-                                      ],
-                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261101-4-3.pdf",
-                        "eklenme":  "2026-11-01",
-                        "iller":  [
-                                      "Şanlıurfa"
-                                  ],
-                        "belgeler":  [
-                                         [
-                                             "ehliyet-b"
-                                         ]
-                                     ],
-                        "resmi":  {
-                                      "baslik":  "İlk Defa Atanmak Üzere Zabıta Memuru Alım İlanı",
-                                      "yayin":  "Resmî Gazete",
-                                      "tarih":  "2026-11-01",
-                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261101-4-3.pdf",
-                                      "kontrol":  "2026-11-23"
-                                  }
-                    },
-                    {
                         "id":  "ula-zabita-4",
                         "kurum":  "Muğla Ula Belediyesi",
                         "kurumKisa":  "Ula Bld.",
@@ -3498,112 +3358,6 @@
                                   }
                     },
                     {
-                        "id":  "eleskirt-itfaiye-1",
-                        "kurum":  "Ağrı Eleşkirt Belediyesi",
-                        "kurumKisa":  "Eleşkirt Bld.",
-                        "kurumTuru":  "Belediye",
-                        "ikon":  "shield",
-                        "baslik":  "İtfaiye eri alımı",
-                        "kadroSayisi":  1,
-                        "posterAlt":  "itfaiye eri",
-                        "tur":  "kpssli",
-                        "statu":  "Memur (açıktan atama, GİH 11. derece)",
-                        "ogrenim":  [
-                                        "lisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  true,
-                                     "puanTurleri":  [
-                                                         "P3"
-                                                     ],
-                                     "taban":  70,
-                                     "yil":  "2026 KPSS (B)",
-                                     "aciklama":  "P3 puan türünden en az 70."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "Sınav tarihinde (21 Aralık 2026) 30 yaşını doldurmamış olmak.",
-                                    "kurallar":  [
-                                                     {
-                                                         "ogrenim":  "*",
-                                                         "enErken":  "1996-12-22"
-                                                     }
-                                                 ]
-                                },
-                        "bolumTags":  [
-
-                                      ],
-                        "bolumAciklama":  "Herhangi bir lisans programı.",
-                        "sartlar":  [
-                                        "Kadro yalnızca erkek adaylara açık.",
-                                        "En az B sınıfı sürücü belgesi.",
-                                        "Boy en az 1,67 m; kilo ile boyun 1 metreyi aşan kısmı arasındaki fark ±10 kg\u0027ı geçmemeli.",
-                                        "İtfaiyeciliğe engel olacak bir fobisi olmamak."
-                                    ],
-                        "dagilim":  [
-                                        "İtfaiye eri, GİH 11. derece (lisans, erkek): 1"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-12-09T08:00:00+03:00",
-                                        "bitis":  "2026-12-11T17:00:00+03:00",
-                                        "yontem":  "Yalnızca şahsen: Eleşkirt Belediyesi Yazı İşleri Müdürlüğü; başvuruda boy ve kilo ölçümü yapılır. Son gün mesai bitimine kadar. Posta ve diğer yollar kabul edilmez.",
-                                        "adres":  "Müftüselim Mah. Cumhuriyet Cad. No:104 Kat:2 Eleşkirt/Ağrı",
-                                        "adresUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261105-4-13.pdf"
-                                    },
-                        "secim":  "Kadronun 5 katı aday sözlü (%40) ve uygulamalı (%60) sınava çağrılır; ortalama en az 60. Atama puanı, sınav puanı ile KPSS puanının ortalaması.",
-                        "takvim":  [
-                                       {
-                                           "tarih":  "2026-12-16T00:00:00+03:00",
-                                           "olay":  "Sınava girecekler eleskirt.bel.tr\u0027de ilan edilir"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-21T10:00:00+03:00",
-                                           "olay":  "Sözlü ve uygulamalı sınav"
-                                       }
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "Herhangi bir lisans"
-                                     },
-                                     {
-                                         "e":  "KPSS",
-                                         "d":  "P3 en az 70"
-                                     },
-                                     {
-                                         "e":  "Cinsiyet",
-                                         "d":  "Erkek"
-                                     },
-                                     {
-                                         "e":  "Yaş",
-                                         "d":  "30\u0027u doldurmamış"
-                                     }
-                                 ],
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Resmî Gazete, 5 Kasım 2026",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261105-4-13.pdf"
-                                          }
-                                      ],
-                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261105-4-13.pdf",
-                        "eklenme":  "2026-11-05",
-                        "iller":  [
-                                      "Ağrı"
-                                  ],
-                        "cinsiyet":  "erkek",
-                        "belgeler":  [
-                                         [
-                                             "ehliyet-b"
-                                         ]
-                                     ],
-                        "resmi":  {
-                                      "baslik":  "İlk Defa Atanmak Üzere İtfaiye Eri Alım İlanı",
-                                      "yayin":  "Resmî Gazete",
-                                      "tarih":  "2026-11-05",
-                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261105-4-13.pdf",
-                                      "kontrol":  "2026-11-23"
-                                  }
-                    },
-                    {
                         "id":  "tanoba-memur-1",
                         "kurum":  "Tokat Erbaa Tanoba Belediyesi",
                         "kurumKisa":  "Tanoba Bld.",
@@ -3900,209 +3654,6 @@
                                       "yayin":  "Resmî Gazete",
                                       "tarih":  "2026-10-31",
                                       "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261031-4-22.pdf",
-                                      "kontrol":  "2026-11-23"
-                                  }
-                    },
-                    {
-                        "id":  "bergama-memur-4",
-                        "kurum":  "İzmir Bergama Belediyesi",
-                        "kurumKisa":  "Bergama Bld.",
-                        "kurumTuru":  "Belediye",
-                        "ikon":  "city",
-                        "baslik":  "Memur ve evlendirme memuru alımı",
-                        "kadroSayisi":  4,
-                        "posterAlt":  "memur kadrosu",
-                        "tur":  "kpssli",
-                        "statu":  "Memur (açıktan atama, GİH)",
-                        "ogrenim":  [
-                                        "lisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  true,
-                                     "puanTurleri":  [
-                                                         "P3"
-                                                     ],
-                                     "taban":  80,
-                                     "yil":  "2026 KPSS (B)",
-                                     "aciklama":  "P3 puan türünden en az 80."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "İlanda ayrı bir yaş sınırı yok.",
-                                    "kurallar":  [
-
-                                                 ]
-                                },
-                        "bolumTags":  [
-                                          "iibf",
-                                          "iletisim"
-                                      ],
-                        "bolumAciklama":  "Memur: ekonomi, iktisat veya maliye. Evlendirme memuru: uluslararası ilişkiler, maliye, halkla ilişkiler ve tanıtım.",
-                        "sartlar":  [
-                                        "Yalnızca bir kadroya başvurulabilir."
-                                    ],
-                        "dagilim":  [
-                                        "Memur (GİH, 7. derece): 2",
-                                        "Evlendirme memuru (GİH, 8. derece): 2"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-12-09T09:00:00+03:00",
-                                        "bitis":  "2026-12-11T16:30:00+03:00",
-                                        "yontem":  "insankaynaklari@bergama.bel.tr adresine e-posta, şahsen veya iadeli taahhütlü posta (İnsan Kaynakları ve Eğitim Müdürlüğü).",
-                                        "adres":  "İslamsaray Mah. Kınık Cad. No:120, Bergama/İzmir",
-                                        "adresUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261027-4-10.pdf"
-                                    },
-                        "secim":  "KPSS sırasıyla her kadro için 5 katı aday sözlü sınava çağrılır; en az 60 gerekir. Atama puanı sözlü ile KPSS ortalaması.",
-                        "takvim":  [
-                                       {
-                                           "tarih":  "2026-12-16T00:00:00+03:00",
-                                           "olay":  "Sınava çağrılanlar bergama.bel.tr\u0027de"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-21T10:00:00+03:00",
-                                           "olay":  "Sözlü sınav"
-                                       }
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "İktisat, maliye, Uİ, halkla ilişkiler"
-                                     },
-                                     {
-                                         "e":  "KPSS",
-                                         "d":  "P3 en az 80"
-                                     },
-                                     {
-                                         "e":  "Kadro",
-                                         "d":  "Memur 2, evlendirme memuru 2"
-                                     },
-                                     {
-                                         "e":  "Sınav",
-                                         "d":  "Sözlü, 21 Aralık"
-                                     }
-                                 ],
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Resmî Gazete, 27 Ekim 2026",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261027-4-10.pdf"
-                                          }
-                                      ],
-                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261027-4-10.pdf",
-                        "eklenme":  "2026-10-27",
-                        "iller":  [
-                                      "İzmir"
-                                  ],
-                        "resmi":  {
-                                      "baslik":  "İlk Defa Atanmak Üzere Memur Alım İlanı",
-                                      "yayin":  "Resmî Gazete",
-                                      "tarih":  "2026-10-27",
-                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261027-4-10.pdf",
-                                      "kontrol":  "2026-11-23"
-                                  },
-                        "duyurular":  [
-                                          {
-                                              "tarih":  "2026-12-03T00:00:00+03:00",
-                                              "baslik":  "Düzeltme ilanı: sınav giriş belgeleri başvuru formundaki adrese postayla gönderilecek",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-10.pdf",
-                                              "tur":  "diger"
-                                          }
-                                      ]
-                    },
-                    {
-                        "id":  "akhisar-muhendis-1",
-                        "kurum":  "Manisa Akhisar Belediyesi",
-                        "kurumKisa":  "Akhisar Bld.",
-                        "kurumTuru":  "Belediye",
-                        "ikon":  "hardhat",
-                        "baslik":  "Makine mühendisi alımı",
-                        "kadroSayisi":  1,
-                        "posterAlt":  "makine mühendisi",
-                        "tur":  "kpssli",
-                        "statu":  "Memur (açıktan atama, TH 5. derece)",
-                        "ogrenim":  [
-                                        "lisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  true,
-                                     "puanTurleri":  [
-                                                         "P3"
-                                                     ],
-                                     "taban":  70,
-                                     "yil":  "2026 KPSS (B)",
-                                     "aciklama":  "P3 puan türünden en az 70."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "İlanda ayrı bir yaş sınırı yok.",
-                                    "kurallar":  [
-
-                                                 ]
-                                },
-                        "bolumTags":  [
-                                          "muhendislik"
-                                      ],
-                        "bolumAciklama":  "Makine mühendisliği lisans mezunları.",
-                        "sartlar":  [
-                                        "En az B sınıfı sürücü belgesi."
-                                    ],
-                        "dagilim":  [
-                                        "Mühendis (makine, TH 5. derece): 1"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-11-30T08:30:00+03:00",
-                                        "bitis":  "2026-12-11T17:30:00+03:00",
-                                        "yontem":  "insankaynaklari@akhisar.bel.tr adresine e-posta, şahsen veya iadeli taahhütlü posta (İnsan Kaynakları ve Eğitim Müdürlüğü).",
-                                        "adres":  "İnönü Mah. 59 Sok. No:15, Akhisar/Manisa",
-                                        "adresUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261023-4-14.pdf"
-                                    },
-                        "secim":  "KPSS sırasıyla 5 aday sözlü sınava çağrılır; en az 60 gerekir. Atama puanı sözlü ile KPSS ortalaması.",
-                        "takvim":  [
-                                       {
-                                           "tarih":  "2026-12-21T00:00:00+03:00",
-                                           "olay":  "Sınava çağrılanlar akhisar.bel.tr\u0027de"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-29T10:00:00+03:00",
-                                           "olay":  "Sözlü sınav (belediye encümen salonu)"
-                                       }
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "Makine mühendisliği"
-                                     },
-                                     {
-                                         "e":  "KPSS",
-                                         "d":  "P3 en az 70"
-                                     },
-                                     {
-                                         "e":  "Belge",
-                                         "d":  "B ehliyet"
-                                     },
-                                     {
-                                         "e":  "Sınav",
-                                         "d":  "Sözlü, 29 Aralık"
-                                     }
-                                 ],
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Resmî Gazete, 23 Ekim 2026",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261023-4-14.pdf"
-                                          }
-                                      ],
-                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261023-4-14.pdf",
-                        "eklenme":  "2026-10-23",
-                        "iller":  [
-                                      "Manisa"
-                                  ],
-                        "belgeler":  [
-                                         [
-                                             "ehliyet-b"
-                                         ]
-                                     ],
-                        "resmi":  {
-                                      "baslik":  "İlk Defa Atanmak Üzere Memur Alım İlanı",
-                                      "yayin":  "Resmî Gazete",
-                                      "tarih":  "2026-10-23",
-                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/10/20261023-4-14.pdf",
                                       "kontrol":  "2026-11-23"
                                   }
                     },

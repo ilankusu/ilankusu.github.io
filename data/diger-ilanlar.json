@@ -1,45 +1,24 @@
 {
     "meta":  {
                  "aciklama":  "İşçi ve diğer daimi kamu ilanları (aylık net yaklaşık 65 bin TL ve üstü). Geçici, TYP/İUP ve belediye şirketi ilanları yer almaz.",
-                 "sonKontrol":  "2026-12-19T19:22:25+03:00"
+                 "sonKontrol":  "2026-12-23T11:05:00+03:00"
              },
     "ilanlar":  [
                     {
-                        "id":  "dsi-5-bolge-isci-11",
+                        "id":  "saglik-isci-8939",
                         "kategori":  "isci",
-                        "kurum":  "DSİ 5. Bölge Müdürlüğü",
-                        "baslik":  "Beden işçisi (engelli ve eski hükümlü/TMY kontenjanı)",
-                        "kadroSayisi":  11,
+                        "kurum":  "Sağlık Bakanlığı (56 İl Taşra Teşkilatı)",
+                        "baslik":  "Sürekli işçi alımı (7.209 temizlik, 874 silahsız güvenlik, 856 klinik destek)",
+                        "kadroSayisi":  8939,
                         "iller":  [
-                                      "Ankara",
-                                      "Çorum",
-                                      "Düzce"
+                                      "*"
                                   ],
-                        "secim":  "Noter kurası (23 Aralık)",
-                        "baslangic":  "2026-12-07",
-                        "bitis":  "2026-12-11T23:59:00+03:00",
-                        "aciklama":  "Sürekli (daimi) işçi; yalnız engelli ve eski hükümlü/TMY adaylar başvurabilir. Başvuru İŞKUR e-Şube \"Açık İş İlanları\" bölümünden.",
+                        "secim":  "KPSS yok; noter kurası",
+                        "baslangic":  "2026-12-22",
+                        "bitis":  "2026-12-28T23:59:00+03:00",
+                        "aciklama":  "56 ilde istihdam edilecek sürekli (4/D) işçi alımı. Adaylar ikamet adreslerinin bulunduğu ildeki tek bir iş yeri ve mesleğe İŞKUR e-Şube üzerinden başvurabilir.",
                         "kaynakUrl":  "https://esube.iskur.gov.tr",
-                        "eklenme":  "2026-12-09"
-                    },
-                    {
-                        "id":  "eti-maden-proses-13",
-                        "kategori":  "kit",
-                        "kurum":  "Eti Maden İşletmeleri Genel Müdürlüğü",
-                        "baslik":  "Proses işçisi (7 engelli, 6 eski hükümlü/TMY)",
-                        "kadroSayisi":  13,
-                        "iller":  [
-                                      "Balıkesir",
-                                      "Eskişehir",
-                                      "Kütahya"
-                                  ],
-                        "ogrenimMetin":  "Lise",
-                        "secim":  "İŞKUR ilanı, kura/sınav",
-                        "baslangic":  "2026-12-07",
-                        "bitis":  "2026-12-11T23:59:00+03:00",
-                        "aciklama":  "Bandırma, Bigadiç, Emet ve Kırka bor işletmeleri için daimi işçi. Başvuru e-Devlet, İŞKUR e-Şube, İŞKUR Mobil ya da ALO 170.",
-                        "kaynakUrl":  "https://esube.iskur.gov.tr",
-                        "eklenme":  "2026-12-09"
+                        "eklenme":  "2026-12-22"
                     },
                     {
                         "id":  "zafer-ka-uzman-2",
