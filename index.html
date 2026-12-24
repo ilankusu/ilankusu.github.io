@@ -52,7 +52,7 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; le
 .yukle-btn[hidden] { display: none; }
 .cevrimdisi { font-size: 12px; font-weight: 700; color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 2px 9px; }
 /* Alt menü (telefon) */
-.alt-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--sheet); border-top: 1px solid var(--rule); padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.alt-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--sheet); border-top: 1px solid var(--rule); padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); grid-template-columns: repeat(4, 1fr); gap: 2px; }
 .alt-nav a { display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border-radius: 12px; text-decoration: none; color: var(--ink-2); font-size: 12px; font-weight: 600; }
 .alt-nav a svg { width: 24px; height: 24px; }
 .alt-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
@@ -1439,7 +1439,7 @@ main{padding-top:24px}
   .ara-kutu .ara-dugme{padding:9px 12px}
   .f-mobil-ust{flex-wrap:wrap}
   .ana-sekme button{font-size:12px}
-  .alt-nav{grid-template-columns:repeat(5, minmax(0,1fr))}
+  .alt-nav{grid-template-columns:repeat(4, minmax(0,1fr))}
 }
 .akisi-duzenle{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .akisi-duzenle .akis-bar{margin:0;gap:12px;flex-wrap:wrap}
