@@ -1,7 +1,7 @@
 // Yeni eklenen ilanlar için OneSignal üzerinden telefon bildirimi gönderir.
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-const APP_ID = '45fa98e4-e855-459f-8f2f-b2826e92be55';
+const APP_ID = '3585a908-ea11-4c29-809e-ee6643dfc968';
 const KEY = process.env.ONESIGNAL_API_KEY;
 // Alan adı değişirse depo ayarlarında SITE_URL değişkeni (Settings → Variables) tanımlanır.
 const SITE = (process.env.SITE_URL || 'https://ilankusu.com').replace(/\/?$/, '/');

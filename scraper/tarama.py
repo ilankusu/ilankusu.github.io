@@ -233,7 +233,7 @@ def iskur_tara(client: httpx.Client) -> list[dict[str, Any]]:
 # 4) EŞLEŞEN KULLANICILARA ANLIK BİLDİRİM (ONESIGNAL)
 # ---------------------------------------------------------------------------
 def uyumlu_kullanicilara_bildir(sb, ilan_satiri: dict[str, Any]) -> None:
-    app_id = os.getenv("ONESIGNAL_APP_ID", "45fa98e4-e855-459f-8f2f-b2826e92be55")
+    app_id = os.getenv("ONESIGNAL_APP_ID", "3585a908-ea11-4c29-809e-ee6643dfc968")
     api_key = os.getenv("ONESIGNAL_API_KEY")
     if not sb or not api_key:
         return
