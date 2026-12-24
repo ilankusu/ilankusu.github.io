@@ -3,7 +3,7 @@
 // Ayrıntılı ilan kayıtları (data/ilanlar.json) burada DEĞİŞTİRİLMEZ; onları resmî metni okuyarak elle ekliyoruz.
 import { readFile, writeFile } from 'node:fs/promises';
 
-const UA = 'Mozilla/5.0 (İlankuşu otomatik guncelleme; +https://ilankusu.github.io)';
+const UA = 'Mozilla/5.0 (İlan Kuşu otomatik guncelleme; +https://ilankusu.com)';
 const simdi = new Date().toISOString();
 const oku = async (yol, varsayilan) => { try { return JSON.parse(await readFile(yol, 'utf8')); } catch { return varsayilan; } };
 const yaz = (yol, veri) => writeFile(yol, JSON.stringify(veri, null, 1) + '\n');

@@ -1,79 +1,96 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gizlilik | İlankuşu</title>
-<meta name="description" content="İlankuşu kişisel bilgilerini sunucuya göndermez; profil bilgileri yalnızca kendi cihazında saklanır.">
-<link rel="canonical" href="https://ilankusu.com/gizlilik.html">
+<title>Gizlilik Politikası | İlan Kuşu (ilankusu.com)</title>
+<meta name="description" content="İlan Kuşu (ilankusu.com) web ve mobil uygulaması gizlilik politikası, veri güvenliği ve resmi kaynak bilgilendirmesi.">
+<link rel="canonical" href="https://ilankusu.com/gizlilik-politikasi">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="İlankuşu">
+<meta property="og:site_name" content="İlan Kuşu">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Gizlilik | İlankuşu">
-<meta property="og:description" content="İlankuşu kişisel bilgilerini sunucuya göndermez; profil bilgileri yalnızca kendi cihazında saklanır.">
-<meta property="og:url" content="https://ilankusu.com/gizlilik.html">
-<meta property="og:image" content="https://ilankusu.com/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#EEF1F6">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1320">
+<meta property="og:title" content="Gizlilik Politikası | İlan Kuşu">
+<meta property="og:description" content="İlan Kuşu web ve mobil uygulaması gizlilik politikası ve veri güvenliği ilkeleri.">
+<meta property="og:url" content="https://ilankusu.com/gizlilik-politikasi">
+<meta property="og:image" content="https://ilankusu.com/icons/og-ilankusu.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
-<link rel="alternate" type="application/rss+xml" title="İlankuşu: yeni kamu ilanları" href="feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261209">
-
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<style>
+  :root { --bg: #F5F9FC; --card: #FFFFFF; --ink: #132E49; --muted: #526A82; --accent: #006E68; --border: #DCE6F0; --warn-bg: #FFF8EB; --warn-border: #F2D29B; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+  header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+  .ust { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .marka { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1.15rem; }
+  .marka span { color: var(--accent); }
+  .marka img { width: 32px; height: 32px; border-radius: 8px; }
+  main { max-width: 820px; margin: 28px auto; padding: 0 20px 56px; }
+  .kart { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+  h1 { margin: 0 0 6px; font-size: 1.7rem; }
+  h2 { margin: 26px 0 8px; font-size: 1.15rem; color: var(--ink); }
+  .tarih { color: var(--muted); font-size: 0.92rem; margin: 0 0 20px; }
+  .uyari { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 12px; padding: 14px 16px; margin: 18px 0; font-size: 0.95rem; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); }
+  footer { max-width: 820px; margin: 0 auto 36px; padding: 0 20px; color: var(--muted); font-size: 0.88rem; }
+</style>
 </head>
 <body>
-<a class="atla" href="#icerik">İçeriğe geç</a>
-<header class="ust">
-  <div class="ust-ic">
-    <a class="marka" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><path d="M16 16 L27 9" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/><circle cx="21.5" cy="20" r="2.4" fill="var(--isci)"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg><b>İlankuşu</b></a>
-    <nav class="ust-nav" aria-label="Site">
-      <a href="ilanlar.html">İlanlar</a>
-      <a href="sertifikalar.html">Sertifika rehberi</a>
-      <a class="dugme ana kucuk" href="uygulama.html">Uygulamayı aç</a>
+<header>
+  <div class="ust">
+    <a class="marka" href="https://ilankusu.com/">
+      <img src="icons/icon-192.png" alt="İlan Kuşu">
+      <span>İlan Kuşu</span>
+    </a>
+    <nav>
+      <a href="https://ilankusu.com/">Ana Sayfa</a> ·
+      <a href="https://ilankusu.com/kullanim-sartlari">Kullanım Şartları</a>
     </nav>
   </div>
 </header>
-<main id="icerik">
+<main>
+  <article class="kart">
+    <h1>Gizlilik Politikası</h1>
+    <p class="tarih">Son güncelleme: 24 Aralık 2026 · Platform: İlan Kuşu (ilankusu.com)</p>
 
-<section class="sayfa-bas"><h1>Gizlilik</h1><p>Kısaca: İlankuşu senden hesap istemez ve kişisel bilgilerini bir sunucuya göndermez.</p></section>
-<div class="metin">
-  <h2>Hangi bilgiler nerede tutulur</h2>
-  <p>Uygulamada profil oluşturursan girdiğin ad, okul, puan, başarı sırası, doğum yılı ve belge bilgileri yalnızca kendi tarayıcının hafızasında (localStorage) saklanır. Takip ettiğin ilanlar ve tercih robotu seçimlerin de cihazında kalır. Bu bilgiler bize ya da başka birine gönderilmez.</p>
-  <p>Başka bir cihaza geçmek istersen uygulamadaki profil kodunu kendin kopyalayıp taşırsın. Bilgilerini silmek için uygulamadaki <b>Profilim</b> sayfasını kullanabilir ya da tarayıcının bu siteye ait verilerini temizleyebilirsin.</p>
-  <h2>Çerezler ve ölçüm</h2>
-  <p>Site reklam ya da ziyaretçi ölçüm (analitik) çerezi kullanmaz.</p>
-  <h2>Üçüncü taraflar</h2>
-  <ul class="duz">
-    <li>Yazı tipleri Google Fonts'tan yüklenir; bu sırada tarayıcın Google'a bağlanır ve IP adresin iletilir.</li>
-    <li>Site GitHub Pages üzerinde yayınlanır; servis, teknik güvenlik için erişim kayıtları tutabilir.</li>
-    <li>Resmî ilan, WhatsApp, Telegram ya da e-Devlet gibi dış bağlantılara tıkladığında o sitelerin kendi kuralları geçerlidir.</li>
-    <li>Paylaş ve Takvime ekle düğmeleri yalnızca senin cihazında çalışır.</li>
-  </ul>
-  
-  <p class="soluk">Son güncelleme: 9 Aralık 2026</p>
-</div>
+    <div class="uyari">
+      <strong>Resmî Kurum Bağlantısızlık Bildirimi:</strong> Bu uygulama/platform herhangi bir resmi devlet kurumunu temsil etmez; veriler halka açık resmi kaynaklardan (Resmi Gazete, Kariyer Kapısı, İŞKUR vb.) derlenmektedir.
+    </div>
+
+    <h2>1. Toplanan Veriler ve Saklama Biçimi</h2>
+    <p><strong>İlan Kuşu</strong> (web sitesi ve Android/PWA mobil uygulaması) ilanları görüntülemek için zorunlu üyelik istemez. Uygulama içinde oluşturduğunuz profil bilgileri (öğrenim düzeyi, bölüm, KPSS puan türü/puanı, doğum yılı, ehliyet/sertifika bilgileri, takip edilen ilanlar ve tercih listeleri) varsayılan olarak yalnızca kendi cihazınızın yerel belleğinde (<code>localStorage</code>) saklanır.</p>
+    <p>Kullanıcı açık onayıyla <strong>"Sana Uygun Yeni İlan"</strong> anlık bildirim özelliğini etkinleştirdiğinde, yalnızca ilgili ilan eşleştirmesini yapabilmek için anonimleştirilmiş filtre bilgileri (öğrenim düzeyi, KPSS puan türü/aralığı, il tercihi, yaş/ehliyet uygunluk etiketi ve cihaz bildirim belirteci / Push Token) merkezi bildirim ve veritabanı altyapımızda (Supabase / OneSignal / FCM) şifreli olarak saklanır.</p>
+
+    <h2>2. Verilerin Kullanım Amacı</h2>
+    <ul>
+      <li>Profilinize uygun kamu personeli alım ilanlarını filtrelemek ve göstermek,</li>
+      <li>Yalnızca izniniz olduğunda kriterlerinize uyan yeni ilanlar için anlık bildirim (Push Notification) göndermek,</li>
+      <li>Hizmet güvenliğini ve performansını sürdürmek.</li>
+    </ul>
+    <p>Kullanıcı verileri hiçbir koşulda üçüncü taraflara satılmaz, kiralanmaz veya reklam amaçlı profilleme için paylaşılmaz.</p>
+
+    <h2>3. Üçüncü Taraf Hizmetler ve Resmî Bağlantılar</h2>
+    <ul>
+      <li><strong>Barındırma ve Veritabanı:</strong> Web arayüzü ve veri akışı GitHub Pages / Supabase altyapısı üzerinden sunulur; teknik güvenlik gereği standart sunucu erişim kayıtları tutulabilir.</li>
+      <li><strong>Anlık Bildirim:</strong> Bildirim izni vermeniz durumunda cihaz belirteci OneSignal / Firebase Cloud Messaging (FCM) aracılığıyla işlenir.</li>
+      <li><strong>Resmî Kaynak Bağlantıları:</strong> İlan detaylarındaki Resmî Gazete, Kariyer Kapısı, ÖSYM, İŞKUR, MSB ve e-Devlet bağlantıları ilgili kurumların kendi gizlilik politikalarına tabidir.</li>
+    </ul>
+
+    <h2>4. Veri Silme ve Kullanıcı Hakları</h2>
+    <p>Cihazınızdaki tüm yerel verileri uygulama içindeki <strong>Profilim</strong> sekmesinden veya tarayıcı/uygulama ayarlarından dilediğiniz zaman silebilirsiniz. Bildirim aboneliğini cihaz ayarlarından veya uygulama içinden kapatabilirsiniz. Merkezi bildirim verilerinizin tamamen silinmesini talep etmek için <a href="mailto:iletisim@ilankusu.com">iletisim@ilankusu.com</a> adresine yazabilirsiniz; talepler en geç 7 gün içinde sonuçlandırılır.</p>
+
+    <h2>5. Çocukların Gizliliği</h2>
+    <p>İlan Kuşu kamu personeli alım süreçlerini takip eden yetişkin adaylara yöneliktir ve 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamaz.</p>
+
+    <h2>6. İletişim</h2>
+    <p>Gizlilik politikası ve veri güvenliğiyle ilgili tüm sorularınız için: <a href="mailto:iletisim@ilankusu.com">iletisim@ilankusu.com</a></p>
+  </article>
 </main>
-<footer class="alt">
-  <div class="alt-ic">
-    <p class="alt-uyari"><b>İlankuşu resmî bir kurum sitesi değildir.</b> İlanlar Resmî Gazete, Kariyer Kapısı, İŞKUR ve kurumların kendi sitelerindeki resmî ilan metinlerinden derlenir; her ilanda resmî metnin bağlantısı var. Tarih ve şartlarda resmî ilan metni esastır. Başvurmadan önce ilanın tam metnini oku.</p>
-    <nav class="alt-nav" aria-label="Alt bağlantılar">
-      <a href="ilanlar.html">Tüm ilanlar</a>
-      <a href="sertifikalar.html">Sertifika rehberi</a>
-      <a href="uygulama.html">Uygulama</a>
-      <a href="gizlilik.html">Gizlilik</a>
-      <a href="feed.xml">RSS</a>
-      
-    </nav>
-    <p class="alt-son">Son kontrol: 8 Aralık 2026, 21.05</p>
-  </div>
+<footer>
+  <p>Bu uygulama/platform herhangi bir resmi devlet kurumunu temsil etmez; veriler halka açık resmi kaynaklardan (Resmi Gazete, Kariyer Kapısı, İŞKUR vb.) derlenmektedir.</p>
+  <p>© 2026 ilankusu.com · İlan Kuşu · <a href="mailto:iletisim@ilankusu.com">iletisim@ilankusu.com</a></p>
 </footer>
-<script src="site.js?v=20261209" defer></script>
 </body>
 </html>
+

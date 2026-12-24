@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 const APP_ID = '45fa98e4-e855-459f-8f2f-b2826e92be55';
 const KEY = process.env.ONESIGNAL_API_KEY;
 // Alan adı değişirse depo ayarlarında SITE_URL değişkeni (Settings → Variables) tanımlanır.
-const SITE = (process.env.SITE_URL || 'https://ilankusu.github.io').replace(/\/?$/, '/');
+const SITE = (process.env.SITE_URL || 'https://ilankusu.com').replace(/\/?$/, '/');
 if (!KEY) { console.log('ONESIGNAL_API_KEY tanımlı değil; bildirim atlanıyor.'); process.exit(0); }
 
 const slug = t => String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

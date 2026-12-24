@@ -1,0 +1,49 @@
+name: İlan Kuşu 30 Dakikalık Otomatik Tarama ve Bildirim
+
+on:
+  schedule:
+    - cron: '*/30 * * * *' # Her 30 dakikada bir otomatik tarama
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ilankusu-otomatik-tarama
+  cancel-in-progress: false
+
+jobs:
+  tara-ve-esle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'scraper/requirements.txt'
+
+      - name: Python bağımlılıklarını yükle
+        run: pip install -r scraper/requirements.txt
+
+      - name: Resmî kaynakları tara, AI ile ayrıştır ve Supabase'e yaz
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: python scraper/tarama.py
+
+      - name: Görülen ilan önbelleğini güncelle
+        run: |
+          if [ -f scraper/gorulen-ilanlar.json ]; then
+            git add scraper/gorulen-ilanlar.json
+            if ! git diff --cached --quiet; then
+              git -c user.name="İlan Kuşu Bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Otomatik tarama: görülen ilan kaydı güncellendi"
+              git pull --rebase --autostash || true
+              git push
+            fi
+          fi
