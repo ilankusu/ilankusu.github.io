@@ -6,15 +6,15 @@
 <meta name="kr-site" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>İlankuşu – Kamu ilanları ve KPSS tercih robotu</title>
-<link rel="canonical" href="https://ilankusu.github.io/">
+<link rel="canonical" href="https://ilankusu.com/">
 <meta name="description" content="Memur ve sözleşmeli kamu personeli alım ilanları, başvuru şartları, son başvuru takvimi, anında bildirim ve KPSS tercih robotu.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="İlankuşu">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="İlankuşu: memur ve sözleşmeli personel ilanları">
 <meta property="og:description" content="Memur ve sözleşmeli kamu personeli alım ilanları, başvuru şartları, son başvuru takvimi, anında bildirim ve KPSS tercih robotu.">
-<meta property="og:url" content="https://ilankusu.github.io/">
-<meta property="og:image" content="https://ilankusu.github.io/icons/og-ilankusu.png">
+<meta property="og:url" content="https://ilankusu.com/">
+<meta property="og:image" content="https://ilankusu.com/icons/og-ilankusu.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -2639,7 +2639,7 @@ function sinavsizMi(il) {
   /* ---------- Paylaşım ---------- */
   // Site sürümünde (index.html, <meta name="kr-site">) her ilanın kendi sayfası var; paylaşımlar oraya gider.
   const SITE_KIP = !!document.querySelector('meta[name="kr-site"]');
-  const ilanAdresi = il => MASAUSTU ? 'https://ilankusu.github.io/ilan/'+encodeURIComponent(il.id)+'.html' : (SITE_KIP ? new URL('ilan/' + encodeURIComponent(il.id) + '.html', location.href).href : location.origin + location.pathname + '#ilan-' + il.id);
+  const ilanAdresi = il => MASAUSTU ? 'https://ilankusu.com/ilan/'+encodeURIComponent(il.id)+'.html' : (SITE_KIP ? new URL('ilan/' + encodeURIComponent(il.id) + '.html', location.href).href : location.origin + location.pathname + '#ilan-' + il.id);
   function paylasimMetni(il) {
     const b = il.basvuru || {};
     const satir = [];
@@ -4628,9 +4628,9 @@ function robotCiz(){
     }
     $('#alt-bilgi').innerHTML = '<p>İlankuşu resmî bir kurum sitesi değildir. İlanlar resmî kaynaklardan derlenir: ' + (m.kaynaklar || []).map(k => '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a>').join(', ') + '. Her ilanda resmî ilan metninin bağlantısı var.</p>' +
       '<p>Yeni ilanlar ' + esc(m.kontrolSikligi || 'düzenli aralıklarla') + ' kontrol edilip eklenir. Tarih ve şartlarda her zaman resmi ilan metni esastır.</p>' +
-      '<p><a href="https://ilankusu.github.io/kur.html" target="_blank" rel="noopener">Telefona ekleme rehberi (iPhone / Android)</a> — arkadaşına bu bağlantıyı gönderebilirsin.</p>' +
+      '<p><a href="https://ilankusu.com/kur.html" target="_blank" rel="noopener">Telefona ekleme rehberi (iPhone / Android)</a> — arkadaşına bu bağlantıyı gönderebilirsin.</p>' +
       '<p>Profilin bu cihazda saklanır. Bildirimlere izin verdiğinde öğrenim düzeyin ve tek bir il seçtiysen o il OneSignal ile paylaşılır.' + (ISTAT_ACIK ? ' <button type="button" class="istat-dugme" id="istat-dugme">' + (istatKapali() ? 'Anonim istatistik kapalı · aç' : 'Anonim istatistik açık · kapat') + '</button>' : '') + '</p>' +
-      '<p><a href="https://ilankusu.github.io/gizlilik.html" target="_blank" rel="noopener">Gizlilik politikası</a> · <a href="https://ilankusu.github.io/kullanim.html" target="_blank" rel="noopener">Kullanım koşulları</a></p>';
+      '<p><a href="https://ilankusu.com/gizlilik.html" target="_blank" rel="noopener">Gizlilik politikası</a> · <a href="https://ilankusu.com/kullanim.html" target="_blank" rel="noopener">Kullanım koşulları</a></p>';
   }
 
   /* ---------- Başlat ---------- */
