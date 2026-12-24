@@ -4673,6 +4673,68 @@ function robotCiz(){
     // Kullanıcı isteği (29 Kasım): yalnız memur ve sözleşmeli personel kadroları; işçi, ajans (iş sözleşmesi) ve proje personeli gösterilmez.
     const memurVeyaSozlesmeli = il => il.tur !== 'isci' && !/işçi|ajans personeli|iş kanunu|iş sözleşmesi|proje bazlı/i.test(il.statu || '');
     S.meta = ilan.meta || {}; S.ilanlar = (ilan.ilanlar || []).filter(memurVeyaSozlesmeli);
+    // Supabase merkezi veritabanından canlı aktif ilanları birleştir (hata/çevrimdışı durumunda yerel JSON korunur)
+    if (!MASAUSTU || window.ILANKUSU_YEREL) {
+      try {
+        const sbUrl = 'https://yyilycktkutnnlioeppx.supabase.co';
+        const sbKey = 'sb_publishable_oefAcUyiGUofiRLViRiyXA_qYiE2nVQ';
+        const sr = await fetch(sbUrl + '/rest/v1/aktif_ilanlar?select=benzersiz_anahtar,kurum_adi,kadro_unvani,kpss_turu,taban_puan,max_yas,egitim_sartlari,ehliyet_sarti,son_basvuru_tarihi,kadro_sayisi,iller,ozet,ilan_linki,kaynak,ham_veri,olusturulma_tarihi&order=olusturulma_tarihi.desc', {
+          headers: { apikey: sbKey, Authorization: 'Bearer ' + sbKey, Accept: 'application/json' },
+          cache: 'no-store',
+          signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined
+        });
+        if (sr.ok) {
+          const rows = await sr.json();
+          const mevcutId = new Set(S.ilanlar.map(i => i.id));
+          const mevcutLink = new Set(S.ilanlar.map(i => i.resmiLink || (i.resmi && i.resmi.metinUrl)).filter(Boolean));
+          let yeniSayi = 0;
+          for (const row of rows || []) {
+            const temizId = String(row.benzersiz_anahtar || '').replace(/^ik:/, '').replace(/[^a-zA-Z0-9_-]/g, '-');
+            if (!temizId || mevcutId.has(temizId) || (row.ilan_linki && mevcutLink.has(row.ilan_linki))) continue;
+            const hv = row.ham_veri || {};
+            if (hv.id && hv.kurum && hv.baslik && hv.basvuru) {
+              if (!mevcutId.has(hv.id)) { S.ilanlar.unshift(hv); mevcutId.add(hv.id); yeniSayi++; }
+              continue;
+            }
+            const kpssVar = Array.isArray(row.kpss_turu) && row.kpss_turu.length > 0;
+            const bit = row.son_basvuru_tarihi || '';
+            const ogr = Array.isArray(row.egitim_sartlari) ? row.egitim_sartlari : [];
+            const kart = {
+              id: temizId,
+              kurum: row.kurum_adi || 'Kamu Kurumu',
+              kurumKisa: String(row.kurum_adi || '').slice(0, 22),
+              kurumTuru: 'Kamu Kurumu',
+              ikon: 'building',
+              baslik: row.kadro_unvani || 'Personel alımı',
+              kadroSayisi: row.kadro_sayisi || null,
+              posterAlt: 'kamu ilanı',
+              tur: kpssVar ? 'kpssli' : 'kpsssiz',
+              statu: 'Kamu personeli',
+              ogrenim: ogr,
+              kpss: { gerekli: kpssVar, puanTurleri: row.kpss_turu || [], taban: row.taban_puan || null, aciklama: kpssVar ? ((row.kpss_turu || []).join('/') + (row.taban_puan ? ' en az ' + row.taban_puan : '')) : 'KPSS şartı belirtilmemiş.' },
+              yas: { aciklama: row.max_yas ? ('Üst yaş sınırı: ' + row.max_yas) : 'Yaş sınırı ilanda belirtilmiştir.', kurallar: [] },
+              bolumTags: null,
+              bolumAciklama: 'Ayrıntılı şartlar resmî ilan metninde yer alır.',
+              sartlar: Array.isArray(row.ehliyet_sarti) && row.ehliyet_sarti.length ? ['Ehliyet: ' + row.ehliyet_sarti.join(', ')] : ['Başvuru şartları için resmî ilan metnini kontrol edin.'],
+              dagilim: [],
+              basvuru: { baslangic: (row.olusturulma_tarihi || new Date().toISOString()), bitis: bit, yontem: 'Resmî ilan metnindeki kanal üzerinden başvurulur.', adres: row.ilan_linki, adresUrl: row.ilan_linki },
+              secim: row.ozet || 'Ayrıntılar resmî ilan metninde.',
+              takvim: bit ? [{ tarih: bit, olay: 'Son başvuru' }] : [],
+              kisa: [{ e: 'KPSS', d: kpssVar ? (row.kpss_turu.join('/') + (row.taban_puan ? ' ≥ ' + row.taban_puan : '')) : 'Yok / ilanda' }, { e: 'Son başvuru', d: bit ? bit.slice(0, 10) : 'İlanda' }],
+              iller: Array.isArray(row.iller) && row.iller.length ? row.iller : ['*'],
+              eklenme: (row.olusturulma_tarihi || '').slice(0, 10),
+              resmi: { baslik: row.kadro_unvani || row.kurum_adi, yayin: row.kaynak === 'kariyer_kapisi' ? 'Kariyer Kapısı' : (row.kaynak === 'resmi_gazete' ? 'Resmî Gazete' : 'Resmî kaynak'), tarih: (row.olusturulma_tarihi || '').slice(0, 10), metinUrl: row.ilan_linki, basvuruUrl: row.ilan_linki },
+              resmiLink: row.ilan_linki,
+              kaynaklar: [{ ad: 'Resmî ilan metni', url: row.ilan_linki }]
+            };
+            if (memurVeyaSozlesmeli(kart)) { S.ilanlar.unshift(kart); mevcutId.add(temizId); yeniSayi++; }
+          }
+          S.supabaseBagli = true;
+          S.supabaseSayi = (rows || []).length;
+          if (yeniSayi > 0) console.info('Supabase canlı senkron: ' + yeniSayi + ' yeni ilan eklendi.');
+        }
+      } catch (e) { S.supabaseBagli = false; }
+    }
     zamaniGecenleriAyir();
     S.kadroMeta = kadro.meta || {}; S.kadrolar = kadro.kadrolar || [];
     // Verinin değişip değişmediğini anlamak için kısa imza
