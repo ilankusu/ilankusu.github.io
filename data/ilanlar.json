@@ -1,6 +1,6 @@
 {
     "meta":  {
-                 "sonKontrol":  "2026-12-24T22:30:25+03:00",
+                 "sonKontrol":  "2026-12-25T00:08:00+03:00",
                  "sonrakiKontrol":  "2026-12-08T17:00:00+03:00",
                  "kontrolSikligi":  "her gün 09.00, 17.00 ve 21.00",
                  "kaynaklar":  [
@@ -75,6 +75,760 @@
                                ]
              },
     "ilanlar":  [
+                    {
+                        "id":  "devlet-tiyatrolari-3",
+                        "kurum":  "Devlet Tiyatroları Genel Müdürlüğü",
+                        "kurumKisa":  "Devlet Tiyatroları",
+                        "kurumTuru":  "Bağlı kuruluş",
+                        "ikon":  "building",
+                        "baslik":  "Sözleşmeli personel alımı (güvenlik, temizlik, şoför)",
+                        "kadroSayisi":  3,
+                        "posterAlt":  "sözleşmeli personel",
+                        "tur":  "kpssli",
+                        "statu":  "657 sayılı Kanun 4/B sözleşmeli personel",
+                        "ogrenim":  [
+                                        "ortaogretim",
+                                        "onlisans"
+                                    ],
+                        "kpss":  {
+                                     "gerekli":  true,
+                                     "puanTurleri":  [
+                                                         "P93",
+                                                         "P94"
+                                                     ],
+                                     "taban":  60,
+                                     "yil":  "2026 KPSS (B)",
+                                     "aciklama":  "Koruma ve güvenlik (KG-1) için P93, temizlik (DPT-1) ve şoför (DPŞ-1) için P94 en az 60 puan."
+                                 },
+                        "yas":  {
+                                    "aciklama":  "Başvuru itibarıyla 18 yaşını tamamlamış ve son başvuru tarihi (04.01.2027) itibarıyla 35 yaşını doldurmamış olmak.",
+                                    "kurallar":  [
+                                                     {
+                                                         "ogrenim":  "ortaogretim",
+                                                         "enErken":  "1992-01-05",
+                                                         "enGec":  "2009-01-04",
+                                                         "metin":  "18–35 yaş arası"
+                                                     },
+                                                     {
+                                                         "ogrenim":  "onlisans",
+                                                         "enErken":  "1992-01-05",
+                                                         "enGec":  "2009-01-04",
+                                                         "metin":  "18–35 yaş arası"
+                                                     }
+                                                 ]
+                                },
+                        "bolumTags":  null,
+                        "bolumAciklama":  "KG-1: Özel Güvenlik ve Koruma önlisans; DPT-1 ve DPŞ-1: Lise ve dengi okul mezunu.",
+                        "sartlar":  [
+                                        "KG-1 (Ankara, kadın): Özel güvenlik kartı, 1 yıl güvenlik SGK deneyimi, en az 160 cm boy ve görünür dövme olmaması.",
+                                        "DPT-1 (Kayseri, erkek): Hijyen belgesi ve en az 1 yıl temizlik SGK deneyimi.",
+                                        "DPŞ-1 (İstanbul, erkek): D sınıfı ehliyet, SRC 2 ve SRC 4, geçerli psikoteknik belgesi ve en az 2 yıl şoförlük SGK deneyimi."
+                                    ],
+                        "dagilim":  [
+                                        "Koruma ve Güvenlik Görevlisi (KG-1, Ankara, kadın, önlisans): 1",
+                                        "Destek Personeli - Temizlik (DPT-1, Kayseri, erkek, lise): 1",
+                                        "Destek Personeli - Şoför (DPŞ-1, İstanbul, erkek, lise): 1"
+                                    ],
+                        "basvuru":  {
+                                        "baslangic":  "2026-12-21T00:00:00+03:00",
+                                        "bitis":  "2027-01-04T17:30:00+03:00",
+                                        "yontem":  "e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu üzerinden (son gün mesai bitimine kadar).",
+                                        "adres":  "kariyerkapisi.gov.tr",
+                                        "adresUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=915adc42-fec7-44d3-8d32-e06ee2a1b327"
+                                    },
+                        "secim":  "Yazılı ve sözlü sınav yok; 2026 KPSS (B) puan sıralaması (3 katı yedek). Sonuçlar devtiyatro.gov.tr adresinde ilan edilecek.",
+                        "takvim":  [
+                                       {
+                                           "tarih":  "2026-12-21T00:00:00+03:00",
+                                           "olay":  "Başvuru başladı"
+                                       },
+                                       {
+                                           "tarih":  "2027-01-04T17:30:00+03:00",
+                                           "olay":  "Son başvuru (mesai bitimi)"
+                                       }
+                                   ],
+                        "kisa":  [
+                                     {
+                                         "e":  "Öğrenim",
+                                         "d":  "Lise, önlisans"
+                                     },
+                                     {
+                                         "e":  "KPSS",
+                                         "d":  "2026 P93/P94 en az 60"
+                                     },
+                                     {
+                                         "e":  "Yaş",
+                                         "d":  "18–35 yaş arası"
+                                     },
+                                     {
+                                         "e":  "Son başvuru",
+                                         "d":  "4 Ocak 2027"
+                                     }
+                                 ],
+                        "iller":  [
+                                      "Ankara",
+                                      "Kayseri",
+                                      "İstanbul"
+                                  ],
+                        "eklenme":  "2026-12-21",
+                        "resmi":  {
+                                      "baslik":  "Devlet Tiyatroları Genel Müdürlüğü 4/B Sözleşmeli Personel Alımı İlanı",
+                                      "yayin":  "Resmî Gazete",
+                                      "tarih":  "2026-12-21",
+                                      "ilanNo":  "ILN00003093",
+                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-10.pdf",
+                                      "basvuruUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=915adc42-fec7-44d3-8d32-e06ee2a1b327",
+                                      "ekler":  [
+                                                    {
+                                                        "ad":  "Kariyer Kapısı ilanı (ILN00003093)",
+                                                        "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=915adc42-fec7-44d3-8d32-e06ee2a1b327"
+                                                    }
+                                                ],
+                                      "kontrol":  "2026-12-24"
+                                  },
+                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-10.pdf",
+                        "kaynaklar":  [
+                                          {
+                                              "ad":  "Resmî Gazete ilan metni",
+                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-10.pdf"
+                                          },
+                                          {
+                                              "ad":  "Kariyer Kapısı",
+                                              "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=915adc42-fec7-44d3-8d32-e06ee2a1b327"
+                                          }
+                                      ]
+                    },
+                    {
+                        "id":  "trabzon-uni-guvenlik-4",
+                        "kurum":  "Trabzon Üniversitesi",
+                        "kurumKisa":  "Trabzon Üni.",
+                        "kurumTuru":  "Üniversite",
+                        "ikon":  "shield",
+                        "baslik":  "Sözleşmeli koruma ve güvenlik görevlisi (erkek)",
+                        "kadroSayisi":  4,
+                        "posterAlt":  "koruma ve güvenlik",
+                        "tur":  "kpssli",
+                        "statu":  "657 sayılı Kanun 4/B sözleşmeli personel",
+                        "ogrenim":  [
+                                        "onlisans"
+                                    ],
+                        "cinsiyet":  "erkek",
+                        "kpss":  {
+                                     "gerekli":  true,
+                                     "puanTurleri":  [
+                                                         "P93"
+                                                     ],
+                                     "taban":  70,
+                                     "yil":  "2026 KPSS (B)",
+                                     "aciklama":  "2026 KPSS P93 puan türünden en az 70; %100 KPSS puan sıralaması."
+                                 },
+                        "yas":  {
+                                    "aciklama":  "İlk başvuru tarihi (21.12.2026) itibarıyla 30 yaşını doldurmamış olmak (22.12.1996 ve sonrası doğumlular).",
+                                    "kurallar":  [
+                                                     {
+                                                         "ogrenim":  "onlisans",
+                                                         "enErken":  "1996-12-22",
+                                                         "metin":  "22 Aralık 1996 ve sonrası doğumlular"
+                                                     }
+                                                 ]
+                                },
+                        "bolumTags":  [
+
+                                      ],
+                        "bolumAciklama":  "Herhangi bir önlisans programından mezun olmak.",
+                        "belgeler":  [
+                                         [
+                                             "guvenlik-silahsiz",
+                                             "guvenlik-silahli"
+                                         ]
+                                     ],
+                        "sartlar":  [
+                                        "Yalnız erkek adaylar başvurabilir; en az 170 cm boy ve VKİ 18–27 aralığında olmak.",
+                                        "Geçerli silahlı veya silahsız özel güvenlik görevlisi kimlik kartına sahip olmak (5188 s.K. md. 10).",
+                                        "Vardiyalı çalışmaya engel durumu olmamak ve örgün eğitim öğrencisi olmamak."
+                                    ],
+                        "dagilim":  [
+                                        "Koruma ve Güvenlik Görevlisi (2026TRÜ201, erkek): 4"
+                                    ],
+                        "basvuru":  {
+                                        "baslangic":  "2026-12-21T09:00:00+03:00",
+                                        "bitis":  "2027-01-04T13:00:00+03:00",
+                                        "yontem":  "e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu üzerinden.",
+                                        "adres":  "kariyerkapisi.gov.tr",
+                                        "adresUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=8b68c185-3965-4745-8d95-c855af9ef0ca"
+                                    },
+                        "secim":  "Sınavsız, 2026 KPSS P93 puan sıralaması. Ön değerlendirme 18 Ocak 2027, nihai sonuç 25 Ocak 2027 (trabzon.edu.tr).",
+                        "takvim":  [
+                                       {
+                                           "tarih":  "2026-12-21T09:00:00+03:00",
+                                           "olay":  "Başvuru başladı"
+                                       },
+                                       {
+                                           "tarih":  "2027-01-04T13:00:00+03:00",
+                                           "olay":  "Son başvuru (saat 13.00)"
+                                       },
+                                       {
+                                           "tarih":  "2027-01-18T09:00:00+03:00",
+                                           "olay":  "Ön değerlendirme sonucu"
+                                       },
+                                       {
+                                           "tarih":  "2027-01-25T09:00:00+03:00",
+                                           "olay":  "Nihai sonuç ve evrak teslimi başlangıcı"
+                                       }
+                                   ],
+                        "kisa":  [
+                                     {
+                                         "e":  "Öğrenim",
+                                         "d":  "Herhangi önlisans"
+                                     },
+                                     {
+                                         "e":  "KPSS",
+                                         "d":  "2026 P93 en az 70"
+                                     },
+                                     {
+                                         "e":  "Cinsiyet / Yaş",
+                                         "d":  "Erkek · 30 yaş altı"
+                                     },
+                                     {
+                                         "e":  "Son başvuru",
+                                         "d":  "4 Ocak 2027 (13.00)"
+                                     }
+                                 ],
+                        "iller":  [
+                                      "Trabzon"
+                                  ],
+                        "eklenme":  "2026-12-21",
+                        "resmi":  {
+                                      "baslik":  "Trabzon Üniversitesi Sözleşmeli Personel Alım İlanı (2026/2)",
+                                      "yayin":  "Resmî Gazete",
+                                      "tarih":  "2026-12-21",
+                                      "ilanNo":  "ILN00003105",
+                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-13.pdf",
+                                      "basvuruUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=8b68c185-3965-4745-8d95-c855af9ef0ca",
+                                      "ekler":  [
+                                                    {
+                                                        "ad":  "Kariyer Kapısı ilanı (ILN00003105)",
+                                                        "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=8b68c185-3965-4745-8d95-c855af9ef0ca"
+                                                    }
+                                                ],
+                                      "kontrol":  "2026-12-24"
+                                  },
+                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-13.pdf",
+                        "kaynaklar":  [
+                                          {
+                                              "ad":  "Resmî Gazete ilan metni",
+                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261221-4-13.pdf"
+                                          },
+                                          {
+                                              "ad":  "Kariyer Kapısı",
+                                              "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=8b68c185-3965-4745-8d95-c855af9ef0ca"
+                                          }
+                                      ]
+                    },
+                    {
+                        "id":  "vgm-mufettis-yrd-8",
+                        "kurum":  "Vakıflar Genel Müdürlüğü",
+                        "kurumKisa":  "Vakıflar GM",
+                        "kurumTuru":  "Bağlı kuruluş",
+                        "ikon":  "scales",
+                        "baslik":  "Müfettiş yardımcısı alımı (yazılı + sözlü sınav)",
+                        "kadroSayisi":  8,
+                        "posterAlt":  "müfettiş yardımcısı",
+                        "tur":  "kpssli",
+                        "statu":  "657 sayılı Kanun memur (A grubu)",
+                        "ogrenim":  [
+                                        "lisans"
+                                    ],
+                        "kpss":  {
+                                     "gerekli":  true,
+                                     "puanTurleri":  [
+                                                         "P48"
+                                                     ],
+                                     "taban":  80,
+                                     "aGrubu":  true,
+                                     "yil":  "2025 veya 2026 KPSS (A)",
+                                     "aciklama":  "2025 veya 2026 KPSS P48 puan türünden en az 80 puan."
+                                 },
+                        "yas":  {
+                                    "aciklama":  "Giriş sınavının yapıldığı yılın 1 Ocak tarihi itibarıyla 35 yaşını doldurmamış olmak (01.01.1992 ve sonrası doğumlular).",
+                                    "kurallar":  [
+                                                     {
+                                                         "ogrenim":  "lisans",
+                                                         "enErken":  "1992-01-01",
+                                                         "metin":  "1 Ocak 1992 ve sonrası doğumlular"
+                                                     }
+                                                 ]
+                                },
+                        "bolumTags":  [
+                                          "iibf",
+                                          "b:hukuk"
+                                      ],
+                        "bolumAciklama":  "Hukuk, Siyasal Bilgiler, İktisat, İşletme, İktisadî ve İdarî Bilimler fakülteleri (en az 4 yıllık).",
+                        "dil":  {
+                                    "diller":  [
+                                                   "Almanca",
+                                                   "Arapça",
+                                                   "Fransızca",
+                                                   "İngilizce"
+                                               ],
+                                    "enAz":  50,
+                                    "not":  "Son 5 yıl içinde YDS/e-YDS en az 50 puan (E düzeyi) veya ÖSYM eşdeğeri."
+                                },
+                        "sartlar":  [
+                                        "Son 5 yıl içinde YDS/e-YDS (İngilizce, Almanca, Fransızca veya Arapça) en az 50 puan veya eşdeğeri.",
+                                        "657 s.K. md. 48/A genel şartlarını taşımak; müfettişlik görevine engel sağlık/adli durumu bulunmamak."
+                                    ],
+                        "dagilim":  [
+                                        "Müfettiş Yardımcısı (Genel İdare Hizmetleri): 8"
+                                    ],
+                        "basvuru":  {
+                                        "baslangic":  "2026-12-28T08:30:00+03:00",
+                                        "bitis":  "2027-01-15T23:59:00+03:00",
+                                        "yontem":  "e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu üzerinden.",
+                                        "adres":  "kariyerkapisi.gov.tr",
+                                        "adresUrl":  "https://kariyerkapisi.gov.tr/isealim"
+                                    },
+                        "secim":  "KPSS P48 sıralamasına göre ilk 160 aday (20 katı) yazılı sınava (20–21 Mart 2027, Ankara) çağrılır; yazılıda başarılı 32 aday sözlüye alınır.",
+                        "takvim":  [
+                                       {
+                                           "tarih":  "2026-12-28T08:30:00+03:00",
+                                           "olay":  "Başvuru başlıyor"
+                                       },
+                                       {
+                                           "tarih":  "2027-01-15T23:59:00+03:00",
+                                           "olay":  "Son başvuru"
+                                       },
+                                       {
+                                           "tarih":  "2027-02-01T09:00:00+03:00",
+                                           "olay":  "Yazılıya çağrılanlar listesi (vgm.gov.tr)"
+                                       },
+                                       {
+                                           "tarih":  "2027-03-20T09:00:00+03:00",
+                                           "olay":  "Yazılı sınav (20–21 Mart 2027, Ankara)"
+                                       }
+                                   ],
+                        "kisa":  [
+                                     {
+                                         "e":  "Öğrenim",
+                                         "d":  "Hukuk, SBF, İİBF"
+                                     },
+                                     {
+                                         "e":  "KPSS",
+                                         "d":  "2025/2026 P48 en az 80"
+                                     },
+                                     {
+                                         "e":  "Yabancı dil",
+                                         "d":  "YDS en az 50 (E)"
+                                     },
+                                     {
+                                         "e":  "Başvuru",
+                                         "d":  "28 Ara – 15 Oca"
+                                     }
+                                 ],
+                        "iller":  [
+                                      "Ankara"
+                                  ],
+                        "eklenme":  "2026-12-22",
+                        "resmi":  {
+                                      "baslik":  "Kültür ve Turizm Bakanlığı Vakıflar Genel Müdürlüğü Müfettiş Yardımcılığı Giriş Sınavı İlanı",
+                                      "yayin":  "Resmî Gazete",
+                                      "tarih":  "2026-12-22",
+                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261222-4-5.pdf",
+                                      "basvuruUrl":  "https://kariyerkapisi.gov.tr/isealim",
+                                      "ekler":  [
+
+                                                ],
+                                      "kontrol":  "2026-12-24"
+                                  },
+                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261222-4-5.pdf",
+                        "kaynaklar":  [
+                                          {
+                                              "ad":  "Resmî Gazete ilan metni",
+                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261222-4-5.pdf"
+                                          },
+                                          {
+                                              "ad":  "Kariyer Kapısı",
+                                              "url":  "https://kariyerkapisi.gov.tr/isealim"
+                                          }
+                                      ]
+                    },
+                    {
+                        "id":  "samsun-uni-buro-1",
+                        "kurum":  "Samsun Üniversitesi",
+                        "kurumKisa":  "Samsun Üni.",
+                        "kurumTuru":  "Üniversite",
+                        "ikon":  "graduation",
+                        "baslik":  "Sözleşmeli büro personeli alımı (4/B)",
+                        "kadroSayisi":  1,
+                        "posterAlt":  "büro personeli",
+                        "tur":  "kpssli",
+                        "statu":  "657 sayılı Kanun 4/B sözleşmeli personel",
+                        "ogrenim":  [
+                                        "onlisans"
+                                    ],
+                        "kpss":  {
+                                     "gerekli":  true,
+                                     "puanTurleri":  [
+                                                         "P93"
+                                                     ],
+                                     "taban":  60,
+                                     "yil":  "2026 KPSS (B)",
+                                     "aciklama":  "2026 KPSS P93 puan türünden en az 60; sınavsız sıralama."
+                                 },
+                        "yas":  {
+                                    "aciklama":  "Son başvuru tarihi itibarıyla 30 yaşını doldurmamış olmak (08.01.1997 ve sonrası doğumlular).",
+                                    "kurallar":  [
+                                                     {
+                                                         "ogrenim":  "onlisans",
+                                                         "enErken":  "1997-01-08",
+                                                         "metin":  "8 Ocak 1997 ve sonrası doğumlular"
+                                                     }
+                                                 ]
+                                },
+                        "bolumTags":  [
+                                          "buro"
+                                      ],
+                        "bolumAciklama":  "Büro Yönetimi, Büro Yönetimi ve Sekreterlik, Büro Yönetimi ve Yönetici Asistanlığı, Büro Hizmetleri ve Sekreterlik/Yönetici Asistanlığı önlisans programları.",
+                        "sartlar":  [
+                                        "657 s.K. md. 48 ve 4/B (1 yıl bekleme) şartlarını taşımak.",
+                                        "Askerlikle ilişiği bulunmamak, emeklilik veya yaşlılık aylığı almıyor olmak."
+                                    ],
+                        "dagilim":  [
+                                        "Büro Personeli (2026-2/01): 1"
+                                    ],
+                        "basvuru":  {
+                                        "baslangic":  "2026-12-24T00:00:00+03:00",
+                                        "bitis":  "2027-01-07T17:30:00+03:00",
+                                        "yontem":  "e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu üzerinden (son gün mesai bitimine kadar).",
+                                        "adres":  "kariyerkapisi.gov.tr",
+                                        "adresUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=00fb26ce-7d8c-49e6-8e0a-27d8e524066d"
+                                    },
+                        "secim":  "Sınavsız, 2026 KPSS P93 puan sıralaması (1 asil, 3 yedek). Sonuçlar 11 Ocak 2027\u0027de pdb.samsun.edu.tr adresinde ilan edilecek.",
+                        "takvim":  [
+                                       {
+                                           "tarih":  "2026-12-24T00:00:00+03:00",
+                                           "olay":  "Başvuru başladı"
+                                       },
+                                       {
+                                           "tarih":  "2027-01-07T17:30:00+03:00",
+                                           "olay":  "Son başvuru (mesai bitimi)"
+                                       },
+                                       {
+                                           "tarih":  "2027-01-11T17:30:00+03:00",
+                                           "olay":  "Sonuç açıklaması"
+                                       }
+                                   ],
+                        "kisa":  [
+                                     {
+                                         "e":  "Öğrenim",
+                                         "d":  "Önlisans (Büro Yönetimi)"
+                                     },
+                                     {
+                                         "e":  "KPSS",
+                                         "d":  "2026 P93 en az 60"
+                                     },
+                                     {
+                                         "e":  "Yaş",
+                                         "d":  "08.01.1997 ve sonrası"
+                                     },
+                                     {
+                                         "e":  "Son başvuru",
+                                         "d":  "7 Ocak 2027"
+                                     }
+                                 ],
+                        "iller":  [
+                                      "Samsun"
+                                  ],
+                        "eklenme":  "2026-12-24",
+                        "resmi":  {
+                                      "baslik":  "Samsun Üniversitesi Sözleşmeli Personel Alım İlanı (2026-2)",
+                                      "yayin":  "Resmî Gazete",
+                                      "tarih":  "2026-12-24",
+                                      "ilanNo":  "ILN00003120",
+                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261224-4-13.pdf",
+                                      "basvuruUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=00fb26ce-7d8c-49e6-8e0a-27d8e524066d",
+                                      "ekler":  [
+                                                    {
+                                                        "ad":  "Kariyer Kapısı ilanı (ILN00003120)",
+                                                        "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=00fb26ce-7d8c-49e6-8e0a-27d8e524066d"
+                                                    }
+                                                ],
+                                      "kontrol":  "2026-12-24"
+                                  },
+                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261224-4-13.pdf",
+                        "kaynaklar":  [
+                                          {
+                                              "ad":  "Resmî Gazete ilan metni",
+                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261224-4-13.pdf"
+                                          },
+                                          {
+                                              "ad":  "Kariyer Kapısı",
+                                              "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=00fb26ce-7d8c-49e6-8e0a-27d8e524066d"
+                                          }
+                                      ]
+                    },
+                    {
+                        "id":  "ahbvu-sozlesmeli-13",
+                        "kurum":  "Ankara Hacı Bayram Veli Üniversitesi",
+                        "kurumKisa":  "AHBVÜ",
+                        "kurumTuru":  "Üniversite",
+                        "ikon":  "graduation",
+                        "baslik":  "Sözleşmeli personel alımı (5 büro, 8 destek personeli)",
+                        "kadroSayisi":  13,
+                        "posterAlt":  "sözleşmeli personel",
+                        "tur":  "kpssli",
+                        "statu":  "657 sayılı Kanun 4/B sözleşmeli personel",
+                        "ogrenim":  [
+                                        "ortaogretim",
+                                        "onlisans",
+                                        "lisans"
+                                    ],
+                        "kpss":  {
+                                     "gerekli":  true,
+                                     "puanTurleri":  [
+                                                         "P3",
+                                                         "P93",
+                                                         "P94"
+                                                     ],
+                                     "taban":  60,
+                                     "yil":  "2026 KPSS (B)",
+                                     "aciklama":  "Lisans P3, önlisans P93, ortaöğretim P94 puan türlerinden en az 60; sınavsız puan sıralaması."
+                                 },
+                        "yas":  {
+                                    "aciklama":  "İlanda üst yaş sınırı belirtilmemiştir; 657 s.K. md. 48 genel şartları geçerlidir.",
+                                    "kurallar":  [
+
+                                                 ]
+                                },
+                        "bolumTags":  null,
+                        "bolumAciklama":  "BP01 önlisans Büro Yönetimi vb.; BP02 lisans İİBF/SBF (İktisat, İşletme, Maliye, ÇEEİ, Ekonometri, SBKY, Uluslararası İlişkiler); DP01/DP02 lise ve dengi.",
+                        "sartlar":  [
+                                        "Yükseköğretimde örgün öğretim öğrencisi olarak aktif/pasif kaydı bulunmamak.",
+                                        "Destek personeli (DP01 erkek: 6, DP02 kadın: 2) için temizlik alanında en az 1 yıl SGK belgeli deneyim ve vardiyalı çalışmaya uygunluk.",
+                                        "Yalnızca tek pozisyona başvurulabilir."
+                                    ],
+                        "dagilim":  [
+                                        "Büro Personeli (BP01, önlisans): 3",
+                                        "Büro Personeli (BP02, lisans): 2",
+                                        "Destek Personeli (DP01, ortaöğretim, erkek): 6",
+                                        "Destek Personeli (DP02, ortaöğretim, kadın): 2"
+                                    ],
+                        "basvuru":  {
+                                        "baslangic":  "2026-12-24T09:00:00+03:00",
+                                        "bitis":  "2027-01-07T13:00:00+03:00",
+                                        "yontem":  "e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu üzerinden.",
+                                        "adres":  "kariyerkapisi.gov.tr",
+                                        "adresUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=2f71ddf4-5d58-4620-8349-564d96047364"
+                                    },
+                        "secim":  "Sınavsız, 2026 KPSS (B) puan sıralaması. Sonuçlar en geç 7 iş günü içinde hacibayram.edu.tr ve Kariyer Kapısı\u0027nda yayımlanır.",
+                        "takvim":  [
+                                       {
+                                           "tarih":  "2026-12-24T09:00:00+03:00",
+                                           "olay":  "Başvuru başladı"
+                                       },
+                                       {
+                                           "tarih":  "2027-01-07T13:00:00+03:00",
+                                           "olay":  "Son başvuru (saat 13.00)"
+                                       }
+                                   ],
+                        "kisa":  [
+                                     {
+                                         "e":  "Öğrenim",
+                                         "d":  "Lise, önlisans, lisans"
+                                     },
+                                     {
+                                         "e":  "KPSS",
+                                         "d":  "2026 P3/P93/P94 en az 60"
+                                     },
+                                     {
+                                         "e":  "Yaş",
+                                         "d":  "Yaş sınırı yok"
+                                     },
+                                     {
+                                         "e":  "Son başvuru",
+                                         "d":  "7 Ocak 2027 (13.00)"
+                                     }
+                                 ],
+                        "iller":  [
+                                      "Ankara"
+                                  ],
+                        "eklenme":  "2026-12-24",
+                        "resmi":  {
+                                      "baslik":  "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğünden Sözleşmeli Personel (4/B) Alım İlanı",
+                                      "yayin":  "Resmî Gazete",
+                                      "tarih":  "2026-12-24",
+                                      "ilanNo":  "ILN00003138",
+                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261224-4-15.pdf",
+                                      "basvuruUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=2f71ddf4-5d58-4620-8349-564d96047364",
+                                      "ekler":  [
+                                                    {
+                                                        "ad":  "Kariyer Kapısı ilanı (ILN00003138)",
+                                                        "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=2f71ddf4-5d58-4620-8349-564d96047364"
+                                                    }
+                                                ],
+                                      "kontrol":  "2026-12-24"
+                                  },
+                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261224-4-15.pdf",
+                        "kaynaklar":  [
+                                          {
+                                              "ad":  "Resmî Gazete ilan metni",
+                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261224-4-15.pdf"
+                                          },
+                                          {
+                                              "ad":  "Kariyer Kapısı",
+                                              "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=2f71ddf4-5d58-4620-8349-564d96047364"
+                                          }
+                                      ]
+                    },
+                    {
+                        "id":  "csidb-uzman-yrd-30",
+                        "kurum":  "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+                        "kurumKisa":  "ÇŞİDB",
+                        "kurumTuru":  "Bakanlık",
+                        "ikon":  "leaf",
+                        "baslik":  "Çevre ve Şehircilik uzman yardımcısı alımı (yazılı + sözlü sınav)",
+                        "kadroSayisi":  30,
+                        "posterAlt":  "uzman yardımcısı",
+                        "tur":  "kpssli",
+                        "statu":  "657 sayılı Kanun memur (A grubu)",
+                        "ogrenim":  [
+                                        "lisans"
+                                    ],
+                        "kpss":  {
+                                     "gerekli":  true,
+                                     "puanTurleri":  [
+                                                         "P3",
+                                                         "P14",
+                                                         "P19",
+                                                         "P24",
+                                                         "P29",
+                                                         "P34",
+                                                         "P39"
+                                                     ],
+                                     "taban":  70,
+                                     "aGrubu":  true,
+                                     "yil":  "2025 veya 2026 KPSS (A)",
+                                     "aciklama":  "Mühendislik/Mimarlık/ŞBP için P3; Maliye P19, İktisat P14, İşletme P24, Kamu Yön. P29, ÇEEİ P39, Uluslararası İlişkiler P34 en az 70 puan."
+                                 },
+                        "yas":  {
+                                    "aciklama":  "Yarışma sınavının yapıldığı yılın 1 Ocak tarihi itibarıyla 35 yaşını doldurmamış olmak (01.01.1992 ve sonrası doğumlular).",
+                                    "kurallar":  [
+                                                     {
+                                                         "ogrenim":  "lisans",
+                                                         "enErken":  "1992-01-01",
+                                                         "metin":  "1 Ocak 1992 ve sonrası doğumlular"
+                                                     }
+                                                 ]
+                                },
+                        "bolumTags":  [
+                                          "b:cevre-muh",
+                                          "b:insaat-muh",
+                                          "b:mimarlik",
+                                          "b:sehir",
+                                          "b:harita-muh",
+                                          "b:maliye",
+                                          "b:iktisat",
+                                          "b:isletme",
+                                          "b:kamu",
+                                          "b:ceei",
+                                          "b:uluslararasi"
+                                      ],
+                        "bolumAciklama":  "Çevre, İnşaat, Harita (Geomatik), Orman Mühendisliği, Mimarlık, Şehir ve Bölge Planlama; Maliye, İktisat, İşletme, Kamu Yönetimi, ÇEEİ, Uluslararası İlişkiler.",
+                        "sartlar":  [
+                                        "657 sayılı Kanun md. 48/A genel şartlarını taşımak.",
+                                        "Adaylar yalnızca bir mezuniyet alanı için başvurabilir.",
+                                        "Başvuru aşamasında YDS şartı yok; 3 yıl sonunda uzmanlığa atanırken YDS en az C düzeyi istenir."
+                                    ],
+                        "dagilim":  [
+                                        "Çevre Mühendisliği: 7",
+                                        "İnşaat Mühendisliği: 5",
+                                        "Mimarlık: 3",
+                                        "Şehir ve Bölge Planlama: 3",
+                                        "Harita (Geomatik) Mühendisliği: 2",
+                                        "Orman Mühendisliği: 2",
+                                        "İİBF / SBF (Maliye, İktisat, İşletme, Kamu Yön., ÇEEİ, U. İlişkiler): 8"
+                                    ],
+                        "basvuru":  {
+                                        "baslangic":  "2026-12-24T00:00:00+03:00",
+                                        "bitis":  "2026-12-31T23:59:59+03:00",
+                                        "yontem":  "e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu üzerinden.",
+                                        "adres":  "kariyerkapisi.gov.tr",
+                                        "adresUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=e8724e40-26a1-4b27-b683-dc042be09280",
+                                        "ucret":  "1.500 TL (yalnız yazılı sınava çağrılanlar, 03–18 Mart 2027)"
+                                    },
+                        "secim":  "KPSS puanına göre her alandan 20 katı aday yazılı sınava (27 Mart 2027, Ankara - GAZİÖDM) çağrılır; yazılıda 70 barajını geçen 4 katı aday sözlüye alınır.",
+                        "takvim":  [
+                                       {
+                                           "tarih":  "2026-12-24T00:00:00+03:00",
+                                           "olay":  "Başvuru başladı"
+                                       },
+                                       {
+                                           "tarih":  "2026-12-31T23:59:59+03:00",
+                                           "olay":  "Son başvuru"
+                                       },
+                                       {
+                                           "tarih":  "2027-03-03T09:00:00+03:00",
+                                           "olay":  "Yazılı sınav ücreti ve kaydı başlıyor (18 Mart\u0027a kadar)"
+                                       },
+                                       {
+                                           "tarih":  "2027-03-27T10:15:00+03:00",
+                                           "olay":  "Yazılı sınav (Ankara, GAZİÖDM)"
+                                       },
+                                       {
+                                           "tarih":  "2027-04-14T09:00:00+03:00",
+                                           "olay":  "Yazılı sınav sonucu açıklaması"
+                                       }
+                                   ],
+                        "kisa":  [
+                                     {
+                                         "e":  "Öğrenim",
+                                         "d":  "Lisans (müh., mim., İİBF)"
+                                     },
+                                     {
+                                         "e":  "KPSS",
+                                         "d":  "2025/2026 en az 70"
+                                     },
+                                     {
+                                         "e":  "Yaş",
+                                         "d":  "01.01.1992 ve sonrası"
+                                     },
+                                     {
+                                         "e":  "Son başvuru",
+                                         "d":  "31 Aralık 2026"
+                                     }
+                                 ],
+                        "iller":  [
+                                      "Ankara"
+                                  ],
+                        "yerNot":  "Bakanlık merkez teşkilatı (Ankara).",
+                        "eklenme":  "2026-12-24",
+                        "resmi":  {
+                                      "baslik":  "Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı",
+                                      "yayin":  "Resmî Gazete",
+                                      "tarih":  "2026-12-24",
+                                      "ilanNo":  "ILN00003129",
+                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261224-4-1.pdf",
+                                      "basvuruUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=e8724e40-26a1-4b27-b683-dc042be09280",
+                                      "ekler":  [
+                                                    {
+                                                        "ad":  "Kariyer Kapısı ilanı (ILN00003129)",
+                                                        "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=e8724e40-26a1-4b27-b683-dc042be09280"
+                                                    }
+                                                ],
+                                      "kontrol":  "2026-12-24"
+                                  },
+                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261224-4-1.pdf",
+                        "kaynaklar":  [
+                                          {
+                                              "ad":  "Resmî Gazete ilan metni",
+                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261224-4-1.pdf"
+                                          },
+                                          {
+                                              "ad":  "Kariyer Kapısı",
+                                              "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=e8724e40-26a1-4b27-b683-dc042be09280"
+                                          }
+                                      ]
+                    },
                     {
                         "id":  "balikesir-uni-guvenlik-2",
                         "kurum":  "Balıkesir Üniversitesi",
@@ -864,134 +1618,6 @@
                                       ]
                     },
                     {
-                        "id":  "tuba-uzman-5",
-                        "kurum":  "Türkiye Bilimler Akademisi (TÜBA)",
-                        "kurumKisa":  "TÜBA",
-                        "kurumTuru":  "Bakanlık ilgili kuruluşu",
-                        "ikon":  "building",
-                        "baslik":  "TÜBA uzmanı alımı",
-                        "kadroSayisi":  5,
-                        "posterAlt":  "TÜBA uzmanı",
-                        "tur":  "kpsssiz",
-                        "statu":  "TÜBA Personel Yönetmeliği kapsamında sözleşmeli personel (TÜBA uzmanı)",
-                        "ogrenim":  [
-                                        "lisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  false,
-                                     "puanTurleri":  [
-
-                                                     ],
-                                     "taban":  null,
-                                     "yil":  "-",
-                                     "aciklama":  "KPSS şartı yok; başvurular değerlendirilip adaylar sözlü sınava çağrılır."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "Başvuru tarihi itibarıyla 40 yaşını doldurmamış olmak.",
-                                    "kurallar":  [
-                                                     {
-                                                         "ogrenim":  "lisans",
-                                                         "enErken":  "1986-12-15",
-                                                         "metin":  "40 yaşını doldurmamış olmak (yaklaşık 15 Aralık 1986 ve sonrası doğumlular)"
-                                                     }
-                                                 ]
-                                },
-                        "bolumTags":  null,
-                        "bolumAciklama":  "Lisansüstü şart: ilgili alanda doktora ya da tezli yüksek lisans ve en az 5 yıl deneyim. Ankara pozisyonu sosyal ve beşerî bilimler; mali hizmetler pozisyonu iktisat, işletme, maliye, finans, hukuk ve benzeri alanlar; İstanbul pozisyonu ayrı nitelikler.",
-                        "sartlar":  [
-                                        "Doktora sahibi olmak ya da tezli yüksek lisans ve alanında en az 5 yıl deneyim.",
-                                        "Son 5 yıl içinde alınmış YDS\u0027den en az (C) düzeyi İngilizce puanı ya da ÖSYM\u0027ce kabul edilen denk belge.",
-                                        "657 sayılı Kanun\u0027un 48. maddesindeki genel şartlar; güvenlik soruşturması yapılır.",
-                                        "Adaylar yalnızca bir başvuru koduna başvurabilir."
-                                    ],
-                        "dagilim":  [
-                                        "TU1A — TÜBA uzmanı, Ankara: 2",
-                                        "TU2A — TÜBA uzmanı, Ankara (mali hizmetler) ve TU3A — İstanbul: kalan 3 (kod dağılımı ilanda)"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-12-04T00:00:00+03:00",
-                                        "bitis":  "2026-12-14T23:59:00+03:00",
-                                        "yontem":  "e-Devlet üzerinden Kariyer Kapısı Kamu İşe Alım Platformu\u0027ndan; şahsen, posta veya e-postayla başvuru kabul edilmez.",
-                                        "adres":  "kariyerkapisi.gov.tr",
-                                        "adresUrl":  "https://kariyerkapisi.gov.tr/isealim"
-                                    },
-                        "secim":  "Sözlü sınav; çağrılacaklar 25 Aralık 2026\u0027da ilan edilir (daha önce de olabilir), sınav tarihleri TÜBA sitesinde duyurulur. Sınav yeri TÜBA, Çankaya/Ankara.",
-                        "takvim":  [
-                                       {
-                                           "tarih":  "2026-12-04T00:00:00+03:00",
-                                           "olay":  "Başvuru başlıyor"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-14T23:59:00+03:00",
-                                           "olay":  "Son başvuru"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-25T10:00:00+03:00",
-                                           "olay":  "Sözlü sınava çağrılanlar ilanı"
-                                       }
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "Doktora / tezli YL + 5 yıl"
-                                     },
-                                     {
-                                         "e":  "KPSS",
-                                         "d":  "Yok"
-                                     },
-                                     {
-                                         "e":  "Dil",
-                                         "d":  "YDS en az C"
-                                     },
-                                     {
-                                         "e":  "Yaş",
-                                         "d":  "40\u0027tan küçük"
-                                     },
-                                     {
-                                         "e":  "Başvuru",
-                                         "d":  "4–14 Aralık"
-                                     },
-                                     {
-                                         "e":  "Şart",
-                                         "d":  "Doktora veya tezli yüksek lisans + 5 yıl deneyim"
-                                     }
-                                 ],
-                        "iller":  [
-                                      "Ankara",
-                                      "İstanbul"
-                                  ],
-                        "eklenme":  "2026-12-01",
-                        "resmi":  {
-                                      "baslik":  "Türkiye Bilimler Akademisi Başkanlığından: 2026 Yılı TÜBA Uzmanı Alım İlanı",
-                                      "yayin":  "Resmî Gazete",
-                                      "tarih":  "2026-12-01",
-                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261201-4-10.pdf",
-                                      "basvuruUrl":  "https://kariyerkapisi.gov.tr/isealim",
-                                      "ekler":  [
-                                                    {
-                                                        "ad":  "TÜBA",
-                                                        "url":  "https://www.tuba.gov.tr"
-                                                    }
-                                                ],
-                                      "kontrol":  "2026-12-01"
-                                  },
-                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261201-4-10.pdf",
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Resmî Gazete, 1 Aralık 2026",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261201-4-10.pdf"
-                                          },
-                                          {
-                                              "ad":  "Kariyer Kapısı",
-                                              "url":  "https://kariyerkapisi.gov.tr/isealim"
-                                          },
-                                          {
-                                              "ad":  "TÜBA",
-                                              "url":  "https://www.tuba.gov.tr"
-                                          }
-                                      ]
-                    },
-                    {
                         "id":  "bandirma-oeu-destek-7",
                         "kurum":  "Bandırma Onyedi Eylül Üniversitesi",
                         "kurumKisa":  "Bandırma Onyedi Eylül Üni.",
@@ -1735,255 +2361,6 @@
                                       ]
                     },
                     {
-                        "id":  "selcuk-uni-bilisim-2",
-                        "kurum":  "Selçuk Üniversitesi",
-                        "kurumKisa":  "Selçuk Üni.",
-                        "kurumTuru":  "Üniversite",
-                        "ikon":  "code",
-                        "baslik":  "Sözleşmeli bilişim personeli (yazılım ve yapay zekâ)",
-                        "kadroSayisi":  2,
-                        "posterAlt":  "bilişim personeli",
-                        "tur":  "kpsssiz",
-                        "statu":  "Tam zamanlı sözleşmeli bilişim personeli (375 sayılı KHK ek 6. madde)",
-                        "ogrenim":  [
-                                        "lisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  "opsiyonel",
-                                     "puanTurleri":  [
-                                                         "P3"
-                                                     ],
-                                     "taban":  null,
-                                     "yil":  "2026 KPSS",
-                                     "aciklama":  "Sıralamada 2026 KPSS P3 puanının %70\u0027i ile İngilizce YDS (veya denk) puanının %30\u0027u esas alınır; KPSS puanı olmayana 70, dil puanı olmayana 0 sayılır."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "İlanda yaş sınırı yok.",
-                                    "kurallar":  [
-
-                                                 ]
-                                },
-                        "bolumTags":  [
-                                          "muhendislik",
-                                          "istatistik",
-                                          "matematik"
-                                      ],
-                        "bolumAciklama":  "3 katı pozisyonu için yönetmeliğin 6(b), 2 katı pozisyonu için 6(b) veya 6(c) bendindeki bölümler (bilgisayar, yazılım, elektrik-elektronik mühendisliği vb.; ayrıntı ilanda).",
-                        "sartlar":  [
-                                        "Lisans mezuniyetinden sonra en az 5 yıl belgelenmiş yazılım veya yapay zekâ deneyimi.",
-                                        "1. pozisyon: modern frontend (Vue, React, Angular), backend (C#/.NET veya Python) ve LLM entegrasyonu deneyimi.",
-                                        "2. pozisyon: yapay zekâ, makine öğrenmesi, görüntü işleme ve MLOps deneyimi.",
-                                        "Güncel programlama dillerinden en az ikisini bildiğini belgelemek; yalnız bir pozisyona başvurulabilir."
-                                    ],
-                        "dagilim":  [
-                                        "Sözleşmeli bilişim personeli (ücret tavanının 2 katına kadar): 1",
-                                        "Sözleşmeli bilişim personeli (ücret tavanının 3 katına kadar): 1"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-11-27T00:01:00+03:00",
-                                        "bitis":  "2026-12-14T23:59:00+03:00",
-                                        "yontem":  "e-Devlet\u0027te Selçuk Üniversitesi Kariyer Kapısı Kamu İşe Alım hizmeti ya da Kariyer Kapısı üzerinden.",
-                                        "adres":  "kariyerkapisi.gov.tr",
-                                        "adresUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=20b04c08-a1a3-4c86-93e3-f6876db3a74f"
-                                    },
-                        "secim":  "KPSS P3 (%70) ve YDS (%30) sıralamasına göre çağrılan adaylarla sınav; sınav tarihi ve yeri Kariyer Kapısı\u0027nda duyurulacak.",
-                        "takvim":  [
-                                       {
-                                           "tarih":  "2026-12-14T23:59:00+03:00",
-                                           "olay":  "Son başvuru"
-                                       }
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "Lisans (bilişim bölümleri)"
-                                     },
-                                     {
-                                         "e":  "Deneyim",
-                                         "d":  "5 yıl yazılım / yapay zekâ"
-                                     },
-                                     {
-                                         "e":  "Yaş",
-                                         "d":  "Sınır yok"
-                                     },
-                                     {
-                                         "e":  "Başvuru",
-                                         "d":  "27 Kasım–14 Aralık"
-                                     }
-                                 ],
-                        "belgeler":  [
-                                         [
-                                             "prog-iki-dil"
-                                         ]
-                                     ],
-                        "iller":  [
-                                      "Konya"
-                                  ],
-                        "eklenme":  "2026-11-27",
-                        "resmi":  {
-                                      "baslik":  "Selçuk Üniversitesi Rektörlüğü - Selçuk Üniversitesi Sözleşmeli Bilişim Personeli Alım İlanı",
-                                      "yayin":  "Kariyer Kapısı",
-                                      "tarih":  "2026-11-27",
-                                      "ilanNo":  "ILN00003027",
-                                      "metinUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=20b04c08-a1a3-4c86-93e3-f6876db3a74f",
-                                      "basvuruUrl":  "https://www.turkiye.gov.tr/selcuk-universitesi-kariyer-kapisi-kamu-ise-alim",
-                                      "ekler":  [
-                                                    {
-                                                        "ad":  "Resmî Gazete ilanı, 27 Kasım 2026",
-                                                        "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261127-4-11.pdf"
-                                                    }
-                                                ],
-                                      "kontrol":  "2026-11-27"
-                                  },
-                        "resmiLink":  "https://kariyerkapisi.gov.tr/IlanDetay?i=20b04c08-a1a3-4c86-93e3-f6876db3a74f",
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Kariyer Kapısı, 27 Kasım 2026",
-                                              "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=20b04c08-a1a3-4c86-93e3-f6876db3a74f"
-                                          },
-                                          {
-                                              "ad":  "Başvuru sayfası",
-                                              "url":  "https://www.turkiye.gov.tr/selcuk-universitesi-kariyer-kapisi-kamu-ise-alim"
-                                          },
-                                          {
-                                              "ad":  "Resmî Gazete ilanı, 27 Kasım 2026",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261127-4-11.pdf"
-                                          }
-                                      ]
-                    },
-                    {
-                        "id":  "ab-baskanligi-sofor-5",
-                        "kurum":  "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı",
-                        "kurumKisa":  "AB Başkanlığı",
-                        "kurumTuru":  "Bakanlık",
-                        "ikon":  "truck",
-                        "baslik":  "4/B sözleşmeli destek personeli (şoför)",
-                        "kadroSayisi":  5,
-                        "posterAlt":  "şoför",
-                        "tur":  "kpssli",
-                        "statu":  "657 sayılı Kanun 4/B sözleşmeli personel",
-                        "ogrenim":  [
-                                        "ortaogretim",
-                                        "onlisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  true,
-                                     "puanTurleri":  [
-                                                         "P94",
-                                                         "P93"
-                                                     ],
-                                     "taban":  70,
-                                     "yil":  "2026 KPSS",
-                                     "aciklama":  "2026 KPSS\u0027den ortaöğretim mezunları P94, önlisans mezunları P93 puan türünden en az 70. Yerleştirme KPSS puan üstünlüğüne göre."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "657 sayılı Kanun\u0027un 40. maddesindeki yaş şartı (18 yaşını tamamlamış olmak).",
-                                    "kurallar":  [
-                                                     {
-                                                         "ogrenim":  "ortaogretim",
-                                                         "enGec":  "2008-12-14",
-                                                         "metin":  "18 yaşını tamamlamış olanlar"
-                                                     },
-                                                     {
-                                                         "ogrenim":  "onlisans",
-                                                         "enGec":  "2008-12-14",
-                                                         "metin":  "18 yaşını tamamlamış olanlar"
-                                                     }
-                                                 ]
-                                },
-                        "bolumTags":  [
-
-                                      ],
-                        "bolumAciklama":  "Ortaöğretim veya önlisans mezunları; bölüm şartı yok.",
-                        "sartlar":  [
-                                        "Başvuru tarihi itibarıyla en az 3 yıllık B sınıfı sürücü belgesi.",
-                                        "7/24 vardiyalı, kapalı ve açık alanlarda çalışmaya engel durumu olmamak; seyahat engeli bulunmamak.",
-                                        "Güvenlik soruşturması ve arşiv araştırması olumlu olmak."
-                                    ],
-                        "dagilim":  [
-                                        "Sözleşmeli destek personeli (şoför), Ankara Çankaya: 5"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-11-27T00:00:00+03:00",
-                                        "bitis":  "2026-12-14T23:59:00+03:00",
-                                        "yontem":  "e-Devlet\u0027te \"Avrupa Birliği – Kariyer Kapısı Kamu İşe Alım\" hizmeti ya da Kariyer Kapısı üzerinden; posta veya şahsen kabul edilmez.",
-                                        "adres":  "kariyerkapisi.gov.tr",
-                                        "adresUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=add4bb83-a310-4b00-9f8b-6771300863f5"
-                                    },
-                        "secim":  "Sınav yok; KPSS puan üstünlüğüne göre asil ve yedek aday belirlenir.",
-                        "takvim":  [
-                                       {
-                                           "tarih":  "2026-12-14T23:59:00+03:00",
-                                           "olay":  "Son başvuru"
-                                       }
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "Lise veya önlisans"
-                                     },
-                                     {
-                                         "e":  "KPSS",
-                                         "d":  "2026 P94/P93 en az 70"
-                                     },
-                                     {
-                                         "e":  "Belge",
-                                         "d":  "3 yıllık B ehliyet"
-                                     },
-                                     {
-                                         "e":  "Başvuru",
-                                         "d":  "27 Kasım–14 Aralık"
-                                     }
-                                 ],
-                        "belgeler":  [
-                                         [
-                                             "ehliyet-b"
-                                         ]
-                                     ],
-                        "iller":  [
-                                      "Ankara"
-                                  ],
-                        "eklenme":  "2026-11-27",
-                        "resmi":  {
-                                      "baslik":  "Dışişleri Bakanlığı Avrupa Birliği Başkanlığından: 4/B Sözleşmeli Destek Personeli (Şoför) Alım İlanı",
-                                      "yayin":  "Resmî Gazete",
-                                      "tarih":  "2026-11-27",
-                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261127-4-8.pdf",
-                                      "basvuruUrl":  "https://www.turkiye.gov.tr/avrupa-birligi-kariyer-kapisi-kamu-ise-alim",
-                                      "ekler":  [
-                                                    {
-                                                        "ad":  "Kariyer Kapısı ilanı (ILN00003029)",
-                                                        "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=add4bb83-a310-4b00-9f8b-6771300863f5"
-                                                    },
-                                                    {
-                                                        "ad":  "AB Başkanlığı duyuruları",
-                                                        "url":  "https://www.ab.gov.tr"
-                                                    }
-                                                ],
-                                      "kontrol":  "2026-11-27",
-                                      "ilanNo":  "ILN00003029"
-                                  },
-                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261127-4-8.pdf",
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Resmî Gazete, 27 Kasım 2026",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261127-4-8.pdf"
-                                          },
-                                          {
-                                              "ad":  "Kariyer Kapısı ilanı",
-                                              "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=add4bb83-a310-4b00-9f8b-6771300863f5"
-                                          },
-                                          {
-                                              "ad":  "Başvuru sayfası (e-Devlet)",
-                                              "url":  "https://www.turkiye.gov.tr/avrupa-birligi-kariyer-kapisi-kamu-ise-alim"
-                                          },
-                                          {
-                                              "ad":  "AB Başkanlığı duyuruları",
-                                              "url":  "https://www.ab.gov.tr"
-                                          }
-                                      ]
-                    },
-                    {
                         "id":  "suen-bilgisayar-muh-1",
                         "kurum":  "Türkiye Su Enstitüsü (Tarım ve Orman Bakanlığı)",
                         "kurumKisa":  "SUEN",
@@ -2246,128 +2623,6 @@
                                       "kontrol":  "2026-11-23"
                                   },
                         "surecDevam":  true
-                    },
-                    {
-                        "id":  "yokak-uzman-5",
-                        "kurum":  "Yükseköğretim Kalite Kurulu Başkanlığı (YÖKAK)",
-                        "kurumKisa":  "YÖKAK",
-                        "kurumTuru":  "Bağımsız kurum",
-                        "ikon":  "graduation",
-                        "baslik":  "Uzman yardımcısı alımı",
-                        "kadroSayisi":  5,
-                        "posterAlt":  "uzman yardımcısı",
-                        "tur":  "kpssli",
-                        "statu":  "Kadrolu memur (GİH)",
-                        "ogrenim":  [
-                                        "lisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  true,
-                                     "aGrubu":  true,
-                                     "puanTurleri":  [
-                                                         "P3",
-                                                         "P14",
-                                                         "P15",
-                                                         "P16",
-                                                         "P17",
-                                                         "P18",
-                                                         "P29",
-                                                         "P30",
-                                                         "P31",
-                                                         "P32",
-                                                         "P33",
-                                                         "P34",
-                                                         "P35",
-                                                         "P36",
-                                                         "P37",
-                                                         "P38"
-                                                     ],
-                                     "taban":  75,
-                                     "yil":  "2025 veya 2026 KPSS",
-                                     "aciklama":  "Bölümüne göre Tablo I\u0027deki puan türlerinden en az 75: iktisat P14–P18, kamu yönetimi P29–P33, uluslararası ilişkiler P34–P38, iletişim P3."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "1 Ocak 2026 itibarıyla 35 yaşını doldurmamış olmak (1 Ocak 1991 ve sonrası doğumlu).",
-                                    "kurallar":  [
-                                                     {
-                                                         "ogrenim":  "*",
-                                                         "enErken":  "1991-01-01"
-                                                     }
-                                                 ]
-                                },
-                        "bolumTags":  [
-                                          "iibf",
-                                          "iletisim"
-                                      ],
-                        "bolumAciklama":  "İktisat (1 kadro); kamu yönetimi ile siyaset bilimi ve kamu yönetimi (1); uluslararası ilişkiler ile siyaset bilimi ve uluslararası ilişkiler (2); iletişim fakültesi (1).",
-                        "sartlar":  [
-                                        "En az dört yıllık lisans mezunu olmak.",
-                                        "Sözlü sınav tarihi en az 10 gün önce yokak.gov.tr\u0027de duyurulur."
-                                    ],
-                        "dagilim":  [
-                                        "İktisat (KPSS P14–P18): 1",
-                                        "Kamu yönetimi / siyaset bilimi (P29–P33): 1",
-                                        "Uluslararası ilişkiler (P34–P38): 2",
-                                        "İletişim fakültesi (P3): 1"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-12-01T00:00:00+03:00",
-                                        "bitis":  "2026-12-14T23:59:00+03:00",
-                                        "yontem":  "e-Devlet üzerinden YÖKAK - Kariyer Kapısı Kamu İşe Alım.",
-                                        "adres":  "kariyerkapisi.gov.tr/isealim",
-                                        "adresUrl":  "https://kariyerkapisi.gov.tr/isealim"
-                                    },
-                        "secim":  "Yalnızca sözlü sınav; en az 70 puan gerekir.",
-                        "takvim":  [
-
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "Lisans"
-                                     },
-                                     {
-                                         "e":  "KPSS",
-                                         "d":  "En az 75"
-                                     },
-                                     {
-                                         "e":  "Yaş",
-                                         "d":  "35\u0027i doldurmamış"
-                                     },
-                                     {
-                                         "e":  "Başvuru",
-                                         "d":  "Kariyer Kapısı"
-                                     }
-                                 ],
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Resmî Gazete, 13 Kasım 2026",
-                                              "url":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261113-4-9.pdf"
-                                          },
-                                          {
-                                              "ad":  "Başvuru sayfası",
-                                              "url":  "https://kariyerkapisi.gov.tr/isealim"
-                                          }
-                                      ],
-                        "resmiLink":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261113-4-9.pdf",
-                        "eklenme":  "2026-11-13",
-                        "iller":  [
-                                      "Ankara"
-                                  ],
-                        "resmi":  {
-                                      "baslik":  "YÖKAK Uzman Yardımcısı Alım İlanı",
-                                      "yayin":  "Resmî Gazete",
-                                      "tarih":  "2026-11-13",
-                                      "metinUrl":  "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261113-4-9.pdf",
-                                      "basvuruUrl":  "https://kariyerkapisi.gov.tr/isealim",
-                                      "kontrol":  "2026-11-23",
-                                      "ekler":  [
-                                                    {
-                                                        "ad":  "Kariyer Kapısı ilanı (ILN00003037)",
-                                                        "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=501d5938-7861-4c13-85d7-08c4109e5ed3"
-                                                    }
-                                                ]
-                                  }
                     },
                     {
                         "id":  "sgk-mufettis-50",
@@ -4043,127 +4298,6 @@
                                           }
                                       ],
                         "resmiLink":  "https://kariyerkapisi.gov.tr/IlanDetay?i=5fb0c697-781e-4ea8-befb-3f041d6b9385"
-                    },
-                    {
-                        "id":  "tau-bilisim-5",
-                        "kurum":  "Türk-Alman Üniversitesi",
-                        "kurumKisa":  "TAÜ",
-                        "kurumTuru":  "Üniversite",
-                        "ikon":  "code",
-                        "baslik":  "Sözleşmeli bilişim personeli alımı",
-                        "kadroSayisi":  5,
-                        "posterAlt":  "bilişim personeli",
-                        "tur":  "kpsssiz",
-                        "statu":  "Tam zamanlı sözleşmeli bilişim personeli (375 sayılı KHK ek 6. madde)",
-                        "ogrenim":  [
-                                        "lisans"
-                                    ],
-                        "kpss":  {
-                                     "gerekli":  "opsiyonel",
-                                     "puanTurleri":  [
-                                                         "P3"
-                                                     ],
-                                     "taban":  null,
-                                     "yil":  "2026 KPSS",
-                                     "aciklama":  "Sıralamada 2026 KPSS P3 puanının %70\u0027i ile yabancı dil puanının %30\u0027u esas alınır; KPSS puanı olmayana 70, dil belgesi olmayana 0 sayılır. Her pozisyon için kadronun 10 katı aday sınava çağrılır."
-                                 },
-                        "yas":  {
-                                    "aciklama":  "İlanda yaş sınırı yok.",
-                                    "kurallar":  [
-
-                                                 ]
-                                },
-                        "bolumTags":  [
-                                          "muhendislik",
-                                          "istatistik",
-                                          "matematik"
-                                      ],
-                        "bolumAciklama":  "Bilgisayar, yazılım, elektrik, elektronik, elektrik-elektronik veya endüstri mühendisliği; ücret tavanının 2 katı olan pozisyonlara ayrıca diğer mühendislik bölümleri, fen-edebiyat ve eğitim fakültelerinin bilgisayar ve teknoloji bölümleri ile istatistik, matematik ve fizik mezunları.",
-                        "sartlar":  [
-                                        "Ücret tavanının 2 katı olan pozisyonlarda en az 3, 3 katı olanlarda en az 5 yıl bilişim tecrübesi (pozisyona göre ayrıntılı şartlar ilanda).",
-                                        "Güncel programlama dillerinden en az ikisini bildiğini belgelemek.",
-                                        "En fazla iki pozisyona başvurulabilir.",
-                                        "Erkek adaylar için askerlikle ilişiği olmamak."
-                                    ],
-                        "dagilim":  [
-                                        "Kıdemli ağ ve güvenlik uzmanı (tavanın 3 katı): 1",
-                                        "Kıdemli yazılım geliştirme uzmanı (3 katı): 1",
-                                        "Yazılım geliştirme uzmanı (2 katı): 1",
-                                        "Sistem uzmanı (2 katı): 2"
-                                    ],
-                        "basvuru":  {
-                                        "baslangic":  "2026-11-30T09:30:00+03:00",
-                                        "bitis":  "2026-12-14T23:59:00+03:00",
-                                        "yontem":  "Kariyer Kapısı üzerinden e-Devlet ile; posta veya şahsen başvuru kabul edilmez.",
-                                        "adres":  "kariyerkapisi.gov.tr",
-                                        "adresUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=7cc8cb95-4799-4879-a104-8362bf62ca4d"
-                                    },
-                        "secim":  "Sınava çağrılanlar 18 Aralık\u0027ta tau.edu.tr\u0027de. Yazılı sınav 21–22 Aralık, sözlü sınav 24 Aralık (TAÜ Bilgi İşlem, Beykoz). Yazılının %50\u0027si ile sözlünün %50\u0027si toplamı en az 70 olanlar başarılı sayılır.",
-                        "takvim":  [
-                                       {
-                                           "tarih":  "2026-12-18T00:00:00+03:00",
-                                           "olay":  "Sınava çağrılanlar tau.edu.tr\u0027de"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-21T10:00:00+03:00",
-                                           "olay":  "Yazılı sınav: kıdemli ağ ve güvenlik uzmanı (10.00), sistem uzmanı (13.00)"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-22T10:00:00+03:00",
-                                           "olay":  "Yazılı sınav: kıdemli yazılım geliştirme (10.00), yazılım geliştirme uzmanı (13.00)"
-                                       },
-                                       {
-                                           "tarih":  "2026-12-24T10:00:00+03:00",
-                                           "olay":  "Sözlü sınav (tüm pozisyonlar)"
-                                       }
-                                   ],
-                        "kisa":  [
-                                     {
-                                         "e":  "Öğrenim",
-                                         "d":  "Mühendislik, istatistik, matematik, fizik"
-                                     },
-                                     {
-                                         "e":  "Deneyim",
-                                         "d":  "3–5 yıl bilişim"
-                                     },
-                                     {
-                                         "e":  "Belge",
-                                         "d":  "2 programlama dili"
-                                     },
-                                     {
-                                         "e":  "Başvuru",
-                                         "d":  "30 Kasım–14 Aralık"
-                                     }
-                                 ],
-                        "belgeler":  [
-                                         [
-                                             "prog-iki-dil"
-                                         ]
-                                     ],
-                        "iller":  [
-                                      "İstanbul"
-                                  ],
-                        "eklenme":  "2026-11-24",
-                        "resmi":  {
-                                      "baslik":  "Sözleşmeli Bilişim Personeli Alım İlanı 30.11.2026",
-                                      "yayin":  "Kariyer Kapısı",
-                                      "tarih":  "2026-11-24",
-                                      "ilanNo":  "ILN00003020",
-                                      "metinUrl":  "https://kariyerkapisi.gov.tr/IlanDetay?i=7cc8cb95-4799-4879-a104-8362bf62ca4d",
-                                      "basvuruUrl":  "https://www.turkiye.gov.tr/turk-alman-universitesi-kariyer-kapisi-kamu-ise-alim",
-                                      "kontrol":  "2026-11-25"
-                                  },
-                        "kaynaklar":  [
-                                          {
-                                              "ad":  "Resmî ilan metni — Kariyer Kapısı, 24 Kasım 2026",
-                                              "url":  "https://kariyerkapisi.gov.tr/IlanDetay?i=7cc8cb95-4799-4879-a104-8362bf62ca4d"
-                                          },
-                                          {
-                                              "ad":  "Başvuru sayfası",
-                                              "url":  "https://www.turkiye.gov.tr/turk-alman-universitesi-kariyer-kapisi-kamu-ise-alim"
-                                          }
-                                      ],
-                        "resmiLink":  "https://kariyerkapisi.gov.tr/IlanDetay?i=7cc8cb95-4799-4879-a104-8362bf62ca4d"
                     },
                     {
                         "id":  "selcuk-uni-sozlesmeli-18",

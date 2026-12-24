@@ -50,7 +50,8 @@ create index if not exists idx_ilanlar_ehliyet
   on public.ilanlar using gin (ehliyet_sarti);
 
 -- 2. YALNIZCA AKTİF (SÜRESİ GEÇMEMİŞ) İLANLAR GÖRÜNÜMÜ
-create or replace view public.aktif_ilanlar as
+create or replace view public.aktif_ilanlar
+with (security_invoker = true) as
 select *
 from public.ilanlar
 where durum = 'aktif'
@@ -86,11 +87,15 @@ create table if not exists public.bildirim_gecmisi (
   unique (ilan_id, kullanici_id)
 );
 
+create index if not exists idx_bildirim_gecmisi_kullanici
+  on public.bildirim_gecmisi (kullanici_id);
+
 -- 5. SÜRESİ GEÇEN İLANLARI OTOMATİK ARŞİVLEME FONKSİYONU
 create or replace function public.suresi_gecenleri_arsivle()
 returns integer
 language plpgsql
 security definer
+set search_path = ''
 as $$
 declare
   etkilenen integer;
@@ -105,6 +110,9 @@ begin
 end;
 $$;
 
+revoke execute on function public.suresi_gecenleri_arsivle() from public, anon, authenticated;
+grant execute on function public.suresi_gecenleri_arsivle() to service_role;
+
 -- 6. YENİ İLANA UYGUN KULLANICILARI EŞLEŞTİREN RPC FONKSİYONU
 create or replace function public.eslesen_kullanicilari_bul(p_ilan_id uuid)
 returns table (
@@ -114,6 +122,7 @@ returns table (
 )
 language sql
 security definer
+set search_path = ''
 as $$
   with hedef as (
     select * from public.ilanlar where id = p_ilan_id and durum = 'aktif'
@@ -160,10 +169,14 @@ as $$
     );
 $$;
 
+revoke execute on function public.eslesen_kullanicilari_bul(uuid) from public, anon, authenticated;
+grant execute on function public.eslesen_kullanicilari_bul(uuid) to service_role;
+
 -- 7. OTOMATİK GÜNCELLENME TARİHİ TETİKLEYİCİSİ
 create or replace function public.set_guncellenme_tarihi()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.guncellenme_tarihi = now();
@@ -181,30 +194,46 @@ create trigger trg_profiller_guncelle
   before update on public.kullanici_profilleri
   for each row execute function public.set_guncellenme_tarihi();
 
--- 8. ROW LEVEL SECURITY (RLS) POLİTİKALARI
+-- 8. ROW LEVEL SECURITY (RLS) POLİTİKALARI VE YETKİLER
 alter table public.ilanlar enable row level security;
 alter table public.kullanici_profilleri enable row level security;
 alter table public.bildirim_gecmisi enable row level security;
+
+revoke all on public.ilanlar from anon, authenticated;
+revoke all on public.aktif_ilanlar from anon, authenticated;
+revoke all on public.kullanici_profilleri from anon, authenticated;
+revoke all on public.bildirim_gecmisi from anon, authenticated;
+
+grant select on public.ilanlar, public.aktif_ilanlar to anon, authenticated;
 
 -- Herkese açık yalnızca aktif ilan okuma
 drop policy if exists "Aktif ilanlar herkese acik" on public.ilanlar;
 create policy "Aktif ilanlar herkese acik"
   on public.ilanlar for select
+  to anon, authenticated
   using (durum = 'aktif' and son_basvuru_tarihi >= now());
 
 -- Yalnızca service_role yazabilir (scraper & backend)
 drop policy if exists "Servis rolu ilan yonetimi" on public.ilanlar;
 create policy "Servis rolu ilan yonetimi"
   on public.ilanlar for all
-  using (auth.role() = 'service_role')
-  with check (auth.role() = 'service_role');
+  to service_role
+  using (true)
+  with check (true);
 
--- Kullanıcı kendi cihaz profilini ekleyip güncelleyebilir (anon RPC veya auth)
 drop policy if exists "Servis rolu profil yonetimi" on public.kullanici_profilleri;
 create policy "Servis rolu profil yonetimi"
   on public.kullanici_profilleri for all
-  using (auth.role() = 'service_role')
-  with check (auth.role() = 'service_role');
+  to service_role
+  using (true)
+  with check (true);
+
+drop policy if exists "Servis rolu bildirim gecmisi yonetimi" on public.bildirim_gecmisi;
+create policy "Servis rolu bildirim gecmisi yonetimi"
+  on public.bildirim_gecmisi for all
+  to service_role
+  using (true)
+  with check (true);
 
 -- 9. SUPABASE REALTIME YAYINI
 do $$

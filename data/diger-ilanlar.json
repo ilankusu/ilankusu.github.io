@@ -21,26 +21,6 @@
                         "eklenme":  "2026-12-22"
                     },
                     {
-                        "id":  "zafer-ka-uzman-2",
-                        "kategori":  "ajans",
-                        "kurum":  "Zafer Kalkınma Ajansı",
-                        "baslik":  "Uzman personel",
-                        "kadroSayisi":  2,
-                        "iller":  [
-                                      "Kütahya",
-                                      "Afyonkarahisar",
-                                      "Manisa",
-                                      "Uşak"
-                                  ],
-                        "ogrenimMetin":  "Lisans",
-                        "secim":  "Yazılı/sözlü sınav",
-                        "baslangic":  "2026-11-25",
-                        "bitis":  "2026-12-14T23:59:00+03:00",
-                        "aciklama":  "Belirsiz süreli iş sözleşmesi. Mülakata çağrılacaklar 18 Aralık\u0027ta açıklanacak. Başvuru Kariyer Kapısı\u0027ndan.",
-                        "kaynakUrl":  "https://kariyerkapisi.gov.tr/isealim",
-                        "eklenme":  "2026-12-09"
-                    },
-                    {
                         "id":  "dika-uzman-4",
                         "kategori":  "ajans",
                         "kurum":  "Dicle Kalkınma Ajansı",
