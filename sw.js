@@ -4,7 +4,7 @@
      Hiç açılmamış bir ilan sayfası çevrimdışı istenirse uygulamadaki ilana yönlendirilir.
    - İlan verisi her zaman önce internetten çekilir.
    Site dosyaları değişince SURUM'u güncelle. */
-const SURUM = 'ilankusu-site-2026-12-25-v36';
+const SURUM = 'ilankusu-site-2026-12-25-v37';
 const KABUK = [
   './',
   './uygulama.html',
@@ -45,6 +45,11 @@ self.addEventListener('fetch', e => {
   const url = new URL(istek.url);
 
   if (url.origin === self.location.origin) {
+    // Son tarama saati: her zaman canlı ağdan al, önbelleğe alma
+    if (url.pathname.endsWith('/data/son-tarama.json')) {
+      e.respondWith(fetch(istek, { cache: 'no-store' }).catch(() => Response.error()));
+      return;
+    }
     // İlan verisi: önce ağ
     if (url.pathname.indexOf('/data/') !== -1) {
       e.respondWith(caches.open(SURUM).then(c => agdanKaydet(c, istek, sorgusuz(istek)).catch(() => c.match(sorgusuz(istek)).then(r => r || Response.error()))));

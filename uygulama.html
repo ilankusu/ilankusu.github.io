@@ -5156,16 +5156,23 @@ function robotCiz(){
 (function () {
   var el = document.getElementById('son-tarama-saati');
   if (!el || typeof fetch !== 'function') return;
-  fetch('./data/son-tarama.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d || !d.son_kontrol_metin) return;
-      el.textContent = '· Son otomatik kontrol: ' + d.son_kontrol_metin + ' (TSİ)';
-      if (typeof d.taranan_aday === 'number') {
-        el.title = 'Taranan aday: ' + d.taranan_aday + ' · Yeni eklenen: ' + (d.yeni_eklenen || 0);
-      }
-    })
-    .catch(function () {});
+  function guncelle() {
+    fetch('./data/son-tarama.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.son_kontrol_metin) return;
+        el.textContent = '· Son otomatik kontrol: ' + d.son_kontrol_metin + ' (TSİ)';
+        if (typeof d.taranan_aday === 'number') {
+          el.title = 'Taranan aday: ' + d.taranan_aday + ' · Yeni eklenen: ' + (d.yeni_eklenen || 0);
+        }
+      })
+      .catch(function () {});
+  }
+  guncelle();
+  setInterval(guncelle, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') guncelle();
+  });
 })();
 </script>
 </body>
