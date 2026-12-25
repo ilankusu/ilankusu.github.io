@@ -4,7 +4,7 @@
      Hiç açılmamış bir ilan sayfası çevrimdışı istenirse uygulamadaki ilana yönlendirilir.
    - İlan verisi her zaman önce internetten çekilir.
    Site dosyaları değişince SURUM'u güncelle. */
-const SURUM = 'ilankusu-site-2026-12-26-v44';
+const SURUM = 'ilankusu-site-2026-12-26-v45';
 const KABUK = [
   './',
   './uygulama.html',
@@ -55,12 +55,9 @@ self.addEventListener('fetch', e => {
       e.respondWith(caches.open(SURUM).then(c => agdanKaydet(c, istek, sorgusuz(istek)).catch(() => c.match(sorgusuz(istek)).then(r => r || Response.error()))));
       return;
     }
-    // Uygulama: önbellekten hemen, arkada güncelle
-    if (/\/uygulama(\.html)?$/.test(url.pathname)) {
-      e.respondWith(caches.open(SURUM).then(c => c.match(istek, { ignoreSearch: true }).then(onbellek => {
-        const ag = agdanKaydet(c, istek).catch(() => onbellek || Response.error());
-        return onbellek || ag;
-      })));
+    // Uygulama: önce ağ (her zaman en güncel sürüm), çevrimdışıysa önbellek
+    if (url.pathname === '/' || /\/(index|uygulama)(\.html)?$/.test(url.pathname)) {
+      e.respondWith(caches.open(SURUM).then(c => agdanKaydet(c, istek, sorgusuz(istek)).catch(() => c.match(istek, { ignoreSearch: true }).then(r => r || Response.error()))));
       return;
     }
     // Site sayfaları: önce ağ, olmazsa kayıtlı kopya
