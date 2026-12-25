@@ -37,13 +37,16 @@ jobs:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
         run: python scraper/tarama.py
 
-      - name: Görülen ilan önbelleğini güncelle
+      - name: Görülen ilan önbelleğini ve son kontrol saatini güncelle
         run: |
-          if [ -f scraper/gorulen-ilanlar.json ]; then
-            git add scraper/gorulen-ilanlar.json
-            if ! git diff --cached --quiet; then
-              git -c user.name="İlan Kuşu Bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Otomatik tarama: görülen ilan kaydı güncellendi"
-              git pull --rebase --autostash || true
-              git push
+          for f in scraper/gorulen-ilanlar.json data/son-tarama.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
             fi
+          done
+          if ! git diff --cached --quiet; then
+            ZAMAN=$(TZ=Europe/Istanbul date '+%d.%m.%Y %H:%M')
+            git -c user.name="İlan Kuşu Bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Otomatik tarama ($ZAMAN TSİ): son kontrol saati ve önbellek güncellendi"
+            git pull --rebase --autostash || true
+            git push
           fi

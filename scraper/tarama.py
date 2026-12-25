@@ -30,6 +30,7 @@ HEADERS = {"User-Agent": UA, "Accept-Language": "tr-TR,tr;q=0.9"}
 
 KOK_DIZIN = Path(__file__).resolve().parent.parent
 DURUM_DOSYASI = KOK_DIZIN / "scraper" / "gorulen-ilanlar.json"
+SON_TARAMA_DOSYASI = KOK_DIZIN / "data" / "son-tarama.json"
 
 PERSONEL_ANAHTAR = re.compile(
     r"(personel\s+al[ıi]m|sözleşmeli\s+personel|giriş\s+s[ıi]nav[ıi]|memur\s+al[ıi]m|işçi\s+al[ıi]m|uzman\s+yard[ıi]mc[ıi]|müfettiş\s+yard[ıi]mc[ıi]|zabıta|itfaiye|temin\s+ilan)",
@@ -276,10 +277,30 @@ def uyumlu_kullanicilara_bildir(sb, ilan_satiri: dict[str, Any]) -> None:
     sb.table("ilanlar").update({"bildirim_gonderildi": True}).eq("id", ilan_id).execute()
 
 
+def son_tarama_kaydet(zaman: datetime, taranan_aday: int, yeni_eklenen: int, arsivlenen: int | None) -> None:
+    SON_TARAMA_DOSYASI.parent.mkdir(parents=True, exist_ok=True)
+    veri = {
+        "son_kontrol": zaman.isoformat(timespec="seconds"),
+        "son_kontrol_metin": zaman.strftime("%d.%m.%Y %H:%M"),
+        "saat_dilimi": "Europe/Istanbul (UTC+3)",
+        "taranan_aday": taranan_aday,
+        "yeni_eklenen": yeni_eklenen,
+        "arsivlenen": arsivlenen if isinstance(arsivlenen, int) else 0,
+    }
+    SON_TARAMA_DOSYASI.write_text(
+        json.dumps(veri, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
 def calistir() -> None:
+    baslangic = datetime.now(ISTANBUL_TZ)
+    print(f"[BAŞLA] {baslangic:%d.%m.%Y %H:%M:%S} (TSİ)")
     sb = supabase_istemci()
     gorulen = gorulenleri_yukle() | mevcut_anahtarlar_db(sb)
     yeni_eklenen = 0
+    taranan_aday = 0
+    arsivlenen = 0
 
     with httpx.Client(follow_redirects=True, headers=HEADERS) as client:
         tum_adaylar = (
@@ -287,7 +308,8 @@ def calistir() -> None:
             + resmi_gazete_tara(client)
             + iskur_tara(client)
         )
-        print(f"[TARAMA] Toplam {len(tum_adaylar)} aday ilan bulundu.")
+        taranan_aday = len(tum_adaylar)
+        print(f"[TARAMA] Toplam {taranan_aday} aday ilan bulundu.")
 
         for aday in tum_adaylar:
             anahtar = aday["benzersiz_anahtar"]
@@ -375,8 +397,10 @@ def calistir() -> None:
         arsivlenen = sb.rpc("suresi_gecenleri_arsivle").execute().data
         print(f"[ARŞİV] Süresi geçen {arsivlenen} ilan arşivlendi.")
 
+    bitis = datetime.now(ISTANBUL_TZ)
     gorulenleri_kaydet(gorulen)
-    print(f"[TAMAM] Yeni işlenen kamu ilanı: {yeni_eklenen}")
+    son_tarama_kaydet(bitis, taranan_aday, yeni_eklenen, arsivlenen)
+    print(f"[TAMAM] {bitis:%d.%m.%Y %H:%M:%S} (TSİ) — Yeni işlenen kamu ilanı: {yeni_eklenen}")
 
 
 if __name__ == "__main__":
