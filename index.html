@@ -4630,7 +4630,14 @@ function robotCiz(){
 
   function ustBilgi() {
     const m = S.meta;
-    const son=tarih(m.sonKontrol), sonraki=tarih(m.sonrakiKontrol);
+    let son=tarih(m.sonKontrol), sonraki=tarih(m.sonrakiKontrol);
+    if (window.__SON_TARAMA && window.__SON_TARAMA.son_kontrol) {
+      const canliSon = tarih(window.__SON_TARAMA.son_kontrol);
+      if (canliSon && (!son || canliSon > son)) {
+        son = canliSon;
+        sonraki = new Date(canliSon.getTime() + 30 * 60e3);
+      }
+    }
     const kb = $('#kontrol-bilgi');
     const cevrimdisi = navigator.onLine === false;
     kb.classList.remove('yukleniyor');
@@ -5155,15 +5162,43 @@ function robotCiz(){
 <script>
 (function () {
   var el = document.getElementById('son-tarama-saati');
-  if (!el || typeof fetch !== 'function') return;
+  var kb = document.getElementById('kontrol-bilgi');
+  if ((!el && !kb) || typeof fetch !== 'function') return;
+  var AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  function kisaTarih(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var gun = d.getDate();
+    var ay = AYLAR[d.getMonth()];
+    var saat = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    return gun + ' ' + ay + ' ' + saat;
+  }
   function guncelle() {
     fetch('./data/son-tarama.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.son_kontrol_metin) return;
-        el.textContent = '· Son otomatik kontrol: ' + d.son_kontrol_metin + ' (TSİ)';
-        if (typeof d.taranan_aday === 'number') {
-          el.title = 'Taranan aday: ' + d.taranan_aday + ' · Yeni eklenen: ' + (d.yeni_eklenen || 0);
+        window.__SON_TARAMA = d;
+        if (el) {
+          el.textContent = '· Son otomatik kontrol: ' + d.son_kontrol_metin + ' (TSİ)';
+          if (typeof d.taranan_aday === 'number') {
+            el.title = 'Taranan aday: ' + d.taranan_aday + ' · Yeni eklenen: ' + (d.yeni_eklenen || 0);
+          }
+        }
+        if (kb && d.son_kontrol && navigator.onLine !== false) {
+          var kt = kisaTarih(d.son_kontrol);
+          var sonTarih = new Date(d.son_kontrol);
+          var sonrakiStr = '';
+          if (!isNaN(sonTarih.getTime())) {
+            var sn = new Date(sonTarih.getTime() + 30 * 60e3);
+            var snSaat = String(sn.getHours()).padStart(2, '0') + ':' + String(sn.getMinutes()).padStart(2, '0');
+            sonrakiStr = '<span class="sonraki">Sonraki ' + snSaat + '</span>';
+          }
+          if (kt) {
+            kb.classList.remove('yukleniyor', 'kapali');
+            kb.innerHTML = '<span class="nabiz" aria-hidden="true"></span><span><span class="k-etiket">Son kontrol </span>' + kt + '</span>' + sonrakiStr;
+            kb.title = 'Son otomatik kontrol: ' + d.son_kontrol_metin + ' (TSİ). Yenilemek için dokun.';
+          }
         }
       })
       .catch(function () {});
