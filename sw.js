@@ -1,10 +1,10 @@
 /* İlankuşu service worker (site sürümü)
-   - Uygulama (uygulama.html) önbellekten hemen açılır, arkada güncellenir.
+   - Uygulama (uygulama.html) ve ana sayfa her açılışta HTTP önbelleğini atlayarak güncellenir.
    - Site sayfaları (ana sayfa, ilan sayfaları) önce internetten gelir; bağlantı yoksa son kaydedilen kopya gösterilir.
      Hiç açılmamış bir ilan sayfası çevrimdışı istenirse uygulamadaki ilana yönlendirilir.
    - İlan verisi her zaman önce internetten çekilir.
    Site dosyaları değişince SURUM'u güncelle. */
-const SURUM = 'ilankusu-site-2026-12-29-v47';
+const SURUM = 'ilankusu-site-2026-12-29-v48';
 const KABUK = [
   './',
   './uygulama.html',
@@ -27,19 +27,23 @@ const KABUK = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SURUM).then(c => c.addAll(KABUK)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SURUM).then(c => c.addAll(KABUK.map(yol => new Request(new URL(yol, self.registration.scope), { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(anahtarlar => Promise.all(anahtarlar.filter(k => k !== SURUM).map(k => caches.delete(k))))
+    .then(anahtarlar => Promise.all(anahtarlar.filter(k => k.startsWith("ilankusu-site-") && k !== SURUM).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
 const sorgusuz = istek => { const u = new URL(istek.url); return u.origin + u.pathname; };
-const agdanKaydet = (c, istek, anahtar) => fetch(istek).then(yanit => {
-  if (yanit && yanit.ok && yanit.type === 'basic') c.put(anahtar || istek, yanit.clone());
+const agdanKaydet = async (c, istek, anahtar, taze = false) => {
+  // HTTP önbelleğindeki eski HTML, yeni SW önbelleğine tekrar girmesin.
+  const yanit = await fetch(istek, taze ? { cache: 'no-store' } : undefined);
+  if (yanit && yanit.ok && yanit.type === 'basic') {
+    try { await c.put(anahtar || istek, yanit.clone()); } catch (_) { /* kota dolu olsa da ağ yanıtını ver */ }
+  }
   return yanit;
-});
+};
 
 self.addEventListener('fetch', e => {
   const istek = e.request;
@@ -54,17 +58,17 @@ self.addEventListener('fetch', e => {
     }
     // İlan verisi: önce ağ
     if (url.pathname.indexOf('/data/') !== -1) {
-      e.respondWith(caches.open(SURUM).then(c => agdanKaydet(c, istek, sorgusuz(istek)).catch(() => c.match(sorgusuz(istek)).then(r => r || Response.error()))));
+      e.respondWith(caches.open(SURUM).then(c => agdanKaydet(c, istek, sorgusuz(istek), true).catch(() => c.match(sorgusuz(istek)).then(r => r || Response.error()))));
       return;
     }
     // Uygulama: önce ağ (her zaman en güncel sürüm), çevrimdışıysa önbellek
     if (url.pathname === '/' || /\/(index|uygulama)(\.html)?$/.test(url.pathname)) {
-      e.respondWith(caches.open(SURUM).then(c => agdanKaydet(c, istek, sorgusuz(istek)).catch(() => c.match(istek, { ignoreSearch: true }).then(r => r || Response.error()))));
+      e.respondWith(caches.open(SURUM).then(c => agdanKaydet(c, istek, sorgusuz(istek), true).catch(() => c.match(sorgusuz(istek)).then(r => r || Response.error()))));
       return;
     }
     // Site sayfaları: önce ağ, olmazsa kayıtlı kopya
     if (istek.mode === 'navigate') {
-      e.respondWith(caches.open(SURUM).then(c => agdanKaydet(c, istek).catch(() => c.match(istek, { ignoreSearch: true }).then(r => {
+      e.respondWith(caches.open(SURUM).then(c => agdanKaydet(c, istek, undefined, true).catch(() => c.match(istek, { ignoreSearch: true }).then(r => {
         if (r) return r;
         const ilan = url.pathname.match(/\/ilan\/([a-z0-9-]+)\.html$/);
         const kok = new URL('./', self.registration.scope).href;
