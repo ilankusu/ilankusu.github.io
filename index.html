@@ -1529,6 +1529,25 @@ html:not(.statik-onizleme) #sabit-liste, .statik-onizleme :is(.atla-ara,.alt-nav
 .as-bolum{margin:24px 0}.as-bas{display:flex;align-items:center;justify-content:space-between;gap:12px}.as-bas h2,.as-bolum h2{font-size:20px;margin:0 0 10px}.as-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.as-kart h3{font-size:17px;margin:8px 0;overflow-wrap:anywhere}.as-kart p{font-size:14px;line-height:1.55;margin:8px 0;color:var(--ink-2)}.as-kart label{display:block;margin:10px 0;font-size:14px}.as-kart select,.as-kart input:not([type=checkbox]){display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);font:inherit}.as-kart button{background:var(--accent-soft);color:var(--accent);border:1px solid var(--rule);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}.as-kart a,.as-bas a{color:var(--accent);font-weight:650}.as-satir{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}.as-etiket{display:inline-block;color:var(--accent);font-weight:700;font-size:12px;background:var(--accent-soft);padding:5px 9px;border-radius:20px}.as-uyari{background:var(--accent-soft);border-radius:10px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.as-uyari p{margin:6px 0}.as-bolum details{margin-top:10px}.as-not{border-top:1px solid var(--rule);padding-top:12px}.as-push{font-size:13px!important}.as-hizli{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px auto;max-width:1120px;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--sheet)}.as-hizli a{color:var(--accent);font-weight:700;white-space:nowrap}.as-hizli small{color:var(--ink-2)}.alt-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 @media(max-width:650px){#asistan-ic{padding:0 12px;margin-top:12px}.as-hero{padding:18px;align-items:flex-start;flex-direction:column}.as-grid{grid-template-columns:1fr}.as-metrik{grid-template-columns:repeat(2,minmax(0,1fr))}.as-hizli{margin:10px 12px}.as-bas a{font-size:13px}.as-satir button{min-height:42px}}
 
+
+/* Mobil: basvuru sartlarini satir kartlari olarak goster; masaustu tablosu korunur. */
+@media (max-width:700px) {
+  .sart-analiz-tablo { display:block; position:relative; width:100%; min-width:0; border:0; background:transparent; border-radius:0; overflow:visible; font-size:14px; }
+  .sart-analiz-tablo thead { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+  .sart-analiz-tablo tbody { display:grid; gap:8px; width:100%; min-width:0; }
+  .sart-analiz-tablo tbody tr { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:6px 10px; min-width:0; padding:12px; border:1px solid var(--rule); border-radius:10px; background:var(--paper); }
+  .sart-analiz-tablo tbody td { display:block; min-width:0; padding:0; border:0; text-align:left; line-height:1.45; word-break:normal; overflow-wrap:normal; }
+  .sart-analiz-tablo tbody td:first-child { font-weight:700; }
+  .sart-analiz-tablo tbody td.sa-durum { justify-self:end; text-align:right; white-space:nowrap; font-size:13px; }
+  .sart-analiz-tablo tbody td:nth-child(3) { grid-column:1/-1; color:var(--ink-2); white-space:normal; overflow-wrap:anywhere; }
+  .sart-analiz-tablo tbody td:nth-child(4) { grid-column:1/-1; justify-self:end; }
+  .sart-analiz-tablo tbody td:nth-child(4):empty { display:none; }
+  .sart-analiz-tablo tbody td:nth-child(4) a { display:inline-block; padding:5px 0; font-size:13px; }
+}
+@media (max-width:340px) {
+  .sart-analiz-tablo tbody tr { grid-template-columns:minmax(0,1fr); }
+  .sart-analiz-tablo tbody td.sa-durum { justify-self:start; text-align:left; }
+}
 </style>
 </head>
 <body>
@@ -2901,8 +2920,8 @@ function sinavsizMi(il) {
     }
     const ozelMetin = (il.sartlar || []).find(s => /deneyim|tecrübe|hizmet|belge|sertifika|sınav|boy|kilo/i.test(s));
     if (ozelMetin) satirlar.push(['Özel şart', '🟡 Kontrol', ozelMetin.slice(0, 72) + (ozelMetin.length > 72 ? '…' : '')]);
-    return '<table class="sart-analiz-tablo"><thead><tr><th>Başvuru şartı</th><th>Durum</th><th>Not</th><th></th></tr></thead><tbody>' +
-      satirlar.map(([ad, st, nt]) => '<tr><td><b>' + esc(ad) + '</b></td><td class="sa-durum">' + st + '</td><td>' + esc(nt) + '</td><td>' + kLink + '</td></tr>').join('') +
+    return '<table class="sart-analiz-tablo" role="table" aria-label="Başvuru şartları"><thead role="rowgroup"><tr role="row"><th role="columnheader">Başvuru şartı</th><th role="columnheader">Durum</th><th role="columnheader">Not</th><th role="columnheader">Kaynak</th></tr></thead><tbody role="rowgroup">' +
+      satirlar.map(([ad, st, nt]) => '<tr role="row"><td role="cell"><b>' + esc(ad) + '</b></td><td role="cell" class="sa-durum">' + st + '</td><td role="cell">' + esc(nt) + '</td><td role="cell">' + kLink + '</td></tr>').join('') +
       '</tbody></table>';
   }
   function takipDugmesiGuncelle(id) {
