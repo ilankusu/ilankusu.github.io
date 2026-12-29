@@ -4,5 +4,24 @@
   "saat_dilimi": "Europe/Istanbul (UTC+3)",
   "taranan_aday": 0,
   "yeni_eklenen": 0,
-  "arsivlenen": 0
+  "arsivlenen": 0,
+  "durum": "eksik",
+  "kaynaklar": {
+    "kariyer_kapisi": {
+      "durum": "dogrulanamadi",
+      "aciklama": "Son taramada kaynak kapsamı kaydedilmedi"
+    },
+    "resmi_gazete": {
+      "durum": "dogrulanamadi",
+      "aciklama": "Son taramada kaynak kapsamı kaydedilmedi"
+    },
+    "iskur": {
+      "durum": "dogrulanamadi",
+      "aciklama": "Son taramada kaynak kapsamı kaydedilmedi"
+    },
+    "sbb_kamuilan": {
+      "durum": "dogrulanamadi",
+      "aciklama": "Son taramada kaynak kapsamı kaydedilmedi"
+    }
+  }
 }

@@ -16,6 +16,9 @@ class YapilandirilmisIlan(BaseModel):
     kamu_personel_ilani_mi: bool = Field(
         description="Memur, sözleşmeli personel veya kamu işçisi alımı ise true; akademik/öğretim üyesi, ihale, duyuru veya özel sektör ise false."
     )
+    ilan_turu: Optional[Literal["memur", "sozlesmeli", "isci", "kit"]] = Field(default=None, description="Resmî statü; daimi işçi ise isci, belirsizse null.")
+    basvuru_baslangic_tarihi: Optional[str] = Field(default=None, description="İlanda açıkça belirtilen başlangıç tarihi ISO-8601 +03:00; bilinmiyorsa null.")
+    son_basvuru_saati_belirsiz: bool = Field(default=False, description="Kesin son başvuru saati ilanda yoksa true.")
     kurum_adi: str = Field(description="Alımı yapan kamu kurumunun tam resmî adı.")
     kadro_unvani: str = Field(description="Alınacak kadro veya unvanların kısa özeti (ör. 'Büro Personeli, Teknisyen').")
     kpss_turu: list[str] = Field(
@@ -55,8 +58,9 @@ Verilen resmî ilan metnini veya PDF belgesini dikkatle oku ve yalnızca metinde
 Kurallar:
 - Metinde olmayan puan, yaş veya ehliyet şartı UYDURMA; belirtilmemişse null veya [] bırak.
 - Sadece devlet kurumlarının memur, sözleşmeli (4/B), KİT, uzman yardımcısı veya kamu işçisi alımları için kamu_personel_ilani_mi=true dön.
-- Akademik (Dr. Öğr. Üyesi, Doçent, Profesör, Araştırma Görevlisi), ihale, tebligat ve vakıf üniversitesi ilanlarında kamu_personel_ilani_mi=false dön.
-- Tarihlerde saat belirtilmemişse 23:59:00+03:00 kullan.
+- Yalnız akademik, ihale, tebligat ve vakıf üniversitesi ilanlarında kamu_personel_ilani_mi=false dön. Aynı PDF birden fazla ilan içerebilir; akademik bölümleri atla, memur/4B veya daimi kamu işçisi alımını ayrıştır. İlanları birbirine karıştırma.
+- Son başvuru tarihi kılavuzda yoksa boş bırak; sınav tarihi ve sonuç duyurusu son başvuru yerine geçmez.
+- Son başvuru günü verilmiş fakat saat verilmemişse 23:59:00+03:00 kullan ve son_basvuru_saati_belirsiz=true yaz. Başlangıç tarihi yoksa uydurma; null bırak.
 - Özet cümlesini kendi ifadelerinle yaz, metni kopyalama.
 """
 

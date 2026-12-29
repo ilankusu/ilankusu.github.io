@@ -1,7 +1,7 @@
 {
   "meta": {
     "sonKontrol": "2026-12-29T10:30:00+03:00",
-    "kontrolSikligi": "her gün 09.00, 17.00 ve 21.00",
+    "kontrolSikligi": "Yaklaşık 30 dakikada bir (kaynak erişimine bağlı)",
     "kaynaklar": [
       {
         "ad": "Resmî Gazete ilan bölümü",
@@ -71,9 +71,407 @@
           }
         ]
       }
-    ]
+    ],
+    "sonrakiKontrol": ""
   },
   "ilanlar": [
+    {
+      "id": "usak-uni-sozlesmeli-15",
+      "kurum": "Uşak Üniversitesi",
+      "kurumKisa": "Uşak Üni.",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli personel alımı (büro, destek, sağlık teknikeri, tekniker, teknisyen)",
+      "kadroSayisi": 15,
+      "posterAlt": "sözleşmeli personel alımı",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P93",
+          "P94"
+        ],
+        "taban": 70,
+        "yil": "2026 KPSS",
+        "aciklama": "2026 P3 / P93 / P94, en az 70"
+      },
+      "yas": {
+        "aciklama": "Unvan bazındaki şartlar resmî tabloda.",
+        "kurallar": []
+      },
+      "bolumTags": null,
+      "bolumAciklama": "Büro alımı herhangi bir lisans programına açık; diğer pozisyonlarda ilandaki öğrenim/alan ve meslek belgeleri aranır.",
+      "sartlar": [
+        "Bütün pozisyonlarda ilgili KPSS türünden 70 puan.",
+        "Şoför için D sınıfı ehliyet ve belgeli 2 yıl deneyim; kazan görevi için ustalık belgesi.",
+        "Her aday yalnız bir kadroya başvurabilir."
+      ],
+      "dagilim": [
+        "SP2026-5 büro personeli: 3",
+        "SP2026-6 destek personeli (kazan): 1",
+        "SP2026-7 şoför: 1",
+        "SP2026-8 sağlık teknikeri (ağız ve diş): 5",
+        "SP2026-9 sağlık teknikeri (radyoloji): 1",
+        "SP2026-10 bilişim teknikeri: 2",
+        "SP2026-11 inşaat teknisyeni: 2"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-28T09:00:00+03:00",
+        "bitis": "2027-01-11T13:00:00+03:00",
+        "yontem": "e-Devlet / Kariyer Kapısı Kamu İşe Alım üzerinden elektronik başvuru.",
+        "adres": "https://kariyerkapisi.gov.tr/isealim",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "2026 KPSS (B) puan sıralaması; yazılı/sözlü sınav yapılmaz.",
+      "takvim": [
+        {
+          "tarih": "2026-12-28T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2027-01-11T13:00:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise, Önlisans, Lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P3 / P93 / P94, en az 70"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "2027-01-11 · 13:00"
+        }
+      ],
+      "iller": [
+        "Uşak"
+      ],
+      "eklenme": "2026-12-28",
+      "resmi": {
+        "baslik": "Uşak Üniversitesi Sözleşmeli personel alımı (büro, destek, sağlık teknikeri, tekniker, teknisyen)",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-28",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-3.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [],
+        "kontrol": "2026-12-28"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-3.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-3.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sirnak-uni-sozlesmeli-16",
+      "kurum": "Şırnak Üniversitesi",
+      "kurumKisa": "Şırnak Üni.",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli personel alımı (mühendis, güvenlik, destek, teknisyen)",
+      "kadroSayisi": 16,
+      "posterAlt": "sözleşmeli personel alımı",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P93",
+          "P94"
+        ],
+        "taban": 60,
+        "yil": "2026 KPSS",
+        "aciklama": "2026 P3/P93 ≥70; P94 ≥60"
+      },
+      "yas": {
+        "aciklama": "Destek pozisyonlarında 1 Ocak 2000 öncesi doğum koşulu vardır; diğer pozisyonlar farklıdır.",
+        "kurallar": [],
+        "metinde": true
+      },
+      "bolumTags": null,
+      "bolumAciklama": "Mühendislik ve teknisyen için ilgili bölüm; güvenlik için önlisans, destek için ortaöğretim.",
+      "sartlar": [
+        "Mühendis ve güvenlik P3/P93 en az 70; destek ve teknisyen P94 en az 60.",
+        "Güvenlik görevlisi kimlik kartı son başvuru tarihinde en az altı ay geçerli olmalı.",
+        "Destek personeli 1 Ocak 2000 öncesi doğmuş olmalı; pozisyon bazında koşullar farklı.",
+        "Tek unvan için başvuru yapılabilir."
+      ],
+      "dagilim": [
+        "M-1 makine mühendisi: 1",
+        "M-2 elektrik mühendisi: 1",
+        "KG-1 güvenlik (erkek): 3",
+        "DP-1 destek (erkek): 5",
+        "DP-2 destek (kadın): 5",
+        "T-1 teknisyen (erkek): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-25T09:00:00+03:00",
+        "bitis": "2027-01-11T13:00:00+03:00",
+        "yontem": "e-Devlet / Kariyer Kapısı Kamu İşe Alım üzerinden elektronik başvuru.",
+        "adres": "https://kariyerkapisi.gov.tr/isealim",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "2026 KPSS puanına göre sınavsız yerleştirme.",
+      "takvim": [
+        {
+          "tarih": "2026-12-25T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2027-01-11T13:00:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise, Önlisans, Lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P3/P93 ≥70; P94 ≥60"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "2027-01-11 · 13:00"
+        }
+      ],
+      "iller": [
+        "Şırnak"
+      ],
+      "eklenme": "2026-12-28",
+      "resmi": {
+        "baslik": "Şırnak Üniversitesi Sözleşmeli personel alımı (mühendis, güvenlik, destek, teknisyen)",
+        "yayin": "Kurum ilanı",
+        "tarih": "2026-12-25",
+        "metinUrl": "https://personeldb.sirnak.edu.tr/file/aktiviteFiles/ilan-metni-icin-tiklayiniz_f5d6a6c1-b52a-4489-9c18-1151b4f2ca50.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [],
+        "kontrol": "2026-12-28"
+      },
+      "resmiLink": "https://personeldb.sirnak.edu.tr/file/aktiviteFiles/ilan-metni-icin-tiklayiniz_f5d6a6c1-b52a-4489-9c18-1151b4f2ca50.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni",
+          "url": "https://personeldb.sirnak.edu.tr/file/aktiviteFiles/ilan-metni-icin-tiklayiniz_f5d6a6c1-b52a-4489-9c18-1151b4f2ca50.pdf"
+        },
+        {
+          "ad": "Üniversite duyurusu",
+          "url": "https://personeldb.sirnak.edu.tr/tr/aktivite/sozlesmeli-657-sk-4b-personel-alim-ilani/54020"
+        }
+      ]
+    },
+    {
+      "id": "gtu-sozlesmeli-6",
+      "kurum": "Gebze Teknik Üniversitesi",
+      "kurumKisa": "Gebze Teknik Üni.",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli personel alımı (destek ve büro)",
+      "kadroSayisi": 6,
+      "posterAlt": "sözleşmeli personel alımı",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P94"
+        ],
+        "taban": 60,
+        "yil": "2026 KPSS",
+        "aciklama": "2026 P94 ≥60; P3 ≥70"
+      },
+      "yas": {
+        "aciklama": "Destek için 13 Ocak 2002 ve öncesi; büro için 14 Ocak 1992 ve sonrası doğum.",
+        "kurallar": [],
+        "metinde": true
+      },
+      "bolumTags": null,
+      "bolumAciklama": "Destek için lise; büro için ilandaki iktisat, işletme, maliye, siyaset bilimi, kamu yönetimi, uluslararası ilişkiler ve benzeri belirtilen lisans bölümleri.",
+      "sartlar": [
+        "Destek P94 en az 60; büro P3 en az 70.",
+        "Destek personeli için 25 yaşını tamamlamış olmak ve yükseköğretim mezunu/öğrencisi olmamak; büro pozisyonu için yaş üst sınırı.",
+        "Boyacı pozisyonunda ilgili MEB kurs veya MYK belgesi.",
+        "Tek ilana başvurulabilir."
+      ],
+      "dagilim": [
+        "SP202608 destek (kadın): 2",
+        "SP202609 destek (erkek): 1",
+        "SP202610 destek (erkek, boyacı): 2",
+        "SP202611 büro personeli: 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-28T09:00:00+03:00",
+        "bitis": "2027-01-13T13:00:00+03:00",
+        "yontem": "e-Devlet / Kariyer Kapısı Kamu İşe Alım üzerinden elektronik başvuru.",
+        "adres": "https://kariyerkapisi.gov.tr/isealim",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "KPSS sıralamasıyla kontenjanın üç katına kadar aday sözlü sınava çağrılır; sözlü sınav 3–4 Şubat 2027.",
+      "takvim": [
+        {
+          "tarih": "2026-12-28T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2027-01-13T13:00:00+03:00",
+          "olay": "Son başvuru"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise, Lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P94 ≥60; P3 ≥70"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "2027-01-13 · 13:00"
+        }
+      ],
+      "iller": [
+        "Kocaeli"
+      ],
+      "eklenme": "2026-12-28",
+      "resmi": {
+        "baslik": "Gebze Teknik Üniversitesi Sözleşmeli personel alımı (destek ve büro)",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-28",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-6.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [],
+        "kontrol": "2026-12-28"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-6.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-6.pdf"
+        },
+        {
+          "ad": "Üniversite duyurusu",
+          "url": "https://www.gtu.edu.tr/icerik/9/32537/display.aspx"
+        }
+      ]
+    },
+    {
+      "id": "hakkari-uni-canli-model-1",
+      "kurum": "Hakkari Üniversitesi",
+      "kurumKisa": "Hakkari Üni.",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "Sözleşmeli canlı model alımı",
+      "kadroSayisi": 1,
+      "posterAlt": "sözleşmeli canlı model alımı",
+      "tur": "kpsssiz",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": false,
+        "puanTurleri": [],
+        "taban": null,
+        "yil": "",
+        "aciklama": "KPSS şartı yok."
+      },
+      "yas": {
+        "aciklama": "İlanda özel yaş sınırı belirtilmemiştir.",
+        "kurallar": []
+      },
+      "bolumTags": null,
+      "bolumAciklama": "En az lise veya dengi mezuniyet.",
+      "sartlar": [
+        "KPSS şartı aranmaz.",
+        "İlanda belirtilen sağlık ve fiziksel dayanıklılık şartları aranır.",
+        "Belgeler ile şahsen başvuru; posta kabul edilmez."
+      ],
+      "dagilim": [
+        "Güzel Sanatlar Fakültesi canlı model: 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-28T00:00:00+03:00",
+        "bitis": "2027-01-11T23:59:00+03:00",
+        "yontem": "Güzel Sanatlar Fakültesi Yazı İşleri Bürosuna şahsen; 11 Ocak mesai bitimine kadar.",
+        "adres": "https://www.hakkari.edu.tr/",
+        "adresUrl": "https://www.hakkari.edu.tr/",
+        "saatBelirsiz": true
+      },
+      "secim": "Sözlü sınav; iki yedek aday.",
+      "takvim": [
+        {
+          "tarih": "2026-12-28T00:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2027-01-11T23:59:00+03:00",
+          "olay": "Son başvuru (mesai bitimine kadar; saati kurumdan teyit et)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise, Önlisans, Lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "Yok"
+        },
+        {
+          "e": "Son başvuru",
+          "d": "2027-01-11 · mesai bitimi"
+        }
+      ],
+      "iller": [
+        "Hakkari"
+      ],
+      "eklenme": "2026-12-28",
+      "resmi": {
+        "baslik": "Hakkari Üniversitesi Sözleşmeli canlı model alımı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-28",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-4.pdf",
+        "basvuruUrl": "https://www.hakkari.edu.tr/",
+        "ekler": [],
+        "kontrol": "2026-12-28"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-4.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-4.pdf"
+        }
+      ]
+    },
     {
       "id": "milli-saraylar-uzman-yrd-10",
       "kurum": "Milli Saraylar İdaresi Başkanlığı",
@@ -188,69 +586,86 @@
       "kurumKisa": "SBB",
       "kurumTuru": "Başkanlık",
       "ikon": "building",
-      "baslik": "Strateji ve Bütçe Uzman Yardımcısı alımı",
+      "baslik": "Strateji ve bütçe uzman yardımcısı alımı (giriş sınavı)",
       "kadroSayisi": 38,
-      "posterAlt": "uzman yardımcısı",
+      "posterAlt": "strateji ve bütçe uzman yardımcısı alımı",
       "tur": "kpssli",
-      "statu": "Memur (kariyer meslek)",
+      "statu": "657 sayılı Kanun 4/A kadrolu memur",
       "ogrenim": [
         "lisans"
       ],
       "kpss": {
         "gerekli": true,
         "puanTurleri": [
-          "P3"
+          "P1",
+          "P2",
+          "P3",
+          "P14",
+          "P15",
+          "P16",
+          "P19",
+          "P20",
+          "P21",
+          "P29",
+          "P30",
+          "P31",
+          "P34",
+          "P35",
+          "P36",
+          "P4",
+          "P5",
+          "P6"
         ],
         "taban": 70,
         "yil": "2025 veya 2026 KPSS",
-        "aciklama": "2025 veya 2026 KPSS ilgili puan türünden en az 70 puan."
+        "aciklama": "2025/2026 KPSS alan puanı ≥70; puan türünü bölüm tablosundan doğrula"
       },
       "yas": {
-        "aciklama": "01.01.2027 itibarıyla 35 yaşını doldurmamış olmak (01.01.1992 ve sonrasında doğmuş olmak).",
+        "aciklama": "1 Ocak 1992 veya daha sonra doğmuş olmak.",
         "kurallar": [
           {
-            "ogrenim": "*",
+            "ogrenim": "lisans",
             "enErken": "1992-01-01",
-            "metin": "01.01.1992 ve sonrasında doğmuş olmak"
+            "metin": "1 Ocak 1992 ve sonrası doğum"
           }
         ]
       },
-      "bolumTags": [
-        "iktisat",
-        "maliye",
-        "kamu",
-        "istatistik",
-        "hukuk",
-        "muhendislik",
-        "sosyoloji"
-      ],
-      "bolumAciklama": "İktisat (7), Maliye (7), Endüstri Müh. (5), Kamu Yönetimi (4), İstatistik (3), Uluslararası İlişkiler (2), Hukuk (2), Sosyoloji (2), Çevre Müh. (2), Elektrik-Elektronik Müh. (2), Maden Müh. (2).",
+      "bolumTags": null,
+      "bolumAciklama": "Kontenjan tablosunda belirtilen 11 lisans alanından mezuniyet.",
       "sartlar": [
-        "Son 5 yıl içinde YDS'den (İngilizce/Almanca/Fransızca/Arapça/Rusça) en az 70 puan.",
-        "01.01.1992 ve sonrasında doğmuş olmak.",
-        "Başvurular yalnız sbb.gov.tr üzerinden elektronik ortamda alınır (11 Ocak 2027, 18.00)."
+        "2025 veya 2026 KPSS ilgili alan puanlarından en az 70; bölüm bazında puan türü ve sıralama değişir.",
+        "İngilizce, Almanca, Fransızca, Arapça veya Rusça YDS/eşdeğer en az 70 (son beş yıl).",
+        "İstenen belgeler arasında el yazısıyla özgeçmiş bulunur."
       ],
-      "dagilim": [],
+      "dagilim": [
+        "İktisat: 7",
+        "Maliye: 7",
+        "Kamu yönetimi: 4",
+        "Uluslararası ilişkiler: 2",
+        "İstatistik: 3",
+        "Hukuk: 2",
+        "Sosyoloji: 2",
+        "Çevre mühendisliği: 2",
+        "Elektrik-elektronik mühendisliği: 2",
+        "Endüstri mühendisliği: 5",
+        "Maden mühendisliği: 2"
+      ],
       "basvuru": {
-        "baslangic": "2026-12-28T09:00:00+03:00",
+        "baslangic": "2026-12-28T00:00:00+03:00",
         "bitis": "2027-01-11T18:00:00+03:00",
-        "yontem": "Strateji ve Bütçe Başkanlığı internet sitesindeki sınav başvuru ekranı.",
-        "adres": "sbb.gov.tr",
-        "adresUrl": "https://www.sbb.gov.tr"
+        "yontem": "Başkanlığın resmî duyurusundaki sınav başvuru bağlantısı üzerinden.",
+        "adres": "https://www.sbb.gov.tr/strateji-ve-butce-baskanligina-sinavla-strateji-ve-butce-uzman-yardimcisi-alinacaktir-28122026/",
+        "adresUrl": "https://www.sbb.gov.tr/strateji-ve-butce-baskanligina-sinavla-strateji-ve-butce-uzman-yardimcisi-alinacaktir-28122026/"
       },
-      "secim": "Yazılı sınav (14 Şubat 2027, Ankara) ve kontenjanın 4 katı adaya sözlü sınav.",
+      "secim": "Yazılı sınav 14 Şubat 2027 saat 10.00 Ankara; başarılı adaylar sözlü sınava çağrılır.",
       "takvim": [
         {
-          "tarih": "2026-12-28T09:00:00+03:00",
+          "tarih": "2026-12-28T00:00:00+03:00",
           "olay": "Başvuru başladı"
         },
         {
           "tarih": "2027-01-11T18:00:00+03:00",
-          "olay": "Son başvuru (saat 18.00)"
-        },
-        {
-          "tarih": "2027-02-14T10:00:00+03:00",
-          "olay": "Yazılı sınav (Ankara)"
+          "olay": "Son başvuru"
         }
       ],
       "kisa": [
@@ -260,15 +675,11 @@
         },
         {
           "e": "KPSS",
-          "d": "En az 70"
+          "d": "2025/2026 KPSS alan puanı ≥70; puan türünü bölüm tablosundan doğrula"
         },
         {
-          "e": "Dil",
-          "d": "YDS 70"
-        },
-        {
-          "e": "Yer",
-          "d": "Ankara"
+          "e": "Son başvuru",
+          "d": "2027-01-11 · 18:00"
         }
       ],
       "iller": [
@@ -276,22 +687,23 @@
       ],
       "eklenme": "2026-12-28",
       "resmi": {
-        "baslik": "Strateji ve Bütçe Uzman Yardımcılığı Giriş Sınavı İlanı (28 Aralık 2026)",
+        "baslik": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Strateji ve bütçe uzman yardımcısı alımı (giriş sınavı)",
         "yayin": "Resmî Gazete",
         "tarih": "2026-12-28",
-        "kontrol": "2026-12-29",
-        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4.htm",
-        "basvuruUrl": "https://www.sbb.gov.tr"
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-1.pdf",
+        "basvuruUrl": "https://www.sbb.gov.tr/strateji-ve-butce-baskanligina-sinavla-strateji-ve-butce-uzman-yardimcisi-alinacaktir-28122026/",
+        "ekler": [],
+        "kontrol": "2026-12-28"
       },
-      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4.htm",
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-1.pdf",
       "kaynaklar": [
         {
-          "ad": "Resmî Gazete (28 Aralık 2026)",
-          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4.htm"
+          "ad": "Resmî ilan metni",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-1.pdf"
         },
         {
-          "ad": "Başvuru — SBB",
-          "url": "https://www.sbb.gov.tr"
+          "ad": "Başkanlık ilanı",
+          "url": "https://www.sbb.gov.tr/wp-content/uploads/2026/12/2026-SBB-UZMAN-YARDIMCISI-SINAV-ILANI.pdf"
         }
       ]
     },
@@ -1201,8 +1613,8 @@
         "Koruma ve güvenlik görevlisi (Üniversite Hastanesi, erkek): 2"
       ],
       "basvuru": {
-        "baslangic": "2026-12-23T00:00:00+03:00",
-        "bitis": "2027-01-06T23:59:00+03:00",
+        "baslangic": "2026-12-23T09:00:00+03:00",
+        "bitis": "2027-01-06T13:00:00+03:00",
         "yontem": "e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu üzerinden.",
         "adres": "kariyerkapisi.gov.tr",
         "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
@@ -1210,11 +1622,11 @@
       "secim": "Sınav yok; 2026 KPSS P93 puan sıralamasına göre yerleştirme.",
       "takvim": [
         {
-          "tarih": "2026-12-23T00:00:00+03:00",
+          "tarih": "2026-12-23T09:00:00+03:00",
           "olay": "Başvuru başladı"
         },
         {
-          "tarih": "2027-01-06T23:59:00+03:00",
+          "tarih": "2027-01-06T13:00:00+03:00",
           "olay": "Son başvuru"
         }
       ],
@@ -1233,7 +1645,7 @@
         },
         {
           "e": "Son başvuru",
-          "d": "6 Ocak 2027"
+          "d": "6 Ocak 2027 · 13.00"
         }
       ],
       "belgeler": [
@@ -1247,15 +1659,23 @@
       "eklenme": "2026-12-23",
       "resmi": {
         "baslik": "Balıkesir Üniversitesi Sözleşmeli Koruma ve Güvenlik Görevlisi Alım İlanı",
-        "yayin": "Kariyer Kapısı",
+        "yayin": "Kurum ilanı",
         "tarih": "2026-12-23",
-        "metinUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "metinUrl": "https://baunwebapi.balikesir.edu.tr/uploads/1798005302824.pdf",
         "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
         "ekler": [],
-        "kontrol": "2026-12-23"
+        "kontrol": "2026-12-28"
       },
-      "resmiLink": "https://kariyerkapisi.gov.tr/isealim",
+      "resmiLink": "https://baunwebapi.balikesir.edu.tr/uploads/1798005302824.pdf",
       "kaynaklar": [
+        {
+          "ad": "Resmî ilan metni",
+          "url": "https://baunwebapi.balikesir.edu.tr/uploads/1798005302824.pdf"
+        },
+        {
+          "ad": "Üniversite duyurusu",
+          "url": "https://personel.balikesir.edu.tr/duyurular/balikesir-universitesi-rektorlugu-sozlesmeli-personel-alimi-ilani-202612230859"
+        },
         {
           "ad": "Kariyer Kapısı",
           "url": "https://kariyerkapisi.gov.tr/isealim"

@@ -6,6 +6,7 @@ let d;
 try { d = JSON.parse(readFileSync(yol, 'utf8')); } catch (e) { console.error('HATA: ' + yol + ' geçerli JSON değil: ' + e.message); process.exit(1); }
 const hatalar = [], uyarilar = [];
 const simdi = Date.now(), GUN = 864e5;
+const gunNo = ms => Math.floor((ms + 3 * 3600e3) / GUN);
 const ZORUNLU = ['id', 'kurum', 'baslik', 'tur', 'ogrenim', 'iller', 'basvuru', 'resmi', 'eklenme'];
 const OGRENIM = new Set(['ortaogretim', 'onlisans', 'lisans', 'yukseklisans', 'doktora']);
 if (!Array.isArray(d.ilanlar)) { console.error('HATA: ilanlar dizisi yok'); process.exit(1); }
@@ -19,7 +20,7 @@ for (const il of d.ilanlar) {
   for (const o of il.ogrenim || []) if (!OGRENIM.has(o)) hatalar.push(id + ': bilinmeyen öğrenim düzeyi ' + o);
   const b = il.basvuru || {};
   if (b.baslangic && b.bitis && new Date(b.bitis) < new Date(b.baslangic)) hatalar.push(id + ': başvuru bitişi başlangıçtan önce');
-  if (b.bitis && simdi - new Date(b.bitis) > 10 * GUN && !il.surecDevam) hatalar.push(id + ': başvurusu 10 günden önce bitti; silinmeli ya da "surecDevam": true işaretlenmeli');
+  if (b.bitis && gunNo(simdi) - gunNo(Date.parse(b.bitis)) > 10 && !il.surecDevam) hatalar.push(id + ': başvurusu 10 günden önce bitti; silinmeli ya da "surecDevam": true işaretlenmeli');
   for (const k of (il.yas && il.yas.kurallar) || []) {
     if (/pozisyon|kadro|unvan/i.test(k.metin || '') && !k.kapsam && k.ogrenim !== '*') uyarilar.push(id + ': yaş kuralı belirli pozisyonlar için ama "kapsam" alanı yok (tüm adaylara uygulanır)');
     const m = /(\d{2}) yaş/.exec(k.metin || (il.yas.aciklama || ''));

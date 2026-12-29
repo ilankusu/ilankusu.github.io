@@ -28,6 +28,9 @@ jobs:
       - name: Python bağımlılıklarını yükle
         run: pip install -r scraper/requirements.txt
 
+      - name: Tarama regresyon testleri (ağ ve bildirim yok)
+        run: python tests/test_tarama.py
+
       - name: Resmî kaynakları tara, AI ile ayrıştır ve Supabase'e yaz
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

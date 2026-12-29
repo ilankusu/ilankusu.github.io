@@ -4928,11 +4928,12 @@ function robotCiz(){
         sonraki = new Date(canliSon.getTime() + 30 * 60e3);
       }
     }
+    const taramaEksik = window.__SON_TARAMA && window.__SON_TARAMA.durum !== 'tamam';
     const kb = $('#kontrol-bilgi');
     const cevrimdisi = navigator.onLine === false;
     kb.classList.remove('yukleniyor');
     kb.classList.toggle('kapali', cevrimdisi);
-    kb.innerHTML = (cevrimdisi ? '<span class="cevrimdisi">Çevrimdışı</span>' : '') + '<span class="nabiz" aria-hidden="true"></span><span><span class="k-etiket">Son kontrol </span>' + (son ? esc(gunAyKisa(son) + ' ' + saat(son)) : '–') + '</span>' + (sonraki && sonraki > simdi() ? '<span class="sonraki">Sonraki ' + esc((gunNo(sonraki) === gunNo(simdi()) ? '' : gunAyKisa(sonraki) + ' ') + saat(sonraki)) + '</span>' : '');
+    kb.innerHTML = (cevrimdisi ? '<span class="cevrimdisi">Çevrimdışı</span>' : '') + '<span class="nabiz" aria-hidden="true"></span><span><span class="k-etiket">' + (taramaEksik ? 'Eksik tarama ' : 'Son kontrol ') + '</span>' + (son ? esc(gunAyKisa(son) + ' ' + saat(son)) : '–') + '</span>' + (!taramaEksik && sonraki && sonraki > simdi() ? '<span class="sonraki">Sonraki ' + esc((gunNo(sonraki) === gunNo(simdi()) ? '' : gunAyKisa(sonraki) + ' ') + saat(sonraki)) + '</span>' : '');
     if (MASAUSTU && S.sonYukleme) kb.insertAdjacentHTML('beforeend', '<span class="k-yenilendi">· yenilendi ' + esc(saat(new Date(S.sonYukleme))) + '</span>');
     kb.title = (cevrimdisi ? 'Çevrimdışısın; son kaydedilen ilanlar gösteriliyor. ' : '') + 'Son kontrol ' + (son ? gunAyKisa(son) + ' ' + saat(son) : '–') + '. Yenilemek için dokun.';
     if (window.ILANKUSU_YEREL) {
@@ -5003,10 +5004,19 @@ function robotCiz(){
           const mevcutId = new Set(S.ilanlar.map(i => i.id));
           const mevcutLink = new Set(S.ilanlar.map(i => i.resmiLink || (i.resmi && i.resmi.metinUrl)).filter(Boolean));
           let yeniSayi = 0;
+          S.digerCanli = [];
           for (const row of rows || []) {
             const temizId = String(row.benzersiz_anahtar || '').replace(/^ik:/, '').replace(/[^a-zA-Z0-9_-]/g, '-');
             if (!temizId || mevcutId.has(temizId) || (row.ilan_linki && mevcutLink.has(row.ilan_linki))) continue;
             const hv = row.ham_veri || {};
+            if (['isci','kit'].includes(hv.ilan_turu)) {
+              S.digerCanli.push({id: temizId, kategori: hv.ilan_turu, kurum: row.kurum_adi || 'Kamu kurumu',
+                baslik: row.kadro_unvani || 'Personel alımı', kadroSayisi: row.kadro_sayisi,
+                iller: row.iller || ['*'], secim: (row.kpss_turu || []).length ? 'KPSS şartı var; ilandan kontrol et' : 'Şartlar resmî ilanda',
+                baslangic: hv.basvuru_baslangic_tarihi || null, bitis: hv.son_basvuru_saati_belirsiz ? (row.son_basvuru_tarihi || '').slice(0,10) : row.son_basvuru_tarihi,
+                bitisNot: hv.son_basvuru_saati_belirsiz ? 'Saat belirtilmemiş' : '', aciklama: row.ozet || '', kaynakUrl: row.ilan_linki, eklenme: (row.olusturulma_tarihi || '').slice(0,10)});
+              continue;
+            }
             if (hv.id && hv.kurum && hv.baslik && hv.basvuru) {
               if (!mevcutId.has(hv.id)) { S.ilanlar.unshift(hv); mevcutId.add(hv.id); yeniSayi++; }
               continue;
@@ -5032,7 +5042,7 @@ function robotCiz(){
               bolumAciklama: 'Ayrıntılı şartlar resmî ilan metninde yer alır.',
               sartlar: Array.isArray(row.ehliyet_sarti) && row.ehliyet_sarti.length ? ['Ehliyet: ' + row.ehliyet_sarti.join(', ')] : ['Başvuru şartları için resmî ilan metnini kontrol edin.'],
               dagilim: [],
-              basvuru: { baslangic: (row.olusturulma_tarihi || new Date().toISOString()), bitis: bit, yontem: 'Resmî ilan metnindeki kanal üzerinden başvurulur.', adres: row.ilan_linki, adresUrl: row.ilan_linki },
+              basvuru: { baslangic: hv.basvuru_baslangic_tarihi || null, bitis: bit, saatBelirsiz: !!hv.son_basvuru_saati_belirsiz, yontem: 'Resmî ilan metnindeki kanal üzerinden başvurulur.', adres: row.ilan_linki, adresUrl: row.ilan_linki },
               secim: row.ozet || 'Ayrıntılar resmî ilan metninde.',
               takvim: bit ? [{ tarih: bit, olay: 'Son başvuru' }] : [],
               kisa: [{ e: 'KPSS', d: kpssVar ? (row.kpss_turu.join('/') + (row.taban_puan ? ' ≥ ' + row.taban_puan : '')) : 'Yok / ilanda' }, { e: 'Son başvuru', d: bit ? bit.slice(0, 10) : 'İlanda' }],
@@ -5126,10 +5136,10 @@ function robotCiz(){
           '<h3>' + (x.kadroSayisi ? esc(x.kadroSayisi) + ' · ' : '') + esc(x.baslik) + '</h3>' +
           '<div class="dk-bilgi">' + (x.iller || []).map(i => '<span>📍 ' + esc(i) + '</span>').join('') + (x.ogrenimMetin ? '<span>' + esc(x.ogrenimMetin) + '</span>' : '') + (x.secim ? '<span>' + esc(x.secim) + '</span>' : '') + '</div>' +
           (x.aciklama ? '<p>' + esc(x.aciklama) + '</p>' : '') +
-          '<div class="dk-alt"><span>' + (x.bitis ? '<b class="' + (kalan <= 3 ? 'acil' : '') + '">' + esc(kalanMetin) + '</b> · Son başvuru ' + esc(dTarih(x.bitis)) : 'Tarih ilanda') + '</span>' +
+          '<div class="dk-alt"><span>' + (x.bitis ? '<b class="' + (kalan <= 3 ? 'acil' : '') + '">' + esc(kalanMetin) + '</b> · Son başvuru ' + esc(dTarih(x.bitis)) + (x.bitisNot ? ' · ' + esc(x.bitisNot) : '') : 'Tarih ilanda') + '</span>' +
           '<button type="button" class="btn" data-as-diger="'+esc(x.id)+'">Başvuru takibi</button><a class="dk-git" href="' + esc(x.kaynakUrl) + '" target="_blank" rel="noopener">İlana git</a></div></article>';
       }).join('');
-      $('#diger-liste').querySelectorAll('[data-as-diger]').forEach(b=>b.onclick=()=>{const il=D.liste.find(x=>x.id===b.dataset.asDiger);if(!il)return;asistanSakla(il);if(!basvuruAsamaOku()[il.id])asistanDurum(il.id,'basvurabilecegim');location.hash='asistan';});
+      $('#diger-liste').querySelectorAll('[data-as-diger]').forEach(b=>b.onclick=()=>{const il=[...(D.liste||[]),...(S.digerCanli||[])].find(x=>x.id===b.dataset.asDiger);if(!il)return;asistanSakla(il);if(!basvuruAsamaOku()[il.id])asistanDurum(il.id,'basvurabilecegim');location.hash='asistan';});
     }
     let sonIsciDakika='';
     function isciZamani(){
@@ -5161,8 +5171,10 @@ function robotCiz(){
     const digerAcik=()=>!$('#diger-panel').hidden;
     function eslesenIsler(q){
       const kelimeler=katla(q.trim()).split(/\s+/);
-      return (D.liste||[]).filter(x=>{
-        if(x.bitis && tarih(x.bitis)<=simdi())return false;
+      const yerel=D.liste||[], idler=new Set(yerel.map(x=>x.id)), linkler=new Set(yerel.map(x=>x.kaynakUrl));
+      const canli=(S.digerCanli||[]).filter(x=>!idler.has(x.id)&&!linkler.has(x.kaynakUrl));
+      return yerel.concat(canli).filter(x=>{
+        if(x.bitis && (/^\d{4}-\d{2}-\d{2}$/.test(x.bitis) ? gunNo(tarih(x.bitis)) < gunNo(simdi()) : tarih(x.bitis)<=simdi()))return false;
         const metin=katla([x.kurum,x.baslik,(x.iller||[]).join(' '),x.ogrenimMetin,x.aciklama,x.secim,DK_AD[x.kategori]].join(' '));
         return kelimeler.every(w=>metin.includes(w));
       }).sort((a,b)=>Date.parse(a.bitis)-Date.parse(b.bitis));
@@ -5484,16 +5496,17 @@ function robotCiz(){
         if (kb && d.son_kontrol && navigator.onLine !== false) {
           var kt = kisaTarih(d.son_kontrol);
           var sonTarih = new Date(d.son_kontrol);
+          var eksik = d.durum !== 'tamam';
           var sonrakiStr = '';
           if (!isNaN(sonTarih.getTime())) {
             var sn = new Date(sonTarih.getTime() + 30 * 60e3);
             var snSaat = String(sn.getHours()).padStart(2, '0') + ':' + String(sn.getMinutes()).padStart(2, '0');
-            sonrakiStr = '<span class="sonraki">Sonraki ' + snSaat + '</span>';
+            if (!eksik && sn > new Date()) sonrakiStr = '<span class="sonraki">Plan: 30 dk</span>';
           }
           if (kt) {
             kb.classList.remove('yukleniyor', 'kapali');
-            kb.innerHTML = '<span class="nabiz" aria-hidden="true"></span><span><span class="k-etiket">Son kontrol </span>' + kt + '</span>' + sonrakiStr;
-            kb.title = 'Son otomatik kontrol: ' + d.son_kontrol_metin + ' (TSİ). Yenilemek için dokun.';
+            kb.innerHTML = '<span class="nabiz" aria-hidden="true"></span><span><span class="k-etiket">' + (eksik ? 'Eksik tarama ' : 'Son kontrol ') + '</span>' + kt + '</span>' + sonrakiStr;
+            kb.title = (eksik ? 'Bazı kaynaklar doğrulanamadı; son bilinen ilanlar gösteriliyor. ' : '') + 'Son otomatik kontrol: ' + d.son_kontrol_metin + ' (TSİ). Yenilemek için dokun.';
           }
         }
       })

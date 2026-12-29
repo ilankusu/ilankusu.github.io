@@ -1,6 +1,22 @@
 // Yeni eklenen ilanlar için OneSignal üzerinden telefon bildirimi gönderir.
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+// İkinci güvenlik katmanı: bakım push'unda workflow koşulu yanlışlıkla
+// atlanırsa bile üretim bildirimine erişilmez.
+if (process.env.GITHUB_EVENT_NAME === 'push') {
+  try {
+    const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+    const message = event.head_commit?.message;
+    if (typeof message !== 'string') throw new Error('head commit yok');
+    if (message.toLowerCase().includes('[no-notify]')) {
+      console.log('Bakım push: bildirim atlandı.');
+      process.exit(0);
+    }
+  } catch (e) {
+    console.error('Push bilgisi doğrulanamadı; bildirim atlandı.');
+    process.exit(1);
+  }
+}
 const APP_ID = '3585a908-ea11-4c29-809e-ee6643dfc968';
 const KEY = process.env.ONESIGNAL_API_KEY;
 // Alan adı değişirse depo ayarlarında SITE_URL değişkeni (Settings → Variables) tanımlanır.
@@ -56,7 +72,7 @@ if (process.env.TEST === 'evet') {
   process.exit();
 }
 
-const oku = s => { try { return JSON.parse(s).ilanlar || []; } catch (e) { return []; } };
+const oku = s => { const d = JSON.parse(s.replace(/^\uFEFF/, '')); if (!Array.isArray(d.ilanlar)) throw new Error('ilanlar dizisi yok'); return d.ilanlar; };
 const simdi = oku(readFileSync('data/ilanlar.json', 'utf8'));
 let once = [];
 // Tek push'ta birden çok commit gelebilir: push'tan önceki duruma (BEFORE) göre karşılaştır, yoksa bir önceki commit'e.
