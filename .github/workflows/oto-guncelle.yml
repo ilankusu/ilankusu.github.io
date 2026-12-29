@@ -22,6 +22,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -31,6 +34,8 @@ jobs:
         run: |
           for f in data/canli.json data/duyurular.json data/sonuclar.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
-          git -c user.name="İlankuşu otomatik" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Otomatik güncelleme: resmî kaynaklar ve doğrulanmış süreç duyuruları"
-          git pull --rebase --autostash || true
-          git push
+          git config user.name "İlankuşu otomatik"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Otomatik güncelleme: resmî kaynaklar ve doğrulanmış süreç duyuruları"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
