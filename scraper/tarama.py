@@ -304,7 +304,7 @@ def iskur_tara(client: httpx.Client) -> list[dict[str, Any]]:
 KURUM_KAYNAKLARI = {
     'turkseker': 'https://www.turkseker.gov.tr/?MenuID=52&ModulID=9',
     'saglik_yhgm': 'https://yhgm.saglik.gov.tr/',
-    'osym_duyuru': 'https://www.osym.gov.tr/',
+    'osym_duyuru': 'https://www.osym.gov.tr/Home/KarsilamaSonrasiIndex',
     'tarim_orman': 'https://www.tarimorman.gov.tr/',
 }
 
@@ -317,6 +317,21 @@ def kurum_tara(client: httpx.Client, ad: str, url: str) -> list[dict[str, Any]]:
         soup = BeautifulSoup(response.content, 'html.parser')
         for a in soup.find_all('a', href=True):
             title = ' '.join(a.get_text(' ', strip=True).split())
+            if ad == 'turkseker':
+                block = a.find_parent('div', class_='row')
+                if not block:
+                    continue
+                label = block.select_one('.col-md-6')
+                date = block.select_one('.col-md-2')
+                if not label or not date:
+                    continue
+                try:
+                    published = datetime.strptime(date.get_text(strip=True), '%d.%m.%Y').replace(tzinfo=ISTANBUL_TZ)
+                except ValueError:
+                    continue
+                if datetime.now(ISTANBUL_TZ) - published > timedelta(days=45):
+                    continue
+                title = label.get_text(' ', strip=True)
             if not (PERSONEL_ANAHTAR.search(title) or re.search(r'(işçi\s+istihdam|tercih\s+alınması|personel\s+temin)',title,re.I)) or HARIC_ANAHTAR.search(title):
                 continue
             if re.search(r'(sonu[cç]|sonuc|kura\s+(sonu[cç]|çekimi)|evrak\s+teslim|belge\s+teslim|yedek\s+aday)', title, re.I) and not re.search(r'(ba[şs]vuru.*ba[şs]la|ba[şs]vuru.*al[ıi]n)',title,re.I):
