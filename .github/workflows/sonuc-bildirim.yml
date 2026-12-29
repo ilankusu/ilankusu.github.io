@@ -1,5 +1,7 @@
 name: Takip edilen ilan sonucu bildirimi
 on:
+  schedule:
+    - cron: '45 4,10,16 * * *'
   push:
     branches: [main]
     paths: ['data/sonuclar.json']
