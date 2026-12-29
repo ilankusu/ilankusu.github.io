@@ -27,7 +27,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ai_parser import YapilandirilmisIlan, ilani_ayristir
-from iskur import scan as iskur_acik_scan
+from iskur import scan as iskur_acik_scan, verified_education as iskur_verified_education
 
 ISTANBUL_TZ = timezone(timedelta(hours=3))
 UA = "Mozilla/5.0 (compatible; IlanKusuBot/1.0; +https://ilankusu.com)"
@@ -523,6 +523,7 @@ def calistir() -> None:
     KAYNAK_DURUMLARI.clear()
     sb = supabase_istemci()
     gorulen = gorulenleri_yukle() | mevcut_anahtarlar_db(sb) | yerel_ilan_linkleri()
+    iskur_baseline = 'iskur:baseline-v1' in gorulen
     bekleyen = bekleyen_bildirimleri_yukle()
     isleme_hata = 0 if sb else 1
     if not sb:
@@ -533,6 +534,9 @@ def calistir() -> None:
 
     with httpx.Client(follow_redirects=True, headers=HEADERS) as client:
         tum_adaylar = kaynaklari_tara()
+        # Structured İŞKUR rows do not need AI; persist all of them before any
+        # slow model calls consume the fixed run budget.
+        tum_adaylar.sort(key=lambda a: not bool(a.get('iskur_liste')))
         taranan_aday = len(tum_adaylar)
         print(f"[TARAMA] Toplam {taranan_aday} aday ilan bulundu.")
 
@@ -550,6 +554,8 @@ def calistir() -> None:
             ham_metin = ""
             pdf_bytes = None
             if liste_verisi:
+                if iskur_baseline:
+                    liste_verisi['egitim_sartlari'] = iskur_verified_education(client, link)
                 ham_metin = liste_verisi['ozet']
             elif aday["kaynak"] == "kariyer_kapisi":
                 ham_metin = kariyer_kapisi_detay(client, aday["guid"])
@@ -655,11 +661,15 @@ def calistir() -> None:
                 gorulen.update((anahtar, link))
                 # Public listing confirms title/date/count, not full eligibility. Do not
                 # send 79 catch-up alerts or claim an unknown profile is eligible.
-                if not liste_verisi and not kaydedilen.get("bildirim_gonderildi"):
+                if (not liste_verisi or (iskur_baseline and parsed.egitim_sartlari)) and not kaydedilen.get("bildirim_gonderildi"):
                     bekleyen[str(kaydedilen["id"])] = {k: kaydedilen.get(k) for k in ("id", "kurum_adi", "kadro_unvani", "egitim_sartlari", "iller", "son_basvuru_tarihi")}
                     bekleyen_bildirimleri_kaydet(bekleyen)
             yeni_eklenen += 1
             print(f"[EKLENDİ] {parsed.kurum_adi} — {parsed.kadro_unvani}")
+
+    # Only enable future worker notifications after one complete list has been saved.
+    if KAYNAK_DURUMLARI.get('iskur',{}).get('durum') == 'tamam' and all(a['benzersiz_anahtar'] in gorulen or a['ilan_linki'] in gorulen for a in tum_adaylar if a.get('iskur_liste')):
+        gorulen.add('iskur:baseline-v1')
 
     # Yalnız bu tarayıcının yeni kaydettiği ilanlar; geçmiş ilanlara toplu bildirim yok.
     for bid, ilan in list(bekleyen.items()):
