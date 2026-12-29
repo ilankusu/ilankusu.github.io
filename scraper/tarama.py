@@ -26,7 +26,7 @@ from urllib.parse import urljoin, urlparse, urldefrag, parse_qs
 import httpx
 from bs4 import BeautifulSoup
 
-from ai_parser import YapilandirilmisIlan, ilani_ayristir
+from ai_parser import YapilandirilmisIlan, ilani_ayristir_sureli as ilani_ayristir
 from iskur import scan as iskur_acik_scan, verified_education as iskur_verified_education
 
 ISTANBUL_TZ = timezone(timedelta(hours=3))
@@ -108,13 +108,17 @@ def supabase_istemci():
 def mevcut_anahtarlar_db(sb) -> set[str]:
     if not sb:
         return set()
-    res = sb.table("ilanlar").select("benzersiz_anahtar,ilan_linki").execute()
     sonuc: set[str] = set()
-    for row in res.data or []:
-        if row.get("benzersiz_anahtar"):
-            sonuc.add(row["benzersiz_anahtar"])
-        if row.get("ilan_linki"):
-            sonuc.add(row["ilan_linki"])
+    for offset in range(0, 100_000, 500):
+        res = sb.table("ilanlar").select("benzersiz_anahtar,ilan_linki").order("id").range(offset, offset + 499).execute()
+        rows = res.data or []
+        for row in rows:
+            if row.get("benzersiz_anahtar"):
+                sonuc.add(row["benzersiz_anahtar"])
+            if row.get("ilan_linki"):
+                sonuc.add(row["ilan_linki"])
+        if len(rows) < 500:
+            break
     return sonuc
 
 
@@ -665,18 +669,26 @@ def calistir() -> None:
                     bekleyen[str(kaydedilen["id"])] = {k: kaydedilen.get(k) for k in ("id", "kurum_adi", "kadro_unvani", "egitim_sartlari", "iller", "son_basvuru_tarihi")}
                     bekleyen_bildirimleri_kaydet(bekleyen)
             yeni_eklenen += 1
+            gorulenleri_kaydet(gorulen)
             print(f"[EKLENDİ] {parsed.kurum_adi} — {parsed.kadro_unvani}")
 
     # Only enable future worker notifications after one complete list has been saved.
     if KAYNAK_DURUMLARI.get('iskur',{}).get('durum') == 'tamam' and all(a['benzersiz_anahtar'] in gorulen or a['ilan_linki'] in gorulen for a in tum_adaylar if a.get('iskur_liste')):
         gorulen.add('iskur:baseline-v1')
+    gorulenleri_kaydet(gorulen)
 
     # Yalnız bu tarayıcının yeni kaydettiği ilanlar; geçmiş ilanlara toplu bildirim yok.
+    bildirim_deadline = time.monotonic() + 90
     for bid, ilan in list(bekleyen.items()):
+        if time.monotonic() >= bildirim_deadline:
+            isleme_hata += 1
+            print('[BİLDİRİM] Kalan bildirimler sonraki çalışmada denenecek.')
+            break
         try:
             bit = datetime.fromisoformat(ilan["son_basvuru_tarihi"])
             if bit <= datetime.now(ISTANBUL_TZ) or uyumlu_kullanicilara_bildir(sb, ilan):
                 bekleyen.pop(bid, None)
+                bekleyen_bildirimleri_kaydet(bekleyen)
             else:
                 isleme_hata += 1
         except (TypeError, ValueError):
