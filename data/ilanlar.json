@@ -76,6 +76,196 @@
   },
   "ilanlar": [
     {
+      "id": "saglik-bakanligi-kpss-2026-3-29061",
+      "kurum": "Sağlık Bakanlığı",
+      "kurumKisa": "Sağlık Bakanlığı",
+      "kurumTuru": "Bakanlık",
+      "ikon": "building",
+      "baslik": "KPSS-2026/3 sözleşmeli sağlık ve diğer personel alımı",
+      "kadroSayisi": 29061,
+      "posterAlt": "sözleşmeli personel",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B ve 663 sayılı KHK 45/A sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P94",
+          "P93",
+          "P3"
+        ],
+        "yil": "2026 KPSS",
+        "aciklama": "Ortaöğretim P94, ön lisans P93, lisans P3. Genel bir asgari puan ilan edilmemiştir; yerleştirme puan ve tercih sırasına göre yapılır."
+      },
+      "yas": {
+        "aciklama": "Genel ve pozisyona özel koşulları kılavuzdan kontrol edin.",
+        "kurallar": [],
+        "metinde": true
+      },
+      "bolumTags": null,
+      "bolumAciklama": "Mezuniyet alanı ve nitelik kodları pozisyona göre değişir. Sınava girilen öğrenim düzeyi ve tercih edilen pozisyonun kodları uyumlu olmalıdır. Bu genel ilan tek başına uygunluk garantisi vermez.",
+      "sartlar": [
+        "2026 KPSS'nin başvurulan öğrenim düzeyine ait puanına sahip olmak.",
+        "Tercih gönderildiği tarihte ilgili öğrenim programından mezun olmak; seçilen pozisyonun nitelik kodlarını karşılamak.",
+        "657 sayılı Kanun'un 48. maddesindeki genel şartları ve kılavuzdaki özel koşulları sağlamak.",
+        "En fazla 30 tercih yapılabilir; tercihler yalnız ÖSYM AİS üzerinden bildirilir.",
+        "Yerleştirme ücreti 170 TL. Bankada 8 Ocak 2027 mesai sonuna, ÖSYM'nin ödeme sayfasında 8 Ocak 2027 saat 23.59'a kadar yatırılmalıdır. Kılavuzdaki muafiyetler geçerlidir.",
+        "Halen sözleşmeli çalışanlar veya sözleşmesi sona ermiş adaylar, kılavuzdaki atanma engellerini ve istisnaları ayrıca kontrol etmelidir."
+      ],
+      "dagilim": [
+        "Hemşire: 12.966",
+        "Ebe: 3.246",
+        "Sağlık lisansiyeri: 1.221",
+        "Sağlık teknikeri / teknisyeni: 9.678",
+        "Diğer hizmet sınıfları: 1.950"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-30T11:00:00+03:00",
+        "bitis": "2027-01-07T23:59:00+03:00",
+        "yontem": "ÖSYM AİS'te KPSS-2026/3 tercih işlemleri üzerinden bireysel elektronik başvuru. Tercih sonrası ücret ve kayıt kontrolünü tamamlayın.",
+        "adres": "ais.osym.gov.tr",
+        "adresUrl": "https://ais.osym.gov.tr"
+      },
+      "secim": "ÖSYM tarafından KPSS puanı ve tercih sırası esas alınarak merkezi yerleştirme yapılır. Sonuç tarihi henüz duyurulmamıştır.",
+      "takvim": [
+        {
+          "tarih": "2026-12-30T11:00:00+03:00",
+          "olay": "Tercihler başlıyor"
+        },
+        {
+          "tarih": "2027-01-07T23:59:00+03:00",
+          "olay": "Son tercih"
+        },
+        {
+          "tarih": "2027-01-08T23:59:00+03:00",
+          "olay": "ÖSYM çevrimiçi yerleştirme ücreti son ödeme zamanı (banka: mesai sonu)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Ortaöğretim, ön lisans, lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P94 / P93 / P3"
+        },
+        {
+          "e": "Tercih",
+          "d": "En fazla 30"
+        },
+        {
+          "e": "Ücret",
+          "d": "170 TL (muafiyetler kılavuzda)"
+        },
+        {
+          "e": "Başvuru",
+          "d": "30 Aralık 11.00 – 7 Ocak 23.59"
+        }
+      ],
+      "iller": [
+        "*"
+      ],
+      "yerNot": "İl, hastane, birim, unvan, kontenjan ve nitelik kodları ÖSYM'nin üç ayrı öğrenim tablosunda listelenmiştir.",
+      "eklenme": "2026-12-29",
+      "resmi": {
+        "baslik": "KPSS-2026/3 — Sağlık Bakanlığı sözleşmeli personel tercih duyurusu",
+        "yayin": "ÖSYM",
+        "tarih": "2026-12-29",
+        "metinUrl": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
+        "basvuruUrl": "https://ais.osym.gov.tr",
+        "ekler": [
+          {
+            "ad": "ÖSYM — Tercih kılavuzu ve bütün tablolar",
+            "url": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+          },
+          {
+            "ad": "Genel bilgiler ve başvuru şartları (PDF)",
+            "url": "https://dokuman.osym.gov.tr/web/2026/12/genel-bilgiler-6aqtc2-29124432.pdf"
+          },
+          {
+            "ad": "Tablo 1 — Ortaöğretim kadroları (PDF)",
+            "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-1-orj7s2-29124503.pdf"
+          },
+          {
+            "ad": "Tablo 2 — Ön lisans kadroları (PDF)",
+            "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-2-ah4b3v-29124632.pdf"
+          },
+          {
+            "ad": "Tablo 3 — Lisans kadroları (PDF)",
+            "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-3-9q439x-29124654.pdf"
+          },
+          {
+            "ad": "Nitelik kodları ve özel koşullar (PDF)",
+            "url": "https://dokuman.osym.gov.tr/web/2026/12/nitelikler-aha8fi-29124722.pdf"
+          },
+          {
+            "ad": "Sağlık Bakanlığı — 38.000 personel planı ve dağılımı",
+            "url": "https://yhgm.saglik.gov.tr/TR-129242/38000-personel-istihdamina-iliskin-duyuru.html"
+          }
+        ],
+        "kontrol": "2026-12-29",
+        "ilanNo": "KPSS-2026/3"
+      },
+      "resmiLink": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
+      "kaynaklar": [
+        {
+          "ad": "ÖSYM — Tercih duyurusu (29 Aralık)",
+          "url": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi"
+        },
+        {
+          "ad": "ÖSYM — Tercih kılavuzu ve bütün tablolar",
+          "url": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+        },
+        {
+          "ad": "Genel bilgiler ve başvuru şartları (PDF)",
+          "url": "https://dokuman.osym.gov.tr/web/2026/12/genel-bilgiler-6aqtc2-29124432.pdf"
+        },
+        {
+          "ad": "Tablo 1 — Ortaöğretim kadroları (PDF)",
+          "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-1-orj7s2-29124503.pdf"
+        },
+        {
+          "ad": "Tablo 2 — Ön lisans kadroları (PDF)",
+          "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-2-ah4b3v-29124632.pdf"
+        },
+        {
+          "ad": "Tablo 3 — Lisans kadroları (PDF)",
+          "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-3-9q439x-29124654.pdf"
+        },
+        {
+          "ad": "Nitelik kodları ve özel koşullar (PDF)",
+          "url": "https://dokuman.osym.gov.tr/web/2026/12/nitelikler-aha8fi-29124722.pdf"
+        },
+        {
+          "ad": "Sağlık Bakanlığı — 38.000 personel planı ve dağılımı",
+          "url": "https://yhgm.saglik.gov.tr/TR-129242/38000-personel-istihdamina-iliskin-duyuru.html"
+        },
+        {
+          "ad": "Tercih işlemleri — ÖSYM AİS",
+          "url": "https://ais.osym.gov.tr"
+        },
+        {
+          "ad": "Yerleştirme ücreti — ÖSYM ödemeler",
+          "url": "https://sanalpos.osym.gov.tr"
+        }
+      ],
+      "duyurular": [
+        {
+          "id": "kpss-2026-3-kilavuz",
+          "tarih": "2026-12-29",
+          "tur": "diger",
+          "baslik": "KPSS-2026/3 Sağlık Bakanlığı tercih kılavuzu yayımlandı",
+          "url": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
+          "detay": "29.061 sözleşmeli pozisyon için tercihler 30 Aralık saat 11.00'de başlayacak."
+        }
+      ]
+    },
+    {
       "id": "usak-uni-sozlesmeli-15",
       "kurum": "Uşak Üniversitesi",
       "kurumKisa": "Uşak Üni.",
