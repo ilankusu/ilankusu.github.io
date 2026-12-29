@@ -40,7 +40,7 @@ try {
   const h = await sayfa('https://www.osym.gov.tr/Home/KarsilamaSonrasiIndex');
   for (const m of h.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
     const t = metin(m[2]);
-    if (t.length > 20 && /KPSS|EKPSS|tercih kılavuz|yerleştirme sonuç|branş bazında|KPSS-?\s?\d{4}\/\d/i.test(t) && !/kullanıcı kılavuzu|sınav merkez/i.test(t))
+    if (t.length > 20 && /\bE?KPSS\b/i.test(t) && !/kullanıcı kılavuzu|sınav merkez/i.test(t))
       ekle('ÖSYM', t, new URL(m[1], 'https://www.osym.gov.tr/').href);
   }
   if (!ogeler.some(o => o.kaynak === 'ÖSYM')) throw new Error('Duyuru bağlantısı doğrulanamadı; önceki kayıtlar korunuyor');
@@ -95,5 +95,39 @@ if (!(eski.ogeler || []).length) for (const o of ogeler) o.ilk = '2000-01-01T00:
 const imza = l => JSON.stringify((l || []).map(o => o.url + '|' + o.baslik).sort());
 const degisti = imza(ogeler) !== imza(eski.ogeler);
 if (degisti || !eski.zaman) await yaz('data/duyurular.json', { zaman: simdi, ogeler });
+
+// ÖSYM'nin resmî sonuç duyurularını yalnız tam dönem kodu taşıyan tek kayıtla eşleştir.
+// Sadece doğrulanmış yayımlanma günü ve resmî detay bağlantısı varsa süreç kaydı üret.
+const aylar=['ocak','şubat','mart','nisan','mayıs','haziran','temmuz','ağustos','eylül','ekim','kasım','aralık'];
+const donem = t => {const m=String(t||'').match(/\b(E?KPSS)[\s-]*(20\d{2})\/(\d{1,2})\b/i);return m?m[1].toUpperCase()+'-'+m[2]+'-'+Number(m[3]):null;};
+function duyuruGunu(h){
+  const t=metin(h).toLocaleLowerCase('tr-TR');
+  const m=t.match(/\bduyuru\s*[\s(:–-]*(\d{1,2})\s+(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)\s+(20\d{2})\b/);
+  if(!m)return null;
+  const d=m[3]+'-'+String(aylar.indexOf(m[2])+1).padStart(2,'0')+'-'+m[1].padStart(2,'0')+'T00:00:00+03:00';
+  const age=Date.now()-Date.parse(d);
+  return Number.isFinite(age)&&age>=0&&age<=3*86400000?d:null;
+}
+try{
+  const oncekiSonuclar=await oku('data/sonuclar.json',{ogeler:[]});
+  const ilanVerisi=await oku('data/ilanlar.json',{ilanlar:[]});
+  const sonuclar=Array.isArray(oncekiSonuclar.ogeler)?oncekiSonuclar.ogeler.slice():[];
+  let yeni=0;
+  for(const o of ogeler.filter(o=>o.kaynak==='ÖSYM')){
+    const kod=donem(o.baslik), t=o.baslik.toLocaleLowerCase('tr-TR');
+    if(!kod||!t.includes('yerleştirme sonuçları açıklandı')||sonuclar.some(x=>donem(x.baslik)===kod&&x.tur==='sonuc'))continue;
+    const u=new URL(o.url);if(u.protocol!=='https:'||!['osym.gov.tr','www.osym.gov.tr'].includes(u.hostname))continue;
+    const aday=(ilanVerisi.ilanlar||[]).filter(i=>donem(i.baslik)===kod&&(/sağlık bakanlığı/.test(t)?/^sağlık bakanlığı$/i.test(i.kurum):/^ÖSYM merkezi yerleştirme$/i.test(i.kurum)));
+    if(aday.length!==1||!(/^[a-z0-9-]{1,90}$/.test(aday[0].id)))continue;
+    const h=await sayfa(u.href), tarih=duyuruGunu(h);
+    if(!tarih)continue;
+    const detail=metin(h).toLocaleLowerCase('tr-TR');if(!detail.includes('yerleştirme sonuçları açıklandı'))continue;
+    sonuclar.push({id:kod.toLowerCase()+'-sonuc',ilanId:aday[0].id,tur:'sonuc',kurum:'ÖSYM',baslik:o.baslik,tarih,url:u.href,sonucUrl:'https://sonuc.osym.gov.tr/',detay:'Yerleştirme sonucu kişiye özeldir. Yalnız resmî ÖSYM ekranından doğrulayın.'});
+    yeni++;
+  }
+  if(yeni)await yaz('data/sonuclar.json',{...oncekiSonuclar,ogeler:sonuclar});
+  rapor.push('Doğrulanmış yeni ÖSYM süreç eşleşmesi: '+yeni);
+}catch(e){rapor.push('ÖSYM süreç eşleşmesi alınamadı: '+e.message);}
+
 console.log(rapor.join('\n'));
-if (rapor.length && rapor.every(x => x.includes('alınamadı:'))) process.exitCode = 1;
+if (rapor.length && rapor.filter(x=>!x.startsWith('Doğrulanmış yeni ÖSYM süreç eşleşmesi:')).every(x => x.includes('alınamadı:'))) process.exitCode = 1;
