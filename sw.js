@@ -4,7 +4,7 @@
      Hiç açılmamış bir ilan sayfası çevrimdışı istenirse uygulamadaki ilana yönlendirilir.
    - İlan verisi her zaman önce internetten çekilir.
    Site dosyaları değişince SURUM'u güncelle. */
-const SURUM = 'ilankusu-site-2026-12-26-v45';
+const SURUM = 'ilankusu-site-2026-12-29-v46';
 const KABUK = [
   './',
   './uygulama.html',
@@ -17,6 +17,8 @@ const KABUK = [
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
   './data/ilanlar.json',
+  './data/duyurular.json',
+  './data/sonuclar.json',
   './data/diger-ilanlar.json',
   './data/kadrolar.json',
   './data/nitelik-kodlari.json',

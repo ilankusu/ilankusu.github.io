@@ -1520,6 +1520,15 @@ html:not(.statik-onizleme) #sabit-liste, .statik-onizleme :is(.atla-ara,.alt-nav
 .durumlar .sayac .s-ad .uzun-et{display:inline!important}
 .durumlar .sayac .s-ad .kisa-et{display:none!important}
 @media(max-width:700px){.durumlar .sayac .s-ad{font-size:12px!important;white-space:normal}.durumlar .sayac .s-ad .uzun-et{display:none!important}.durumlar .sayac .s-ad .kisa-et{display:inline!important}}
+
+/* Aday asistanı: aynı responsive ekran web ve PWA */
+#asistan-ic{max-width:1120px;margin:24px auto 45px;padding:0 18px;color:var(--ink)}
+.as-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--accent-soft);border:1px solid var(--rule);border-radius:20px;padding:24px}
+.as-hero h1{font-size:clamp(26px,4vw,40px);margin:3px 0}.as-hero p{margin:5px 0}.as-kicker{color:var(--accent);font-weight:700;font-size:13px}.as-ana{background:var(--accent);color:white!important;padding:12px 16px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.as-metrik{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.as-metrik>div,.as-kart{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:16px;min-width:0}.as-metrik strong{display:block;font-size:26px;color:var(--accent)}.as-metrik span{font-size:12px;color:var(--ink-2)}
+.as-bolum{margin:24px 0}.as-bas{display:flex;align-items:center;justify-content:space-between;gap:12px}.as-bas h2,.as-bolum h2{font-size:20px;margin:0 0 10px}.as-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.as-kart h3{font-size:17px;margin:8px 0;overflow-wrap:anywhere}.as-kart p{font-size:14px;line-height:1.55;margin:8px 0;color:var(--ink-2)}.as-kart label{display:block;margin:10px 0;font-size:14px}.as-kart select,.as-kart input:not([type=checkbox]){display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);font:inherit}.as-kart button{background:var(--accent-soft);color:var(--accent);border:1px solid var(--rule);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}.as-kart a,.as-bas a{color:var(--accent);font-weight:650}.as-satir{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}.as-etiket{display:inline-block;color:var(--accent);font-weight:700;font-size:12px;background:var(--accent-soft);padding:5px 9px;border-radius:20px}.as-uyari{background:var(--accent-soft);border-radius:10px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.as-uyari p{margin:6px 0}.as-bolum details{margin-top:10px}.as-not{border-top:1px solid var(--rule);padding-top:12px}.as-push{font-size:13px!important}.as-hizli{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px auto;max-width:1120px;padding:12px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--sheet)}.as-hizli a{color:var(--accent);font-weight:700;white-space:nowrap}.as-hizli small{color:var(--ink-2)}.alt-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:650px){#asistan-ic{padding:0 12px;margin-top:12px}.as-hero{padding:18px;align-items:flex-start;flex-direction:column}.as-grid{grid-template-columns:1fr}.as-metrik{grid-template-columns:repeat(2,minmax(0,1fr))}.as-hizli{margin:10px 12px}.as-bas a{font-size:13px}.as-satir button{min-height:42px}}
+
 </style>
 </head>
 <body>
@@ -1534,6 +1543,7 @@ html:not(.statik-onizleme) #sabit-liste, .statik-onizleme :is(.atla-ara,.alt-nav
       <a href="#ilanlar" data-sekme="ilanlar">İlanlar</a>
       <a href="#robot" data-sekme="robot"><span class="s-tam">Tercih robotu</span><span class="s-kisa">Robot</span></a>
       <a href="#takvim" data-sekme="takvim">Takvim</a>
+      <a href="#asistan" data-sekme="asistan">Asistanım</a>
 
       <a href="#profil" data-sekme="profil" class="profil-sekme"><span class="p-avatar" aria-hidden="true"></span><span class="p-ad">Profilim</span></a>
     </nav>
@@ -1687,6 +1697,7 @@ html:not(.statik-onizleme) #sabit-liste, .statik-onizleme :is(.atla-ara,.alt-nav
       <aside class="detay" id="detay" aria-label="İlan ayrıntısı"></aside>
     </div>
     <section class="duyuru-serit" id="duyuru-serit" hidden aria-label="Son duyurular"></section>
+<div class="as-hizli"><div><b>Başvurudan atamaya</b><br><small>Başvurularını, sonuçlarını ve evrak sürecini takip et.</small></div><a href="#asistan">Asistanım →</a></div>
     <div class="bildirim-serit" id="bildirim-serit" hidden><span class="bs-ikon" aria-hidden="true">🔔</span><span class="bs-metin"><b>İlan bildirimleri</b> Yeni ilanlar için bu cihazda bildirim alabilirsin.</span><button type="button" class="bs-ac" id="bs-ac">Bildirimleri aç</button><button type="button" class="bs-kapat" id="bs-kapat" aria-label="Şeridi kapat">✕</button></div>
     <p class="yas-ipucu" id="yas-ipucu" hidden></p>
     <details class="canli-kutu" id="canli-kutu" hidden></details>
@@ -1769,6 +1780,7 @@ html:not(.statik-onizleme) #sabit-liste, .statik-onizleme :is(.atla-ara,.alt-nav
     <div class="takvim-ic" id="takvim-ic"></div>
   </section>
 
+  <section class="gorunum" id="v-asistan" hidden aria-label="Aday asistanım"><div id="asistan-ic"></div></section>
   <section class="gorunum" id="v-araclar" hidden aria-label="Araçlar">
     <div class="araclar-ic" id="araclar-ic"></div>
   </section>
@@ -1782,6 +1794,7 @@ html:not(.statik-onizleme) #sabit-liste, .statik-onizleme :is(.atla-ara,.alt-nav
 <footer class="alt-bilgi" id="alt-bilgi"></footer>
 <div class="kurulum-alti"><button type="button" class="yukle-btn" id="yukle-btn" aria-label="Uygulamayı yükle" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.2zM4 18h16v3H4z"/></svg><span class="uzun">Uygulamayı yükle</span><span class="kisa">Yükle</span></button></div>
 <nav class="alt-nav" aria-label="Uygulama menüsü">
+  <a href="#asistan" data-sekme="asistan"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 4H5v17h14V4h-3M9 3h6v4H9zM8 12h8m-8 4h8"/></svg><span>Asistan</span></a>
   <a href="#ilanlar" data-sekme="ilanlar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h2.5v2.5H3zm5 0h13v2.5H8zM3 10.8h2.5v2.5H3zm5 0h13v2.5H8zm-5 5.7h2.5V19H3zm5 0h13V19H8z"/></svg><span>İlanlar</span></a>
   <a href="#robot" data-sekme="robot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2.2a7.8 7.8 0 1 0 0 15.6 7.8 7.8 0 0 0 0-15.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z"/></svg><span class="uzun-et">Tercih robotu</span><span class="kisa-et">Robot</span></a>
   <a href="#takvim" data-sekme="takvim"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6h16v15H4zm2 5v8h12v-8zM7 2h2.4v5H7zm7.6 0H17v5h-2.4z"/></svg><span>Takvim</span></a>
@@ -2242,6 +2255,7 @@ function sinavsizMi(il) {
   // Kapanış günü sıfırdır. Türkiye saatiyle 11. gün başladığında eski önbellekte de gösterme.
   const sureIcinde=t=>!t || !Number.isFinite(Date.parse(t)) || gunNo(simdi())-gunNo(tarih(t))<=10;
   function zamaniGecenleriAyir(){
+    asistanGoc();
     const guncel=x=>sureIcinde(x.bitis||x.tarih||x.ilk);
     S.ilanlar=S.ilanlar.filter(il=>sureIcinde(il.basvuru?.bitis));
     S.ilanlar.forEach(il=>{if(il.duyurular)il.duyurular=il.duyurular.filter(guncel);});
@@ -2265,7 +2279,7 @@ function sinavsizMi(il) {
       if(acik && location.hash.startsWith('#ilan-') && S.sonSekme==='ilanlar'){detayCiz(id);$('#detay').scrollTop=kaydir;}
       else if(S.secili && S.sonSekme==='ilanlar')detayCiz(S.secili);
       if(S.sonSekme==='takvim')takvimCiz();
-      if(['araclar','profil','sertifika'].includes(S.sonSekme))yonlendir();
+      if(['araclar','profil','sertifika','asistan'].includes(S.sonSekme))yonlendir();
     }
     setInterval(kontrol,30000);
     function gunDonumu(){const t=simdi().getTime();setTimeout(()=>{kontrol();gunDonumu();},GUN-((t+10800000)%GUN)+50);}
@@ -2631,7 +2645,7 @@ function sinavsizMi(il) {
       const a = bt.dataset.asama;
       const mevcut = basvuruAsamaOku()[il.id];
       const yeni = mevcut === a ? '' : a;
-      basvuruAsamaYaz(il.id, yeni);
+      asistanDurum(il.id, yeni);
       if (yeni && !kova().favoriler[il.id]) { kova().favoriler[il.id] = Date.now(); hesapKaydet(); takipDugmesiGuncelle(il.id); }
       el.querySelectorAll('[data-asama]').forEach(x => x.setAttribute('aria-pressed', x.dataset.asama === yeni ? 'true' : 'false'));
       tost(yeni ? 'Başvuru aşaması güncellendi: ' + bt.textContent : 'Başvuru aşaması kaldırıldı');
@@ -2682,18 +2696,111 @@ function sinavsizMi(il) {
     ['basvurdum', 'Başvurdum'],
     ['sonuc', 'Sonuç bekliyor'],
     ['mulakat', 'Mülakat'],
-    ['evrak', 'Eksik evrak']
+    ['evrak', 'Evrak hazırlıyorum'],
+    ['evrakteslim', 'Evrak teslim edildi'],
+    ['atandim', 'Atandım'],
+    ['olumsuz', 'Olumsuz sonuç']
   ];
   function basvuruAsamaOku() {
     try { return JSON.parse(localStorage.getItem('ik-basvuru-asama-v1') || '{}') || {}; } catch (e) { return {}; }
   }
   function basvuruAsamaYaz(id, asama) {
+    if (asama) asistanSakla(S.ilanlar.find(x=>x.id===id));
     try {
       const m = basvuruAsamaOku();
       if (asama) m[id] = asama; else delete m[id];
       localStorage.setItem('ik-basvuru-asama-v1', JSON.stringify(m));
     } catch (e) {}
   }
+
+  // Asistan: kişisel kayıtlar cihazda, resmi yayımlanan sonuçlar ayrı tutulur.
+  const ASISTAN_KAYIT = 'ik-asistan-kayit-v1', ASISTAN_PUSH = 'ik-asistan-push-v1';
+  const asistanKayit = () => depoOku(ASISTAN_KAYIT) || {};
+  const asistanSecim = () => (depoOku(ASISTAN_PUSH) || []).filter(x => typeof x === 'string');
+  const asistanUrl = u => { try { const a = new URL(u); return a.protocol === 'https:' ? a.href : ''; } catch { return ''; } };
+  function asistanSakla(il) {
+    if (!il || !il.id) return;
+    const k = asistanKayit(), old = k[il.id] || {};
+    k[il.id] = { ...old, id: il.id, baslik: il.baslik || old.baslik || il.id, kurum: il.kurum || old.kurum || '', bitis: il.basvuru?.bitis || il.bitis || old.bitis || '', url: asistanUrl(il.resmi?.metinUrl || il.resmiLink || il.kaynakUrl || old.url) };
+    depoYaz(ASISTAN_KAYIT, k);
+  }
+  function asistanGoc() {
+    const m = basvuruAsamaOku();
+    S.ilanlar.forEach(il => { if (m[il.id] || kova().favoriler[il.id]) asistanSakla(il); });
+  }
+  function asistanOlaylar() {
+    const e = (S.sonuclar || []).filter(o => o && o.id && asistanUrl(o.url) && Date.parse(o.tarih) <= Date.now());
+    return [...new Map(e.map(o => [o.id,o])).values()].sort((a,b) => Date.parse(b.tarih)-Date.parse(a.tarih));
+  }
+  function asistanDurum(id, asama) {
+    basvuruAsamaYaz(id, asama);
+    if (!asama || ['atandim','olumsuz'].includes(asama)) {
+      depoYaz(ASISTAN_PUSH, asistanSecim().filter(x => x !== id)); asistanEtiketGuncelle();
+    }
+    if (S.sonSekme === 'asistan') asistanCiz();
+  }
+  let asistanEtiketZincir = Promise.resolve(), asistanPushDurum = '';
+  function asistanEtiketGuncelle() {
+    asistanEtiketZincir = asistanEtiketZincir.catch(()=>{}).then(async () => {
+      if (!osHazir) return;
+      const OS = await osHazir; if (!OS) { asistanPushDurum='Bildirim servisine bağlanılamadı.'; return; }
+      try {
+        const et = OS.User.getTags() || {};
+        const sec = bildirimTercih().telefon && typeof Notification !== 'undefined' && Notification.permission === 'granted' ? asistanSecim().slice(0,3) : [];
+        const hedef = sec.map(id => 'ik_res_'+id);
+        const sil = Object.keys(et).filter(k => k.startsWith('ik_res_') && !hedef.includes(k));
+        if (sil.length) await OS.User.removeTags(sil);
+        const ekle = Object.fromEntries(hedef.filter(k=>et[k]!=='1').map(k=>[k,'1']));
+        if (Object.keys(ekle).length) await OS.User.addTags(ekle);
+        const son = OS.User.getTags() || {};
+        asistanPushDurum = hedef.every(k=>son[k]==='1') ? (hedef.length ? 'Bildirim seçimin kaydedildi.' : '') : 'Bildirim etiketi doğrulanamadı; servis kotası veya bağlantıyı kontrol et.';
+      } catch { asistanPushDurum='Bildirim ayarları eşitlenemedi; tekrar dene.'; }
+    }).then(()=>{const el=$('#as-push-durum');if(el)el.textContent=asistanPushDurum;});
+    return asistanEtiketZincir;
+  }
+  function asistanCiz() {
+    const el = $('#asistan-ic'); if (!el) return;
+    const m=basvuruAsamaOku(), k=asistanKayit(), fav=kova().favoriler||{}, sec=asistanSecim(), olay=asistanOlaylar();
+    const ids=[...new Set([...Object.keys(m),...Object.keys(fav),...Object.keys(k)])].filter(id => m[id] || fav[id] || sec.includes(id));
+    const kayitlar=ids.map(id=>({ ...(k[id]||{id,baslik:id,kurum:''}), id, asama:m[id]||'basvurabilecegim' }));
+    const aktif=kayitlar.filter(x=>!['atandim','olumsuz'].includes(x.asama));
+    const yakinda=aktif.filter(x=>x.asama==='basvurabilecegim' && x.bitis && Date.parse(x.bitis)>Date.now() && Date.parse(x.bitis)-Date.now() <= 3*86400000);
+    const uygun=aktifProfil()?S.ilanlar.filter(x=>durum(x).sira<3 && profilEslesme(x)?.seviye==='uygun').slice(0,6):[];
+    const link=(u,t)=>asistanUrl(u)?'<a href="'+esc(asistanUrl(u))+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>':'';
+    const sonuclar=olay.filter(o=>sureIcinde(o.tarih)||ids.includes(o.ilanId));
+    const sonucKart=o=>'<article class="as-kart"><span class="as-etiket">'+esc(o.tur==='sonuc'?'Sonuç açıklandı':o.tur==='evrak'?'Evrak duyurusu':o.tur==='atama'?'Atama duyurusu':'Süreç duyurusu')+'</span><h3>'+esc(o.baslik)+'</h3><p>'+esc(o.kurum)+' · '+esc(new Date(o.tarih).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'}))+'</p><p>'+esc(o.detay||'')+'</p><div class="as-satir">'+link(o.url,'Resmî duyuru')+link(o.sonucUrl,'Sonucumu sorgula')+(!m[o.ilanId]&&!fav[o.ilanId]?'<button type="button" data-as-olay="'+esc(o.id)+'">Başvuru takibime ekle</button>':'<span class="as-etiket">Takibinde</span>')+'</div></article>';
+    const kayitKart=x=>{
+      const ev=olay.filter(o=>o.ilanId===x.id);
+      const canli=S.ilanlar.some(i=>i.id===x.id);
+      const btn=!x.id.startsWith('manuel-') && /^[a-z0-9-]{1,90}$/.test(x.id) && !['atandim','olumsuz'].includes(x.asama) ? '<label class="as-push"><input type="checkbox" data-as-push="'+esc(x.id)+'" '+(sec.includes(x.id)?'checked':'')+'> Telefonuma süreç bildirimi</label>':'';
+      return '<article class="as-kart"><h3>'+esc(x.baslik)+'</h3><p>'+esc(x.kurum||'Kişisel takip')+(x.bitis?' · Son başvuru: '+esc(new Date(x.bitis).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'})):'')+'</p>'+
+      (ev.length?'<div class="as-uyari">'+ev.map(o=>link(o.url,o.baslik)).join(' · ')+'</div>':'')+
+      '<label>Aşamam<select data-as-stage="'+esc(x.id)+'">'+BASVURU_ASAMALARI.map(([v,t])=>'<option value="'+v+'" '+(v===x.asama?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'+
+      (x.asama==='evrak'||x.asama==='evrakteslim'?'<label><input type="checkbox" data-as-check="'+esc(x.id)+'" '+(k[x.id]?.kontrol?'checked':'')+'> Kurumun evrak listesini ve teslim tarihini kontrol ettim.</label>':'')+
+      '<div class="as-satir">'+(canli?'<a href="#ilan-'+esc(x.id)+'">İlan ayrıntısı</a>':link(x.url,'Resmî kaynak'))+'<button type="button" data-as-remove="'+esc(x.id)+'">Takibi kaldır</button></div>'+btn+'</article>';
+    };
+    el.innerHTML='<div class="as-hero"><div><p class="as-kicker">Kamu personeli aday asistanı</p><h1>Asistanım</h1><p>İlanı bul, başvurunu takip et, sonuç ve atama duyurularını kaçırma.</p></div><a href="#ilanlar" class="as-ana">İlanları keşfet</a></div>'+
+      '<div class="as-metrik"><div><strong>'+aktif.length+'</strong><span>Aktif takip</span></div><div><strong>'+yakinda.length+'</strong><span>Son 3 gün</span></div><div><strong>'+olay.filter(o=>ids.includes(o.ilanId)).length+'</strong><span>Takibimde duyuru</span></div><div><strong>'+kayitlar.filter(x=>x.asama==='atandim').length+'</strong><span>Atandım</span></div></div>'+
+      (yakinda.length?'<div class="as-uyari"><b>Başvuru süresi yaklaşıyor</b><p>'+yakinda.map(x=>esc(x.baslik)).join(' · ')+'</p></div>':'')+
+      '<section class="as-bolum"><div class="as-bas"><h2>Başvurularım</h2><a href="#ilanlar">İlanlardan takip ekle</a></div><p>Başvuru ve kişisel sonuç durumunu kendin güncelle. Kurumların hesaplarına erişmeyiz.</p>'+
+      '<div class="as-grid">'+(kayitlar.length?kayitlar.map(kayitKart).join(''):'<div class="as-kart"><h3>Henüz takip ettiğin ilan yok</h3><p>Bir ilanın detayında “Başvurdum” veya “Başvurabileceğim” seçeneğini kullan.</p></div>')+'</div>'+
+      '<details class="as-kart"><summary>Geçmiş veya haricî başvuru ekle</summary><form id="as-manuel"><label>İlan adı<input name="baslik" required maxlength="160" placeholder="Örn. Üniversite memur alımı"></label><label>Kurum<input name="kurum" maxlength="100"></label><button type="submit">Takip listeme ekle</button></form><p>Manuel kayıtlarda otomatik sonuç eşleştirmesi yapılmaz.</p></details></section>'+
+      '<section class="as-bolum"><div class="as-bas"><h2>Sonuçlar ve atama duyuruları</h2><a href="#araclar-duyuru">Tüm duyurular</a></div><div class="as-grid">'+(sonuclar.length?sonuclar.map(sonucKart).join(''):'<div class="as-kart">Güncel doğrulanmış süreç duyurusu yok.</div>')+'</div></section>'+
+      '<section class="as-bolum"><div class="as-bas"><h2>Sana uygun ilanlar</h2><a href="#profil">Profili düzenle</a></div><div class="as-grid">'+(uygun.length?uygun.map(i=>'<article class="as-kart"><h3>'+esc(i.baslik)+'</h3><p>'+esc(i.kurum)+' · '+esc(durum(i).metin)+'</p><a href="#ilan-'+esc(i.id)+'">Şartlarını incele</a></article>').join(''):'<div class="as-kart">'+(aktifProfil()?'Şu an kesin uygun olarak işaretlenen açık ilan bulunamadı.':'Öğrenim düzeyini ve KPSS bilgilerini profiline ekle.')+'</div>')+'</div></section>'+
+      '<section class="as-bolum as-kart"><h2>Bildirimler ve gizlilik</h2><p>En fazla 3 gerçek ilan için telefonuna süreç bildirimi seçebilirsin. Yalnız seçtiğin ilanın kodu OneSignal bildirim hizmetine iletilir; başvuru aşaman ve kişisel bilgiler burada kalır. Bildirim izni ve servis desteği gerekir.</p><p id="as-push-durum" role="status">'+esc(asistanPushDurum)+'</p><a href="#araclar-bildirim">Telefon bildirimlerini yönet</a><a href="#takvim">Başvuru ve sınav takvimi</a><p class="as-not">İlankuşu bağımsız bilgilendirme hizmetidir; kamu kurumu değildir. Atama ve başvuru sonucunu yalnız resmî kurumdan doğrula.</p></section>';
+    el.querySelectorAll('[data-as-stage]').forEach(b=>b.onchange=()=>asistanDurum(b.dataset.asStage,b.value));
+    el.querySelectorAll('[data-as-push]').forEach(b=>b.onchange=async()=>{
+      let a=asistanSecim();const id=b.dataset.asPush;
+      if(b.checked && !a.includes(id)){if(a.length>=3){b.checked=false;tost('En fazla 3 ilana telefon bildirimi seçebilirsin.');return;}if(!bildirimTercih().telefon){b.checked=false;tost('Önce telefon bildirimlerini aç.');return;}a.push(id);}
+      else if(!b.checked)a=a.filter(x=>x!==id);
+      depoYaz(ASISTAN_PUSH,a);await asistanEtiketGuncelle();
+    });
+    el.querySelectorAll('[data-as-check]').forEach(b=>b.onchange=()=>{const a=asistanKayit();if(a[b.dataset.asCheck]){a[b.dataset.asCheck].kontrol=b.checked;depoYaz(ASISTAN_KAYIT,a);}});
+    el.querySelectorAll('[data-as-remove]').forEach(b=>b.onclick=()=>{const id=b.dataset.asRemove;const a=asistanKayit();delete a[id];depoYaz(ASISTAN_KAYIT,a);if(fav[id])favoriDegistir(id);asistanDurum(id,'');});
+    el.querySelectorAll('[data-as-olay]').forEach(b=>b.onclick=()=>{const o=olay.find(x=>x.id===b.dataset.asOlay);if(!o)return;const il=S.ilanlar.find(x=>x.id===o.ilanId);asistanSakla(il||{id:o.ilanId,baslik:o.baslik,kurum:o.kurum,resmiLink:o.url});asistanDurum(o.ilanId,'sonuc');});
+    $('#as-manuel').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const baslik=String(f.get('baslik')||'').trim();if(!baslik)return;const id='manuel-'+Date.now();asistanSakla({id,baslik,kurum:String(f.get('kurum')||'').trim()});asistanDurum(id,'basvurdum');};
+  }
+
   function basvuruAsamaHtml(id) {
     const mevcut = basvuruAsamaOku()[id] || '';
     return '<div class="asama-kutu" role="group" aria-label="Başvuru aşaması"><b>Başvuru takibi:</b>' +
@@ -3352,7 +3459,7 @@ function robotCiz(){
  '<div class="rr-box"><div class="rr-level">'+['Ortaöğretim','Ön lisans','Lisans'].map((s,i)=>btn(i+1,s,i+1==l)).join('')+'</div>'+
  (f.list?'':'<div class="rr-grid"><label>Bölüm, kurum veya kod<input type="search" value="'+esc(f.q)+'" data-f="q" placeholder="Örn. '+['','Bilişim, 2011','Adalet, 3003','İşletme, 4431'][l]+'"></label><label>İl<select data-f="c"><option value="">Tüm iller</option>'+opts('s',f.c)+'</select></label><label>Unvan<select data-f="u"><option value="">Tüm unvanlar</option>'+opts('u',f.u)+'</select></label>'+btn('reset','Temizle')+'</div>')+'</div>'+
  '<div class="rr-top"><strong id="rr-count" aria-live="polite"></strong>'+(f.list?btn('copy','Kodları kopyala'):link(db.url[l-1],'ÖSYM tablosu'))+'</div><div id="rr-rows"></div>'+
- '<p>Bu liste taslaktır. Nitelik kodlarını açarak özel koşulları kontrol et. Tercihlerini '+link('https://ais.osym.gov.tr/','ÖSYM AİS')+' üzerinden tamamla.</p>';
+ '<p>Bu liste taslaktır. KPSS-2026/2 sonuçları açıklandı. '+link('https://sonuc.osym.gov.tr/','ÖSYM sonuç sorgulama')+' · <a href="#asistan">Başvuru ve atama takibi</a></p>';
  function render(){
  const terms=katla(f.q.trim()).split(/[,\s]+/).filter(Boolean);
  const out=f.list?list.map(k=>map.get(k)):a.filter(x=>(!f.c||x.s===f.c)&&(!f.u||x.u===f.u)&&terms.every(t=>katla([x.k,x.b,x.u,x.s,x.y,x.t,...x.d,...x.d.map(c=>db.codes[c][2])].join(' ')).includes(t)));
@@ -3452,6 +3559,7 @@ function robotCiz(){
     if (S.ilanlar.length) { ozetCiz(); akisCiz(); listeCiz(); }
     const sekme = S.sonSekme || 'ilanlar';
     if (sekme === 'robot') robotCiz();
+    if (sekme === 'asistan') asistanCiz();
     if (sekme === 'araclar') araclarCiz();
     if (sekme === 'profil') profilCiz();
 
@@ -3620,7 +3728,7 @@ function robotCiz(){
   function favoriDegistir(id) {
     const k = kova();
     if (k.favoriler[id]) { delete k.favoriler[id]; tost('Takipten çıkarıldı'); }
-    else { k.favoriler[id] = Date.now(); tost('Takibe alındı; son günü yaklaşınca burada uyaracağız'); }
+    else { k.favoriler[id] = Date.now(); asistanSakla(S.ilanlar.find(x=>x.id===id)); tost('Takibe alındı; son günü yaklaşınca burada uyaracağız'); }
     hesapKaydet(); swDurumYaz();
   }
 
@@ -3944,9 +4052,10 @@ function robotCiz(){
       try { localStorage.removeItem('kr-profil-v1'); } catch (e) { /* depolama yoksa geç */ }
       hesapKaydet(); profilDegisti(); window.scrollTo(0, 0); tost('Profil bölümü sıfırlandı');
     });
-    t('pf-tum-verileri-sil', ev => {
+    t('pf-tum-verileri-sil', async ev => {
       const b = ev.currentTarget;
       if (!b.dataset.onay) { b.dataset.onay = '1'; b.textContent = 'Tüm verileri silmek için tekrar dokun'; setTimeout(() => { if (b.isConnected) { delete b.dataset.onay; b.textContent = 'Verilerimi Sil / Sıfırla'; } }, 5000); return; }
+      depoYaz(ASISTAN_PUSH,[]); await asistanEtiketGuncelle(); osAbonelik(false);
       try { localStorage.clear(); sessionStorage.clear(); } catch (e) { /* depolama yoksa geç */ }
       S.hesap = hesapDuzelt(null); S.profilForm = null;
       tost('Tüm verilerin cihazından kalıcı olarak silindi');
@@ -4423,7 +4532,7 @@ function robotCiz(){
     const tb = $('#ar-b-telefon');
     if (tb) tb.addEventListener('click', async () => {
       const bt = bildirimTercih();
-      if (bt.telefon) { bt.telefon = false; depoYaz('kr-bildirim-v1', bt); swDurumYaz(); osAbonelik(false); araclarCiz('bildirim'); tost('Telefon bildirimi kapatıldı'); return; }
+      if (bt.telefon) { bt.telefon = false; depoYaz('kr-bildirim-v1', bt); swDurumYaz(); asistanEtiketGuncelle(); osAbonelik(false); araclarCiz('bildirim'); tost('Telefon bildirimi kapatıldı'); return; }
       await telefonBildirimAc();
     });
   }
@@ -4535,7 +4644,8 @@ function robotCiz(){
     S.ilanlar.forEach(il => (il.duyurular || []).forEach(d => list.push({ il, d, kurum: il.kurumKisa || il.kurum, tarih: d.tarih, anahtar: duyuruAnahtar(il, d) })));
     ((S.meta && S.meta.duyurular) || []).forEach(d => list.push({ il: null, d, kurum: d.kurum || '', tarih: d.tarih, anahtar: 'meta:' + (d.id || d.baslik) }));
     ((S.duyuruOto && S.duyuruOto.ogeler) || []).forEach(o => list.push({ il: null, d: { baslik: o.baslik, url: o.url, tarih: o.ilk }, kurum: o.kaynak, tarih: o.ilk, oto: true, anahtar: o.url }));
-    return list.sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)));
+    asistanOlaylar().filter(o=>sureIcinde(o.tarih)).forEach(o=>list.push({il:S.ilanlar.find(i=>i.id===o.ilanId)||null,d:o,kurum:o.kurum,tarih:o.tarih,anahtar:"sonuc:"+o.id}));
+    return [...new Map(list.map(x=>[x.d.url||x.anahtar,x])).values()].sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)));
   }
   // Okunmamış duyuru sayısı (zil) ve İlanlar üstündeki son duyurular şeridi
   function duyuruOkundu() { depoYaz('kr-duyuru-okundu', tumDuyurular().map(x => x.anahtar)); zilCiz(); }
@@ -4611,6 +4721,12 @@ function robotCiz(){
     const sonucMu = d => ['sonuc', 'cagri', 'itiraz', 'belge', 'iptal'].includes(duyuruTuru(d));
     const yeniD = Array.isArray(gorulenD) ? tumD.filter(([il, d]) => !gorulenD.includes(duyuruAnahtar(il, d)) && ((bt.duyuru && fav[il.id]) || (bt.sonucTum && sonucMu(d)))) : [];
     if (Array.isArray(gorulenD) && bt.sonucTum) otoD.forEach(([k, d, u]) => { if (!gorulenD.includes(u)) yeniD.push([k, d]); });
+    const res=asistanOlaylar().filter(o=>sureIcinde(o.tarih));
+    const eskiRes=depoOku('ik-sonuc-gorulen-v1');
+    const stage=basvuruAsamaOku();
+    const tRes=res.filter(o=>Array.isArray(eskiRes)&&!eskiRes.includes(o.id)&&(stage[o.ilanId]||fav[o.ilanId]||bt.sonucTum||S.ilanlar.some(i=>i.id===o.ilanId&&aktifProfil()&&profilEslesme(i)?.seviye==='uygun')));
+    depoYaz('ik-sonuc-gorulen-v1',res.map(o=>o.id));
+    if(tRes.length)tost(tRes.length+' yeni sonuç duyurusu var: Asistanım');
     depoYaz('kr-gorulen-duyuru-v1', tumD.map(([il, d]) => duyuruAnahtar(il, d)).concat(otoD.map(x => x[2])));
     swDurumYaz();
     if (yeniD.length) tost(yeniD.length + ' yeni sonuç ya da duyuru var: Araçlar > Sonuç ve duyurular');
@@ -4671,6 +4787,7 @@ function robotCiz(){
   function trSlug(t) { return String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   async function osEtiketGuncelle() {
     if (!osHazir) return; const OS = await osHazir; if (!OS) return;
+    asistanEtiketGuncelle();
     try {
       if (Notification.permission !== 'granted') return;
       const ap = aktifProfil();
@@ -4771,7 +4888,7 @@ function robotCiz(){
     if (h !== S.sonIstatHash && h !== 'ilanlar' && h.indexOf('ilan-') !== 0) istatistik('sekme', { ad: h });
     S.sonIstatHash = h;
     let sekme = 'ilanlar';
-    if (h === 'robot' || h === 'takvim' || h === 'profil') sekme = h;
+    if (h === 'robot' || h === 'takvim' || h === 'profil' || h === 'asistan') sekme = h;
 
     if (h === 'araclar' || h.indexOf('araclar-') === 0) sekme = 'araclar';
     document.querySelectorAll('.gorunum').forEach(v => { v.hidden = v.id !== 'v-' + sekme; });
@@ -4792,6 +4909,7 @@ function robotCiz(){
         else if (ilk && S.secili) detayCiz(S.secili);
       }
     }
+    if (sekme === 'asistan') asistanCiz();
     if (sekme === 'takvim') takvimCiz();
     if (sekme === 'robot') robotCiz();
     if (sekme === 'profil') profilCiz();
@@ -4858,6 +4976,7 @@ function robotCiz(){
       if (!MASAUSTU || window.ILANKUSU_YEREL) {
         S.canli = S.canli || null; // Otomatik tarama adayları incelemeden ilana dönüşmez.
         S.duyuruOto = await al('data/duyurular.json').then(JSON.parse).catch(() => S.duyuruOto || null);
+        S.sonuclar = await al('data/sonuclar.json').then(JSON.parse).then(x=>x.ogeler||[]).catch(()=>S.sonuclar||[]);
         S.nitelikKodlari = await al('data/nitelik-kodlari.json').then(JSON.parse).then(x => x.kodlar || []).catch(() => S.nitelikKodlari || []);
         await al('data/merkezi-kadrolar.json').then(JSON.parse).then(x => { S.merkeziMeta = x.meta || {}; S.merkeziKadrolar = (x.kadrolar || []).filter(k=>!k.ornek); }).catch(() => {});
       }
@@ -4933,7 +5052,7 @@ function robotCiz(){
     zamaniGecenleriAyir();
     S.kadroMeta = kadro.meta || {}; S.kadrolar = kadro.kadrolar || [];
     // Verinin değişip değişmediğini anlamak için kısa imza
-    let h = 5381; const m = ilanMetin + kadroMetin;
+    let h = 5381; const m = ilanMetin + kadroMetin + JSON.stringify(S.sonuclar||[]);
     for (let i = 0; i < m.length; i++) h = ((h << 5) + h + m.charCodeAt(i)) | 0;
     S.veriImza = m.length + ':' + h;
     S.sonYukleme = Date.now();
@@ -5007,8 +5126,9 @@ function robotCiz(){
           '<div class="dk-bilgi">' + (x.iller || []).map(i => '<span>📍 ' + esc(i) + '</span>').join('') + (x.ogrenimMetin ? '<span>' + esc(x.ogrenimMetin) + '</span>' : '') + (x.secim ? '<span>' + esc(x.secim) + '</span>' : '') + '</div>' +
           (x.aciklama ? '<p>' + esc(x.aciklama) + '</p>' : '') +
           '<div class="dk-alt"><span>' + (x.bitis ? '<b class="' + (kalan <= 3 ? 'acil' : '') + '">' + esc(kalanMetin) + '</b> · Son başvuru ' + esc(dTarih(x.bitis)) : 'Tarih ilanda') + '</span>' +
-          '<a class="dk-git" href="' + esc(x.kaynakUrl) + '" target="_blank" rel="noopener">İlana git</a></div></article>';
+          '<button type="button" class="btn" data-as-diger="'+esc(x.id)+'">Başvuru takibi</button><a class="dk-git" href="' + esc(x.kaynakUrl) + '" target="_blank" rel="noopener">İlana git</a></div></article>';
       }).join('');
+      $('#diger-liste').querySelectorAll('[data-as-diger]').forEach(b=>b.onclick=()=>{const il=D.liste.find(x=>x.id===b.dataset.asDiger);if(!il)return;asistanSakla(il);if(!basvuruAsamaOku()[il.id])asistanDurum(il.id,'basvurabilecegim');location.hash='asistan';});
     }
     let sonIsciDakika='';
     function isciZamani(){

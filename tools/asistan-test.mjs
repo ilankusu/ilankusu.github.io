@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const h=fs.readFileSync('index.html','utf8');
+assert.equal(h,fs.readFileSync('uygulama.html','utf8'),'Web/PWA eşitliği');
+const script=[...h.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)];
+script.forEach(m=>new vm.Script(m[1]));
+const code=h.slice(h.indexOf('  const ASISTAN_KAYIT'),h.indexOf('  function basvuruAsamaHtml'));
+const stageCode=h.slice(h.indexOf('  const BASVURU_ASAMALARI'),h.indexOf('  // Asistan:'));
+const map=new Map(), first={id:'ornek',baslik:'Örnek ilan',kurum:'Örnek kurum',basvuru:{bitis:'2026-12-30T23:59:00+03:00'},resmiLink:'https://www.osym.gov.tr/'};
+const el={innerHTML:'',querySelectorAll:()=>[]};const form={};const st={ilanlar:[first],sonuclar:JSON.parse(fs.readFileSync('data/sonuclar.json','utf8')).ogeler,sonSekme:'asistan'};
+const ctx=vm.createContext({S:st,URL,Date,localStorage:{getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)},depoOku:k=>JSON.parse(map.get(k)||'null'),depoYaz:(k,v)=>map.set(k,JSON.stringify(v)),kova:()=>({favoriler:{}}),aktifProfil:()=>null,esc:x=>String(x).replace(/[<>&"]/g,''),sureIcinde:()=>true,$:s=>s==='#asistan-ic'?el:s==='#as-manuel'?form:null,osHazir:null,bildirimTercih:()=>({telefon:false}),Notification:{permission:'denied'}});
+vm.runInContext(stageCode+code+'\n asistanDurum("ornek","basvurdum"); asistanCiz();',ctx);
+assert.match(el.innerHTML,/Örnek ilan/);
+st.ilanlar=[];
+vm.runInContext('asistanCiz()',ctx);
+assert.match(el.innerHTML,/Örnek ilan/,'İlan kalksa da kayıt kalır');
+assert.match(el.innerHTML,/KPSS-2026\/2/);
+vm.runInContext('asistanDurum("ornek","atandim")',ctx);
+assert.match(el.innerHTML,/Atandım/);
+vm.runInContext('asistanDurum("ornek","")',ctx);
+assert.doesNotMatch(el.innerHTML,/Örnek ilan/);
+console.log('Asistan: web/PWA eşitliği, betik söz dizimi, kayıt, sonuç, arşiv, atama ve kaldırma testleri geçti.');
+

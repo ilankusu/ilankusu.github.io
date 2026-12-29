@@ -1,0 +1,27 @@
+name: Takip edilen ilan sonucu bildirimi
+on:
+  push:
+    branches: [main]
+    paths: ['data/sonuclar.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ilankusu-sonuc-bildirim
+  cancel-in-progress: false
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Doğrulanmış duyuruları denetle
+        run: node .github/sonuc-bildirim.mjs
+      - name: Yalnız ilgili ilana bildirim aboneliği olanlara gönder
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: node .github/sonuc-bildirim.mjs --send
+

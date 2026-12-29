@@ -27,3 +27,5 @@ jobs:
         run: |
           node -e "const s=require('fs').readFileSync('index.html','utf8');const m=[...s.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)];m.forEach((x,i)=>{try{new Function(x[1])}catch(e){console.error('index.html betik '+i+': '+e.message);process.exit(1)}});console.log(m.length+' betik derlendi')"
           node --check sw.js
+          node tools/asistan-test.mjs
+          node .github/sonuc-bildirim.mjs
