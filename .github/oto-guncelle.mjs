@@ -55,6 +55,41 @@ try {
   if (!ogeler.some(o => o.kaynak === 'MSB')) throw new Error('Duyuru bağlantısı doğrulanamadı; önceki kayıtlar korunuyor');
   rapor.push('MSB: ' + ogeler.filter(o => o.kaynak === 'MSB').length + ' duyuru');
 } catch (e) { rapor.push('MSB alınamadı: ' + e.message + (e.cause ? ' (' + (e.cause.code || '') + ' ' + (e.cause.message || '') + ')' : '')); for (const o of eski.ogeler || []) if (o.kaynak === 'MSB') ogeler.push(o); }
+// Kurumların resmî duyuru sayfalarından yalnız sonuç/evrak/sınav ilanlarını al.
+// İlk taramada eski duyurulara bildirim gönderme; kaynak hatasında geçmişi koru.
+const kurumlar = [
+  ['Adalet Bakanlığı','https://pgm.adalet.gov.tr/'],
+  ['Gençlik ve Spor Bakanlığı','https://pgm.gsb.gov.tr/'],
+  ['Kıyı Emniyeti','https://www.kiyiemniyeti.gov.tr/haberler_duyurular'],
+  ['Sağlık Bakanlığı','https://yhgm.saglik.gov.tr/'],
+  ['Tarım ve Orman Bakanlığı','https://www.tarimorman.gov.tr/']
+];
+await Promise.all(kurumlar.map(async ([ad, adres])=>{
+  try {
+    const h=await sayfa(adres), host=new URL(adres).hostname;
+    const bulunan=[];
+    for(const m of h.matchAll(/<a[^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
+      const t=metin(m[2]), u=new URL(m[1],adres);
+      const norm=t.toLocaleLowerCase('tr-TR');
+      if(t.length<24||u.protocol!=='https:'||u.hostname!==host||u.href===adres||u.pathname==='/'||
+         !/(personel|işçi|aday|memur|sözleşmeli|kpss|atama|mülakat|sınav)/i.test(norm)||
+         !/(sonuç|evrak|belge teslim|çağrı|mülakat|sözlü sınav|kura|itiraz|atama)/i.test(norm)||
+         /(kurum içi|nakil|yer değiştirme|ihale)/i.test(norm))continue;
+      u.hash='';
+      if(!bulunan.some(x=>x.url===u.href))bulunan.push({baslik:t,url:u.href});
+    }
+    if(!bulunan.length)throw Error('Duyuru bağlantısı doğrulanamadı');
+    const once=(eski.ogeler||[]).some(o=>o.kaynak===ad);
+    for(const o of bulunan.slice(0,40)){
+      ekle(ad,o.baslik,o.url);
+      if(!once){const x=ogeler.find(x=>x.url===o.url&&x.kaynak===ad);if(x)x.ilk='2000-01-01T00:00:00Z';}
+    }
+    rapor.push(ad+': '+bulunan.length+' süreç duyurusu');
+  }catch(e){rapor.push(ad+' alınamadı: '+e.message);for(const o of eski.ogeler||[])if(o.kaynak===ad&&!ogeler.some(x=>x.url===o.url))ogeler.push(o);}
+}));
+// Doğrudan resmî bağlantılar kullanılır; kurum adı benzerliği tek başına kişisel
+// başvuru sonucuyla eşleştirilmez.
+
 // İlk kez kurulurken eski duyuruları "yeni" saymamak için ilk görülme tarihini geçmişe çek
 if (!(eski.ogeler || []).length) for (const o of ogeler) o.ilk = '2000-01-01T00:00:00Z';
 const imza = l => JSON.stringify((l || []).map(o => o.url + '|' + o.baslik).sort());
