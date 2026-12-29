@@ -76,6 +76,131 @@
   },
   "ilanlar": [
     {
+      "id": "rg-eb2feea7b6d25ddf14e1d895",
+      "kurum": "Türk Patent ve Marka Kurumu",
+      "kurumKisa": "TÜRKPATENT",
+      "kurumTuru": "Kamu kurumu",
+      "ikon": "building",
+      "baslik": "18 sınai mülkiyet uzman yardımcısı alımı",
+      "kadroSayisi": 18,
+      "posterAlt": "sınai mülkiyet uzman yardımcısı",
+      "tur": "kpssli",
+      "statu": "Kadrolu memur (kariyer meslek)",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P1",
+          "P24"
+        ],
+        "taban": 70,
+        "yil": "Geçerliliği devam eden KPSS A grubu",
+        "aciklama": "İlk üç grup P1, işletme grubu P24; her grupta en az 70."
+      },
+      "yas": {
+        "aciklama": "1 Ocak 1992 veya sonrasında doğmuş olmak.",
+        "kurallar": [
+          {
+            "ogrenim": "*",
+            "enErken": "1992-01-01",
+            "metin": "01.01.1992 ve sonrasında doğmuş olmak"
+          }
+        ]
+      },
+      "bolumTags": null,
+      "bolumAciklama": "Tablo 1'deki bilgisayar ve bilişim, elektrik-elektronik, endüstriyel tasarım mühendisliği, makine, mekatronik ve işletme programları veya YÖK tarafından denkliği kabul edilen programlar. Grup bazında tam bölüm listesini PDF'den kontrol edin.",
+      "sartlar": [
+        "657 sayılı Kanun'un 48/A maddesindeki şartları karşılamak.",
+        "İlgili gruba kabul edilen dört yıllık lisans programından mezun olmak.",
+        "Geçerli KPSS A grubu puanı en az 70; gruba göre P1 veya P24.",
+        "İngilizce YDS en az 70 veya ÖSYM tarafından kabul edilen eşdeğer sınav sonucu; YÖKDİL kabul edilmiyor.",
+        "Fotoğraflı özgeçmiş, sağlık beyanı, mezuniyet/denklik belgesi ve yabancı dil belgesi sisteme yüklenir.",
+        "Başvuru Alındı durumunu Kariyer Kapısı üzerinden kontrol edin."
+      ],
+      "dagilim": [
+        "Bilgisayar, bilişim, yazılım ve yapay zekâ alanları: 11 (P1)",
+        "Elektrik ve elektronik alanları: 3 (P1)",
+        "Endüstriyel tasarım, makine ve mekatronik alanları: 1 (P1)",
+        "İşletme: 3 (P24)"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-31T00:00:00+03:00",
+        "bitis": "2027-01-30T23:59:00+03:00",
+        "saatBelirsiz": true,
+        "yontem": "Kariyer Kapısı / e-Devlet üzerinden elektronik başvuru. İlanda saat belirtilmediği için portalda kontrol edin.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "Grup başına KPSS üstünlüğüne göre en fazla dört kat aday sözlü sınava alınır. Sözlüde en az 70 gerekir; başarı sıralaması sözlü puana göre, eşitlikte KPSS üstünlüğüne göre yapılır.",
+      "takvim": [
+        {
+          "tarih": "2026-12-31T00:00:00+03:00",
+          "olay": "Başvuru başlıyor (saat ilan edilmedi)"
+        },
+        {
+          "tarih": "2027-01-30T23:59:00+03:00",
+          "olay": "Son başvuru günü (saat için portalı kontrol edin)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "P1 / P24 ≥ 70"
+        },
+        {
+          "e": "İngilizce",
+          "d": "YDS ≥ 70 veya eşdeğer"
+        },
+        {
+          "e": "Sınav",
+          "d": "Sözlü"
+        },
+        {
+          "e": "Başvuru",
+          "d": "31 Aralık – 30 Ocak"
+        }
+      ],
+      "iller": [
+        "*"
+      ],
+      "yerNot": "İlan tablosunda görev ili ayrıca belirtilmemiştir.",
+      "eklenme": "2026-12-30",
+      "resmi": {
+        "baslik": "Sınai mülkiyet uzman yardımcısı giriş sınavı ilanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-30",
+        "kontrol": "2026-12-30",
+        "ilanNo": "13556/1-1",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-4.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-4.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete — ilan PDF",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-4.pdf"
+        },
+        {
+          "ad": "Resmî Gazete — 30 Aralık ilan dizini",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4.htm"
+        },
+        {
+          "ad": "TÜRKPATENT duyuruları",
+          "url": "https://www.turkpatent.gov.tr/duyurular"
+        },
+        {
+          "ad": "Başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/isealim"
+        }
+      ]
+    },
+    {
       "id": "saglik-bakanligi-kpss-2026-3-29061",
       "kurum": "Sağlık Bakanlığı",
       "kurumKisa": "Sağlık Bakanlığı",
