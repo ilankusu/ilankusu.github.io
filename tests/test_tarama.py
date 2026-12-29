@@ -10,7 +10,7 @@ from unittest.mock import patch
 import httpx
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scraper'))
-sys.modules['ai_parser'] = types.SimpleNamespace(YapilandirilmisIlan=object, ilani_ayristir=None)
+sys.modules['ai_parser'] = types.SimpleNamespace(YapilandirilmisIlan=object, ilani_ayristir=None, ilani_ayristir_sureli=None)
 import tarama
 
 class ScanTests(unittest.TestCase):
