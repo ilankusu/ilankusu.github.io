@@ -6,6 +6,9 @@ from __future__ import annotations
 
 import base64
 import os
+import json
+import subprocess
+import sys
 from typing import Literal, Optional
 
 from google import genai
@@ -113,3 +116,25 @@ def ilani_ayristir(
     if not sonuc.ilan_linki:
         sonuc.ilan_linki = ilan_linki
     return sonuc
+
+
+def ilani_ayristir_sureli(*, ilan_linki: str, baslik: str, ham_metin: str = "",
+                          pdf_bytes: Optional[bytes] = None) -> YapilandirilmisIlan:
+    """Keep the scheduled scanner alive even if a remote model call hangs."""
+    payload = {"ilan_linki": ilan_linki, "baslik": baslik, "ham_metin": ham_metin[:35000],
+               "pdf": base64.b64encode(pdf_bytes).decode("ascii") if pdf_bytes else None}
+    try:
+        child = subprocess.run([sys.executable, __file__], input=json.dumps(payload),
+                               capture_output=True, text=True, encoding="utf-8", timeout=75)
+    except subprocess.TimeoutExpired:
+        raise TimeoutError("AI ayrıştırma 75 saniyeyi aştı") from None
+    if child.returncode:
+        raise RuntimeError("AI ayrıştırma alt işlemi başarısız")
+    return YapilandirilmisIlan.model_validate_json(child.stdout)
+
+
+if __name__ == "__main__":
+    item = json.load(sys.stdin)
+    pdf = item.pop("pdf")
+    result = ilani_ayristir(**item, pdf_bytes=base64.b64decode(pdf) if pdf else None)
+    sys.stdout.write(result.model_dump_json())
