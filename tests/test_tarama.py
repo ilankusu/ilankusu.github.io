@@ -14,6 +14,36 @@ sys.modules['ai_parser'] = types.SimpleNamespace(YapilandirilmisIlan=object, ila
 import tarama
 
 class ScanTests(unittest.TestCase):
+    def test_iskur_public_pages_and_verified_fields(self):
+        import iskur
+        form = '<form id="form1"><input type="hidden" name="__VIEWSTATE" value="fresh"><input type="hidden" name="__EVENTVALIDATION" value="token"></form>'
+        def page(no, more):
+            return form + f'''<table><tr><td><span id="x_ctlIsverenDL">KAMU KURUMU</span><span id="x_ctlCalismaPeriyotDL">Daimi</span></td><td><a data-ilanno="{no}" data-url="http://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID={no}" data-isverentur="Kamu" data-sontarih="04.01.2027" data-acikissayi="3" data-il="İl Geneli Başvuru (ANKARA / MERKEZ)" data-calismasekli="Tam Zamanlı" data-meslekler="Büro İşçisi"></a></td></tr></table>Toplam Kayıt: 2''' + ('<a id="x_btnNext" href="javascript:__doPostBack(1)">Sonraki</a>' if more else '')
+        calls=[]
+        def handler(req):
+            calls.append(req)
+            if req.method=='GET': return httpx.Response(200,text=form)
+            from urllib.parse import parse_qs
+            data=parse_qs(req.content.decode())
+            self.assertEqual(data['ctl04$IsyeriTuruRadios'],['kamuRadio'])
+            self.assertEqual(data['__VIEWSTATE'],['fresh'])
+            self.assertEqual(data['__EVENTTARGET'],['ctl04$ctlAcikIsPageCommand$CommandItem_Search' if len(calls)==2 else 'ctl04$ctlDataPagerDetay$btnNext'])
+            return httpx.Response(200,text=page('000000000'+str(len(calls)),len(calls)==2))
+        with httpx.Client(transport=httpx.MockTransport(handler)) as c, patch.object(iskur.time,'sleep'):
+            rows,status,detail=iskur.scan(c)
+        self.assertEqual(status,'tamam',detail)
+        self.assertEqual(len(rows),2)
+        self.assertEqual(rows[0]['iskur_liste']['kadro_sayisi'],3)
+        self.assertEqual(rows[0]['iskur_liste']['ilan_turu'],'isci')
+        self.assertEqual(rows[0]['iskur_liste']['iller'],['ANKARA'])
+        self.assertTrue(rows[0]['ilan_linki'].startswith('https://'))
+
+    def test_iskur_access_error_is_not_empty_success(self):
+        import iskur
+        with httpx.Client(transport=httpx.MockTransport(lambda req:httpx.Response(403))) as c:
+            rows,status,_=iskur.scan(c)
+        self.assertEqual((rows,status),([], 'hata'))
+
     def test_official_index_institution_labels(self):
         base = 'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4.htm'
         html = '''<a href="20261228-4-1.pdf">Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığından:</a>
