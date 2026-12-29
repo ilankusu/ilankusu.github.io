@@ -37,12 +37,13 @@ async function sayfa(url) {
   return r.text();
 }
 try {
-  const h = await sayfa('https://www.osym.gov.tr/');
+  const h = await sayfa('https://www.osym.gov.tr/Home/KarsilamaSonrasiIndex');
   for (const m of h.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
     const t = metin(m[2]);
     if (t.length > 20 && /KPSS|EKPSS|tercih kılavuz|yerleştirme sonuç|branş bazında|KPSS-?\s?\d{4}\/\d/i.test(t) && !/kullanıcı kılavuzu|sınav merkez/i.test(t))
       ekle('ÖSYM', t, new URL(m[1], 'https://www.osym.gov.tr/').href);
   }
+  if (!ogeler.some(o => o.kaynak === 'ÖSYM')) throw new Error('Duyuru bağlantısı doğrulanamadı; önceki kayıtlar korunuyor');
   rapor.push('ÖSYM: ' + ogeler.filter(o => o.kaynak === 'ÖSYM').length + ' KPSS duyurusu');
 } catch (e) { rapor.push('ÖSYM alınamadı: ' + e.message); for (const o of eski.ogeler || []) if (o.kaynak === 'ÖSYM') ogeler.push(o); }
 try {
@@ -51,6 +52,7 @@ try {
     const t = metin(m[2]);
     if (t.length > 25 && /TEMİN|ALIM|İLAN|ÇAĞRI|SONUÇ/i.test(t) && /\d{4}|TEMİN/i.test(t)) ekle('MSB', t, new URL(m[1], 'https://personeltemin.msb.gov.tr/').href);
   }
+  if (!ogeler.some(o => o.kaynak === 'MSB')) throw new Error('Duyuru bağlantısı doğrulanamadı; önceki kayıtlar korunuyor');
   rapor.push('MSB: ' + ogeler.filter(o => o.kaynak === 'MSB').length + ' duyuru');
 } catch (e) { rapor.push('MSB alınamadı: ' + e.message + (e.cause ? ' (' + (e.cause.code || '') + ' ' + (e.cause.message || '') + ')' : '')); for (const o of eski.ogeler || []) if (o.kaynak === 'MSB') ogeler.push(o); }
 // İlk kez kurulurken eski duyuruları "yeni" saymamak için ilk görülme tarihini geçmişe çek
