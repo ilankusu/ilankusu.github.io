@@ -33,7 +33,7 @@ DURUM_DOSYASI = KOK_DIZIN / "scraper" / "gorulen-ilanlar.json"
 SON_TARAMA_DOSYASI = KOK_DIZIN / "data" / "son-tarama.json"
 
 PERSONEL_ANAHTAR = re.compile(
-    r"(personel\s+al[ıi]m|sözleşmeli\s+personel|giriş\s+s[ıi]nav[ıi]|memur\s+al[ıi]m|işçi\s+al[ıi]m|uzman\s+yard[ıi]mc[ıi]|müfettiş\s+yard[ıi]mc[ıi]|zabıta|itfaiye|temin\s+ilan)",
+    r"(personel\s+al[ıi]m|sözleşmeli\s+personel|giriş\s+s[ıi]nav[ıi]|memur\s+al[ıi]m|işçi\s+al[ıi]m|daimi\s+işçi|sürekli\s+işçi|uzman\s+yard[ıi]mc[ıi]|müfettiş\s+yard[ıi]mc[ıi]|denetçi\s+yard[ıi]mc[ıi]|zabıta|itfaiye|temin\s+ilan|kadrolu)",
     re.IGNORECASE,
 )
 HARIC_ANAHTAR = re.compile(
@@ -91,41 +91,43 @@ def mevcut_anahtarlar_db(sb) -> set[str]:
 # ---------------------------------------------------------------------------
 def kariyer_kapisi_tara(client: httpx.Client) -> list[dict[str, Any]]:
     adaylar: list[dict[str, Any]] = []
-    try:
-        r = client.post(
-            "https://api.kariyerkapisi.gov.tr/api/ilan/SearchIlanPublic",
-            json={"krM_ID": 0, "searchText": "", "il": "0", "ilanTuru": "0"},
-            headers={
-                **HEADERS,
-                "Origin": "https://kariyerkapisi.gov.tr",
-                "Referer": "https://kariyerkapisi.gov.tr/isealim",
-            },
-            timeout=30,
-        )
-        r.raise_for_status()
-        veri = r.json()
-        liste = veri if isinstance(veri, list) else (veri.get("data") or veri.get("result") or [])
-        for x in liste:
-            guid = x.get("guid")
-            if not guid:
-                continue
-            baslik = f"{x.get('kurumAdi', '')} - {x.get('ilanBaslik', '')}".strip(" -")
-            if HARIC_ANAHTAR.search(baslik):
-                continue
-            ilan_url = f"https://kariyerkapisi.gov.tr/isealim/IlanDetay?ilanGuid={guid}"
-            adaylar.append(
-                {
-                    "benzersiz_anahtar": f"kk:{guid}",
-                    "kaynak": "kariyer_kapisi",
-                    "baslik": baslik,
-                    "ilan_linki": ilan_url,
-                    "guid": guid,
-                    "bas_tarih": x.get("basTarih"),
-                    "bit_tarih": x.get("bitTarih"),
-                }
+    for deneme in range(2):
+        try:
+            r = client.post(
+                "https://api.kariyerkapisi.gov.tr/api/ilan/SearchIlanPublic",
+                json={"krM_ID": 0, "searchText": "", "il": "0", "ilanTuru": "0"},
+                headers={
+                    **HEADERS,
+                    "Origin": "https://kariyerkapisi.gov.tr",
+                    "Referer": "https://kariyerkapisi.gov.tr/isealim",
+                },
+                timeout=60,
             )
-    except Exception as exc:
-        print(f"[UYARI] Kariyer Kapısı taranamadı: {exc}")
+            r.raise_for_status()
+            veri = r.json()
+            liste = veri if isinstance(veri, list) else (veri.get("data") or veri.get("result") or [])
+            for x in liste:
+                guid = x.get("guid")
+                if not guid:
+                    continue
+                baslik = f"{x.get('kurumAdi', '')} - {x.get('ilanBaslik', '')}".strip(" -")
+                if HARIC_ANAHTAR.search(baslik):
+                    continue
+                ilan_url = f"https://kariyerkapisi.gov.tr/isealim/IlanDetay?ilanGuid={guid}"
+                adaylar.append(
+                    {
+                        "benzersiz_anahtar": f"kk:{guid}",
+                        "kaynak": "kariyer_kapisi",
+                        "baslik": baslik,
+                        "ilan_linki": ilan_url,
+                        "guid": guid,
+                        "bas_tarih": x.get("basTarih"),
+                        "bit_tarih": x.get("bitTarih"),
+                    }
+                )
+            return adaylar
+        except Exception as exc:
+            print(f"[UYARI] Kariyer Kapısı taranamadı (deneme {deneme + 1}/2): {exc}")
     return adaylar
 
 
@@ -231,7 +233,40 @@ def iskur_tara(client: httpx.Client) -> list[dict[str, Any]]:
 
 
 # ---------------------------------------------------------------------------
-# 4) EŞLEŞEN KULLANICILARA ANLIK BİLDİRİM (ONESIGNAL)
+# 4) SBB KAMU İLANLARI TARAYICI
+# ---------------------------------------------------------------------------
+def sbb_tara(client: httpx.Client) -> list[dict[str, Any]]:
+    adaylar: list[dict[str, Any]] = []
+    url = "https://kamuilan.sbb.gov.tr/"
+    try:
+        r = client.get(url, headers=HEADERS, timeout=30)
+        if r.status_code != 200:
+            print(f"[UYARI] SBB Kamu İlanları HTTP {r.status_code}")
+            return adaylar
+        soup = BeautifulSoup(r.text, "html.parser")
+        for a in soup.find_all("a", href=True):
+            baslik = " ".join(a.get_text(" ", strip=True).split())
+            if len(baslik) < 15:
+                continue
+            if not PERSONEL_ANAHTAR.search(baslik) or HARIC_ANAHTAR.search(baslik):
+                continue
+            tam_url = urljoin(url, a["href"])
+            adaylar.append(
+                {
+                    "benzersiz_anahtar": f"sbb:{url_hash(tam_url)}",
+                    "kaynak": "sbb_kamuilan",
+                    "baslik": baslik,
+                    "ilan_linki": tam_url,
+                    "pdf_url": tam_url if tam_url.lower().endswith(".pdf") else None,
+                }
+            )
+    except Exception as exc:
+        print(f"[UYARI] SBB Kamu İlanları taranamadı: {exc}")
+    return adaylar
+
+
+# ---------------------------------------------------------------------------
+# 5) EŞLEŞEN KULLANICILARA ANLIK BİLDİRİM (ONESIGNAL)
 # ---------------------------------------------------------------------------
 def uyumlu_kullanicilara_bildir(sb, ilan_satiri: dict[str, Any]) -> None:
     app_id = os.getenv("ONESIGNAL_APP_ID", "3585a908-ea11-4c29-809e-ee6643dfc968")
@@ -303,11 +338,12 @@ def calistir() -> None:
     arsivlenen = 0
 
     with httpx.Client(follow_redirects=True, headers=HEADERS) as client:
-        tum_adaylar = (
-            kariyer_kapisi_tara(client)
-            + resmi_gazete_tara(client)
-            + iskur_tara(client)
-        )
+        kk = kariyer_kapisi_tara(client)
+        rg = resmi_gazete_tara(client)
+        isk = iskur_tara(client)
+        sbb = sbb_tara(client)
+        print(f"[KAYNAK] KK={len(kk)} | RG={len(rg)} | İŞKUR={len(isk)} | SBB={len(sbb)}")
+        tum_adaylar = kk + rg + isk + sbb
         taranan_aday = len(tum_adaylar)
         print(f"[TARAMA] Toplam {taranan_aday} aday ilan bulundu.")
 

@@ -1,9 +1,43 @@
-{
+﻿{
     "meta":  {
                  "aciklama":  "İşçi ve diğer daimi kamu ilanları (aylık net yaklaşık 65 bin TL ve üstü). Geçici, TYP/İUP ve belediye şirketi ilanları yer almaz.",
-                 "sonKontrol":  "2026-12-24T22:30:25+03:00"
+                 "sonKontrol":  "2026-12-29T10:30:00+03:00"
              },
     "ilanlar":  [
+                    {
+                        "id":  "kegm-isci-48",
+                        "kategori":  "isci",
+                        "kurum":  "Kıyı Emniyeti Genel Müdürlüğü (KEGM)",
+                        "baslik":  "Daimi işçi alımı (ikinci kaptan, ikinci mühendis, gemici, yağcı)",
+                        "kadroSayisi":  48,
+                        "iller":  [
+                                      "İstanbul"
+                                  ],
+                        "secim":  "Kadroya göre KPSS P3 veya İŞKUR kura",
+                        "baslangic":  "2026-12-28",
+                        "bitis":  "2027-01-04T23:59:00+03:00",
+                        "aciklama":  "28 Aralık 2026 Resmî Gazete ilanıyla duyurulan daimi işçi alımı. Başvurular İŞKUR e-Şube üzerinden yapılır.",
+                        "kaynakUrl":  "https://esube.iskur.gov.tr",
+                        "eklenme":  "2026-12-28"
+                    },
+                    {
+                        "id":  "turkseker-isci-259",
+                        "kategori":  "isci",
+                        "kurum":  "Türkiye Şeker Fabrikaları A.Ş. (TÜRKŞEKER)",
+                        "baslik":  "Sürekli işçi alımı (200 daimi, 50 engelli/eski hükümlü, 9 makine fabrikası)",
+                        "kadroSayisi":  259,
+                        "iller":  [
+                                      "14 İl",
+                                      "Ankara",
+                                      "Tokat"
+                                  ],
+                        "secim":  "KPSS yok; noter kurası",
+                        "baslangic":  "2026-12-28",
+                        "bitis":  "2027-01-04T23:59:00+03:00",
+                        "aciklama":  "14 şeker fabrikası ile Ankara ve Turhal makine fabrikalarında istihdam edilmek üzere sürekli işçi alımı. Başvurular İŞKUR e-Şube üzerinden alınır.",
+                        "kaynakUrl":  "https://esube.iskur.gov.tr",
+                        "eklenme":  "2026-12-28"
+                    },
                     {
                         "id":  "saglik-isci-8939",
                         "kategori":  "isci",
