@@ -22,3 +22,21 @@ vm.runInContext('asistanDurum("ornek","")',ctx);
 assert.doesNotMatch(el.innerHTML,/Örnek ilan/);
 console.log('Asistan: web/PWA eşitliği, betik söz dizimi, kayıt, sonuç, arşiv, atama ve kaldırma testleri geçti.');
 
+
+// Regression: live site's actual startup used to archive favorites before the account was initialized.
+const boot=h.slice(h.indexOf('async function baslat() {'),h.indexOf('  baslat();'));
+assert.ok(boot.indexOf('hesapYukle();') < boot.indexOf('olaylariBagla();'));
+assert.ok(boot.indexOf('hesapYukle();') < boot.indexOf('await veriYukle()'));
+const account=h.slice(h.indexOf('  const HESAP_ANAHTAR'),h.indexOf('  function hesapKaydet'));
+const archive=h.slice(h.indexOf('  function zamaniGecenleriAyir'),h.indexOf('  function tarihIzle'));
+const data=JSON.parse(fs.readFileSync('data/ilanlar.json','utf8'));
+for (const saved of [null,{aktif:null,profiller:[],misafir:{favoriler:{[data.ilanlar[0].id]:true}}}]) {
+  const jar=new Map(); if(saved)jar.set('kr-hesap-v1',JSON.stringify(saved));
+  const state={hesap:null,ilanlar:data.ilanlar,meta:{}};
+  const c=vm.createContext({S:state,Date,URL,puanGoc:p=>p,sureIcinde:()=>true,localStorage:{getItem:k=>jar.get(k),setItem:(k,v)=>jar.set(k,v)},depoOku:k=>JSON.parse(jar.get(k)||'null'),depoYaz:(k,v)=>jar.set(k,JSON.stringify(v))});
+  vm.runInContext(account+stageCode+code+archive+'\n zamaniGecenleriAyir();',c);
+  assert.ok(state.hesap,'Kova ilk açılışta güvenli hazırlanır');
+  assert.equal(state.ilanlar.length,data.ilanlar.length);
+  if(saved)assert.ok(JSON.parse(jar.get('ik-asistan-kayit-v1'))[data.ilanlar[0].id]);
+}
+console.log('İlk açılış, misafir ve kayıtlı favori arşivleme regresyon testi geçti.');
