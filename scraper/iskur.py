@@ -105,3 +105,22 @@ def scan(client):
         raise ValueError('Sayfa güvenlik sınırı aşıldı')
     except Exception as exc:
         return list(rows.values()), 'eksik' if rows else 'hata', f'{type(exc).__name__}: {str(exc)[:180]}'
+
+
+def verified_education(client, link):
+    """Only an explicit equal minimum/maximum level is used for notification targeting."""
+    try:
+        response = client.get(link, timeout=12)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.content,'html.parser')
+        levels = []
+        for suffix in ('ctlRowOgrenimBilgileriAsgariOgrenimSeviye','ctlRowOgrenimBilgileriAzamiOgrenimSeviye'):
+            tr = soup.select_one(f'tr[id$="{suffix}"]')
+            cells = tr.find_all('td') if tr else []
+            levels.append(cells[-1].get_text(' ',strip=True) if cells else '')
+        mapping = {'Ortaöğretim (Lise ve Dengi)':'ortaogretim','Önlisans':'onlisans','Ön Lisans':'onlisans','Lisans':'lisans'}
+        if levels[0] == levels[1] and levels[0] in mapping:
+            return [mapping[levels[0]]]
+    except Exception:
+        pass
+    return []
