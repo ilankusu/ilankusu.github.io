@@ -1,29 +1,407 @@
 {
-    "zaman":  "2026-12-17T15:25:00+03:00",
-    "ogeler":  [
-                   {
-                       "kaynak":  "ÖSYM",
-                       "baslik":  "KPSS-2026/2: Tercih Kılavuzu Yayımlandı (17–24 Aralık 2026)",
-                       "url":  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
-                       "ilk":  "2026-12-17T14:45:00+03:00"
-                   },
-                   {
-                       "kaynak":  "ÖSYM",
-                       "baslik":  "2026-TUS 2. Dönem: Ek Yerleştirme Sonuçları Açıklandı",
-                       "url":  "https://www.osym.gov.tr/2026-tus-2-donem-ek-yerlestirme-sonuclari-aciklandi",
-                       "ilk":  "2026-12-03T12:33:30.863Z"
-                   },
-                   {
-                       "kaynak":  "ÖSYM",
-                       "baslik":  "2026 Zorunlu Yabancı Dil Hazırlık Sınıflarında Başarısız Olan Öğrencilerin Türkçe Öğretim Yapan Yükseköğretim Programlarına Yerleştirme Sonuçları Açıklandı",
-                       "url":  "https://www.osym.gov.tr/2026-zorunlu-yabanci-dil-hazirlik-siniflarinda-basarisiz-olan-ogrencilerin-turkce-ogretim-yapan-yuksekogretim-programlarina-yerlestirme-sonuclari-aciklandi",
-                       "ilk":  "2026-12-01T12:30:08.528Z"
-                   },
-                   {
-                       "kaynak":  "ÖSYM",
-                       "baslik":  "2026 KPSS Ortaöğretim Sınavı: Branş Bazında Sıralamalar",
-                       "url":  "https://www.osym.gov.tr/2026-kpss-ortaogretim-sinavi-brans-bazinda-siralamalar",
-                       "ilk":  "2000-01-01T00:00:00Z"
-                   }
-               ]
+ "zaman": "2026-12-29T22:13:02.089Z",
+ "ogeler": [
+  {
+   "kaynak": "ÖSYM",
+   "baslik": "KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Personel Pozisyonlarına Yerleştirme Yapmak İçin Adaylardan Tercih Alınması",
+   "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
+   "ilk": "2026-12-29T22:13:02.089Z"
+  },
+  {
+   "kaynak": "ÖSYM",
+   "baslik": "KPSS-2026/2: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Sonuçları Açıklandı",
+   "url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-sonuclari-aciklandi",
+   "ilk": "2026-12-29T22:13:02.089Z"
+  },
+  {
+   "kaynak": "ÖSYM",
+   "baslik": "2026-EUS: Yerleştirme Sonuçları Açıklandı",
+   "url": "https://www.osym.gov.tr/2026-eus-yerlestirme-sonuclari-aciklandi",
+   "ilk": "2026-12-29T22:13:02.089Z"
+  },
+  {
+   "kaynak": "ÖSYM",
+   "baslik": "2026-DUS 2. Dönem: Yerleştirme Sonuçları Açıklandı",
+   "url": "https://www.osym.gov.tr/2026-dus-2-donem-yerlestirme-sonuclari-aciklandi",
+   "ilk": "2026-12-29T22:13:02.089Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "2025 YILI SÖZLEŞMELİ YURT YÖNETİM PERSONELİ ALIMI SÖZLÜ SINAV SONUÇ DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/HaberDetaylari/10003/1/294233/2025-yili-sozlesmeli-yurt-yonetim-personeli-alimi-sozlu-sinav-sonuc-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "2025 YILI SÖZLEŞMELİ YURT YÖNETİM PERSONELİ ALIMI SÖZLÜ SINAV DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/HaberDetaylari/10003/1/293980/2025-yili-sozlesmeli-yurt-yonetim-personeli-alimi-sozlu-sinav-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "12 Kasım 2025 Çarşamba 2025 YILI SÖZLEŞMELİ YURT YÖNETİM PERSONELİ ALIMI SÖZLÜ SINAV SONUÇ DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/HaberDetaylari/1/294233/2025-yili-sozlesmeli-yurt-yonetim-personeli-alimi-sozlu-sinav-sonuc-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "24 Eylül 2025 Çarşamba 2025 YILI SÖZLEŞMELİ YURT YÖNETİM PERSONELİ ALIMI SÖZLÜ SINAV DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/HaberDetaylari/1/293980/2025-yili-sozlesmeli-yurt-yonetim-personeli-alimi-sozlu-sinav-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "2 Eylül 2025 Salı 2025 YILI SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ VE DESTEK PERSONELİ (BAKIM-ONARIM) ALIMI BAŞVURU VE YERLEŞTİRME SONUÇ DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/HaberDetaylari/1/294005/2025-yili-sozlesmeli-koruma-ve-guvenlik-gorevlisi-ve-destek-personeli-bakim-onarim-alimi-basvuru-ve-yerlestirme-sonuc-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "29 Ağustos 2025 Cuma 2025 YILI SÖZLEŞMELİ DESTEK PERSONELİ (TEMİZLİK) ALIMI BAŞVURU VE YERLEŞTİRME SONUÇ DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/HaberDetaylari/1/294006/2025-yili-sozlesmeli-destek-personeli-temizlik-alimi-basvuru-ve-yerlestirme-sonuc-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "20 Ağustos 2025 Çarşamba 2025 YILI SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMI SÖZLÜ/UYGULAMALI SINAV SONUÇ DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/HaberDetaylari/1/294007/2025-yili-sozlesmeli-bilisim-personeli-alimi-sozlu-uygulamali-sinav-sonuc-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "16 ARALIK 2026 ÇARŞAMBA 2026 YILI SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMI SÖZLÜ/UYGULAMALI SINAV SONUÇ DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/Duyuru/305899/2026-yili-sozlesmeli-bilisim-personeli-alimi-sozlu-uygulamali-sinav-sonuc-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "12 KASIM 2026 PERŞEMBE 2026 YILI GÖREVDE YÜKSELME VE ÜNVAN DEĞİŞİKLİĞİ SINAVI SÖZLÜ SINAV DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/Duyuru/305417/2026-yili-gorevde-yukselme-ve-unvan-degisikligi-sinavi-sozlu-sinav-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "23 EKİM 2026 CUMA 2026 YILI SÖZLEŞMELİ DİYETİSYEN, PSİKOLOG VE SOSYAL ÇALIŞMACI ALIMI SÖZLÜ SINAV DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/Duyuru/304949/2026-yili-sozlesmeli-diyetisyen-psikolog-ve-sosyal-calismaci-alimi-sozlu-sinav-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Gençlik ve Spor Bakanlığı",
+   "baslik": "2 EKİM 2026 CUMA 2026 YILI SÖZLEŞMELİ YURT YÖNETİM PERSONELİ VE GENÇLİK ÇALIŞANI ALIMI SÖZLÜ SINAV DUYURUSU",
+   "url": "https://pgm.gsb.gov.tr/Duyuru/303334/2026-yili-sozlesmeli-yurt-yonetim-personeli-ve-genclik-calisani-alimi-sozlu-sinav-duyurusu.aspx",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Adalet Bakanlığı",
+   "baslik": "20 – 21 ARALIK 2025 / 21 – 22 ARALIK 2024 (SORU İPTALİ) HÂKİM VE SAVCI YARDIMCILIĞI MÜLAKAT SONUÇLARI DUYURUSU",
+   "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/20-21-aralik-2025-21-22-aralik-2024-soru-iptali-h-kim-ve-savci-yardimciligi-mulaka01072026060804",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Adalet Bakanlığı",
+   "baslik": "Hâkim ve Savcı Yardımcılığı Yazılı Yarışma Sınavı Mülakat Tarihi Güncellemesi (20–21 Aralık 2025)",
+   "url": "https://pgm.adalet.gov.tr/Home/SayfaDetay/h-kim-ve-savci-yardimciligi-yazili-yarisma-sinavi-mulakat-tarihi-guncellemesi-20-21-aralik-202523032026042458",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "Diğer Hizmet Sınıfları ve İşçi Atama Daire Başkanlığı",
+   "url": "https://yhgm.saglik.gov.tr/TR-34885/diger-hizmet-siniflari-ve-isci-atama-daire-baskanligi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "Diğer Sağlık Personeli Atama Daire Başkanlığı",
+   "url": "https://yhgm.saglik.gov.tr/TR-34886/diger-saglik-personeli-atama-daire-baskanligi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "Ebe Hemşire Atama Daire Başkanlığı",
+   "url": "https://yhgm.saglik.gov.tr/TR-34888/ebe-hemsire-atama-daire-baskanligi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "Merkez Teşkilat Atama Daire Başkanlığı",
+   "url": "https://yhgm.saglik.gov.tr/TR-34896/merkez-teskilat-atama-daire-baskanligi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "Sözleşmeli Yönetici Atama Daire Başkanlığı",
+   "url": "https://yhgm.saglik.gov.tr/TR-104823/sozlesmeli-yonetici-atama-daire-baskanligi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "Stratejik Personel Atama Daire Başkanlığı",
+   "url": "https://yhgm.saglik.gov.tr/TR-34892/stratejik-personel-atama-daire-baskanligi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "İlk Defa ve Yeniden Atama Kuraları",
+   "url": "https://yhgm.saglik.gov.tr/TR-12070/ilk-defa-ve-yeniden-atama-kuralari.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "Kurumlararası Naklen Atama Kuraları",
+   "url": "https://yhgm.saglik.gov.tr/TR-12064/kurumlararasi-naklen-atama-kuralari.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "İstifa Sonrası Yeniden Atama Kuraları",
+   "url": "https://yhgm.saglik.gov.tr/TR-12087/istifa-sonrasi-yeniden-atama-kuralari.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "Sözleşmeli Personel Kuraları",
+   "url": "https://yhgm.saglik.gov.tr/TR-12092/sozlesmeli-personel-kuralari.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2026 Yılı 3. Dönem İlk Defa ve Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-121745/2026-yili-3-donem-ilk-defa-ve-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2026 Yılı 2. Dönem İlk Defa ve Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-118266/2026-yili-2-donem-ilk-defa-ve-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2026 Yılı İlk Defa ve Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-117012/2026-yili-ilk-defa-ve-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2025 Yılı 2. Dönem İlk Defa ve Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-110863/2025-yili-2-donem-ilk-defa-ve-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2025 Yılı İlk Defa ve Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-107755/2025-yili-ilk-defa-ve-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2024 Yılı 3.Dönem İlk Defa ve Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-106195/2024-yili-3donem-ilk-defa-ve-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2024 Yılı 2.Dönem İlk Defa ve Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-105810/2024-yili-2donem-ilk-defa-ve-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2021 Yılı 65-72 Yaş Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-82504/2021-yili-65-72-yas-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2019 Yılı 65-72 Yaş Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-58127/2019-yili-65-72-yas-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2018 Yılı 2.Dönem 65-72 Yaş Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-40400/2018-yili-2donem-65-72-yas-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2018 Yılı 65-72 Yaş Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-32532/2018-yili-65-72-yas-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2021 Yılı 2. Dönem 65-72 Yaş Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-86808/2021-yili-2-donem-65-72-yas-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2022 Yılı 65-72 Yaş Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-87559/2022-yili-65-72-yas-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2023 Yılı 65-72 Yaş Yeniden Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-95092/2023-yili-65-72-yas-yeniden-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2016 Yılı Kurumlar Arası Naklen Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-12069/2016-yili-kurumlar-arasi-naklen-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2015 Yılı Kurumlar Arası Naklen Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-12068/2015-yili-kurumlar-arasi-naklen-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2014 Yılı Kurumlararası Naklen Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-12067/2014-yili-kurumlararasi-naklen-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2013 Yılı 2.Dönem Kurumlar Arası Naklen Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-12066/2013-yili-2donem-kurumlar-arasi-naklen-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2013 Yılı Şubat Dönemi Kurumlar Arası Naklen Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-12065/2013-yili-subat-donemi-kurumlar-arasi-naklen-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2026 Yılı İstifa Sonrası Yeniden (Açıktan) Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-118906/2026-yili-istifa-sonrasi-yeniden-aciktan-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2025 Yılı İstifa Sonrası Yeniden (Açıktan) Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-110119/2025-yili-istifa-sonrasi-yeniden-aciktan-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2024 Yılı İstifa Sonrası Yeniden (Açıktan) Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-104837/2024-yili-istifa-sonrasi-yeniden-aciktan-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2023 Yılı 2. Dönem İstifa Sonrası Yeniden (Açıktan) Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-100971/2023-yili-2-donem-istifa-sonrasi-yeniden-aciktan-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2023 Yılı İstifa Sonrası Yeniden (Açıktan) Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-95444/2023-yili-istifa-sonrasi-yeniden-aciktan-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2022 Yılı 2. Dönem İstifa Sonrası Yeniden (Açıktan) Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-92913/2022-yili-2-donem-istifa-sonrasi-yeniden-aciktan-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2022 Yılı İstifa Sonrası Yeniden (Açıktan) Atama Kurası",
+   "url": "https://yhgm.saglik.gov.tr/TR-89610/2022-yili-istifa-sonrasi-yeniden-aciktan-atama-kurasi.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2026 Yılı 2.Dönem Ataması Kurayla Yapılanlara İlişkin Unvan Değişikliği Kurası (Uzman Tabip, Uzman (TUTG), Uzman Diş Tabibi, Tabip, Diş Tabibi ve Eczacı Olarak Atanacaklar İçin)",
+   "url": "https://yhgm.saglik.gov.tr/TR-127026/2026-yili-2donem-atamasi-kurayla-yapilanlara-iliskin-unvan-degisikligi-kurasi-uzman-tabip-uzman-tutg-uzman-dis-tabibi-tabip-dis-tabibi-ve-eczaci-olarak-atanacaklar-icin.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2026 Yılı Ataması Kurayla Yapılanlara İlişkin Unvan Değişikliği Kurası (Uzman Tabip, Uzman (TUTG), Uzman Diş Tabibi, Tabip, Diş Tabibi ve Eczacı Olarak Atanacaklar İçin)",
+   "url": "https://yhgm.saglik.gov.tr/TR-117716/2026-yili-atamasi-kurayla-yapilanlara-iliskin-unvan-degisikligi-kurasi-uzman-tabip-uzman-tutg-uzman-dis-tabibi-tabip-dis-tabibi-ve-eczaci-olarak-atanacaklar-icin.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2025 Yılı 2. Dönem Ataması Kurayla Yapılanlara İlişkin Unvan Değişikliği Kurası (Uzman Tabip, Uzman (TUTG), Uzman Diş Tabibi, Tabip, Diş Tabibi ve Eczacı Olarak Atanacaklar İçin)",
+   "url": "https://yhgm.saglik.gov.tr/TR-111570/2025-yili-2-donem-atamasi-kurayla-yapilanlara-iliskin-unvan-degisikligi-kurasi-uzman-tabip-uzman-tutg-uzman-dis-tabibi-tabip-dis-tabibi-ve-eczaci-olarak-atanacaklar-icin.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Sağlık Bakanlığı",
+   "baslik": "2025 Yılı Ataması Kurayla Yapılanlara İlişkin Unvan Değişikliği Kurası (Uzman Tabip, Uzman (TUTG), Uzman Diş Tabibi, Tabip, Diş Tabibi ve Eczacı Olarak Atanacaklar İçin)",
+   "url": "https://yhgm.saglik.gov.tr/TR-108363/2025-yili-atamasi-kurayla-yapilanlara-iliskin-unvan-degisikligi-kurasi-uzman-tabip-uzman-tutg-uzman-dis-tabibi-tabip-dis-tabibi-ve-eczaci-olarak-atanacaklar-icin.html",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Kıyı Emniyeti",
+   "baslik": "21-25 ARALIK 2026 TARİHLERİNDE İLAN EDİLEN ÇEŞİTLİ ÜNVANLARDA PERSONEL ALIMINA DAİR EVRAK TESLİMİ HAKKINDA DUYURU",
+   "url": "https://www.kiyiemniyeti.gov.tr/AnnouncementDetail/10780/2125-ARALIK-2026-TARIHLERINDE-ILAN-EDILEN-CESITLI-UNVANLARDA-PERSONEL-ALIMINA-DAIR-EVRAK-TESLIMI-HAKKINDA-DUYURU",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Kıyı Emniyeti",
+   "baslik": "GEMİCİ VE MÜHENDİS ÜNVANLARINDA İŞE GİRMEYE HAK KAZANAN ADAYLARIN EVRAK TESLİMİ HAKKINDA DUYURU",
+   "url": "https://www.kiyiemniyeti.gov.tr/AnnouncementDetail/10778/GEMICI-VE-MUHENDIS-UNVANLARINDA-ISE-GIRMEYE-HAK-KAZANAN-ADAYLARIN-EVRAK-TESLIMI-HAKKINDA-DUYURU",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Kıyı Emniyeti",
+   "baslik": "GEMİCİ ÜNVANINDA İŞE GİRMEYE HAK KAZANAN ADAYLARIN EVRAK TESLİMİ HAKKINDA DUYURU",
+   "url": "https://www.kiyiemniyeti.gov.tr/AnnouncementDetail/10776/GEMICI-UNVANINDA-ISE-GIRMEYE-HAK-KAZANAN-ADAYLARIN-EVRAK-TESLIMI-HAKKINDA-DUYURU",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Kıyı Emniyeti",
+   "baslik": "19-23 EKİM 2026 TARİHLERİNDE İLAN EDİLEN ESKİ HÜKÜMLÜ/TMY KONTENJANINDA BÜRO PERSONELİ (MEMUR) ÜNVANINDA PERSONEL ALIMINA İLİŞKİN SÖZLÜ SINAV SONUCU VE ADAYLARDAN İSTENİLEN BELGELER",
+   "url": "https://www.kiyiemniyeti.gov.tr/AnnouncementDetail/10773/1923-EKIM-2026-TARIHLERINDE-ILAN-EDILEN-ESKI-HUKUMLU-TMY-KONTENJANINDA-BURO-PERSONELI-(MEMUR)-UNVANINDA-PERSONEL-ALIMINA-ILISKIN-SOZLU-SINAV-SONUCU-VE-ADAYLARDAN-ISTENILEN-BELGELER",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Kıyı Emniyeti",
+   "baslik": "19-23 EKİM 2026 TARİHLERİNDE İLAN EDİLEN DENİZ TRAFİK OPERATÖRÜ ÜNVANINDA PERSONEL ALIMINA İLİŞKİN SÖZLÜ SINAV SONUCU VE ADAYLARDAN İSTENİLEN BELGELER",
+   "url": "https://www.kiyiemniyeti.gov.tr/AnnouncementDetail/10772/1923-EKIM-2026-TARIHLERINDE-ILAN-EDILEN-DENIZ-TRAFIK-OPERATORU-UNVANINDA-PERSONEL-ALIMINA-ILISKIN-SOZLU-SINAV-SONUCU-VE-ADAYLARDAN-ISTENILEN-BELGELER",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Kıyı Emniyeti",
+   "baslik": "ÇEŞİTLİ ÜNVANLARDA İŞE GİRMEYE HAK KAZANAN ADAYLARIN EVRAK TESLİMİ HAKKINDA DUYURU",
+   "url": "https://www.kiyiemniyeti.gov.tr/AnnouncementDetail/10771/CESITLI-UNVANLARDA-ISE-GIRMEYE-HAK-KAZANAN-ADAYLARIN-EVRAK-TESLIMI-HAKKINDA-DUYURU",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Kıyı Emniyeti",
+   "baslik": "19-23 EKİM 2026 TARİHLERİNDE İLAN EDİLEN ENGELLİ KONTENJANINDA BÜRO PERSONELİ (MEMUR) ÜNVANINDA PERSONEL ALIMINA İLİŞKİN SÖZLÜ SINAV SONUCU VE ADAYLARDAN İSTENİLEN BELGELER",
+   "url": "https://www.kiyiemniyeti.gov.tr/AnnouncementDetail/10770/1923-EKIM-2026-TARIHLERINDE-ILAN-EDILEN-ENGELLI-KONTENJANINDA-BURO-PERSONELI-(MEMUR)-UNVANINDA-PERSONEL-ALIMINA-ILISKIN-SOZLU-SINAV-SONUCU-VE-ADAYLARDAN-ISTENILEN-BELGELER",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Kıyı Emniyeti",
+   "baslik": "19-23 EKİM 2026 TARİHLERİNDE İLAN EDİLEN ÇEŞİTLİ ÜNVANLARDA PERSONEL ALIMINA İLİŞKİN ADAY LİSTESİ VE SÖZLÜ SINAV (MÜLAKAT) TARİHİ",
+   "url": "https://www.kiyiemniyeti.gov.tr/AnnouncementDetail/10769/1923-EKIM-2026-TARIHLERINDE-ILAN-EDILEN-CESITLI-UNVANLARDA-PERSONEL-ALIMINA-ILISKIN-ADAY-LISTESI-VE-SOZLU-SINAV-(MULAKAT)-TARIHI",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Tarım ve Orman Bakanlığı",
+   "baslik": "Sosyal Tesisler İçin Belirli Süreli İş Sözleşmesi İşçi Alımı Kura Sonucu",
+   "url": "https://www.tarimorman.gov.tr/Duyuru/2773/Sosyal-Tesisler-Icin-Belirli-Sureli-Is-Sozlesmesi-Isci-Alimi-Kura-Sonucu",
+   "ilk": "2000-01-01T00:00:00Z"
+  },
+  {
+   "kaynak": "Tarım ve Orman Bakanlığı",
+   "baslik": "Sözleşmeli Bilişim Personeli Sözlü Sınav Sonuçları",
+   "url": "https://www.tarimorman.gov.tr/Duyuru/2768/Sozlesmeli-Bilisim-Personeli-Sozlu-Sinav-Sonuclari",
+   "ilk": "2000-01-01T00:00:00Z"
+  }
+ ]
 }
