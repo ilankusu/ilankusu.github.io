@@ -27,6 +27,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ai_parser import YapilandirilmisIlan, ilani_ayristir
+from iskur import scan as iskur_acik_scan
 
 ISTANBUL_TZ = timezone(timedelta(hours=3))
 UA = "Mozilla/5.0 (compatible; IlanKusuBot/1.0; +https://ilankusu.com)"
@@ -264,7 +265,7 @@ def resmi_gazete_tara(client: httpx.Client) -> list[dict[str, Any]]:
 # ---------------------------------------------------------------------------
 # 3) İŞKUR KAMU İLANLARI TARAYICI
 # ---------------------------------------------------------------------------
-def iskur_tara(client: httpx.Client) -> list[dict[str, Any]]:
+def iskur_duyurulari_tara(client: httpx.Client) -> list[dict[str, Any]]:
     adaylar: list[dict[str, Any]] = []
     url = "https://www.iskur.gov.tr/duyurular/"
     try:
@@ -286,12 +287,52 @@ def iskur_tara(client: httpx.Client) -> list[dict[str, Any]]:
                     "ilan_linki": tam_url,
                 }
             )
-        kaynak_durumu("iskur", "tamam" if adaylar else "eksik", len(adaylar),
+        kaynak_durumu("iskur_duyurular", "tamam" if adaylar else "eksik", len(adaylar),
                        "" if adaylar else "Uygun bağlantı bulunmadı; ilan yokluğu doğrulanamadı")
     except Exception as exc:
-        kaynak_durumu("iskur", "hata", len(adaylar), type(exc).__name__)
+        kaynak_durumu("iskur_duyurular", "hata", len(adaylar), type(exc).__name__)
         print(f"[UYARI] İŞKUR taranamadı: {exc}")
     return adaylar
+
+
+def iskur_tara(client: httpx.Client) -> list[dict[str, Any]]:
+    rows, status, detail = iskur_acik_scan(client)
+    kaynak_durumu('iskur', status, len(rows), detail)
+    return rows
+
+
+KURUM_KAYNAKLARI = {
+    'turkseker': 'https://www.turkseker.gov.tr/?MenuID=52&ModulID=9',
+    'saglik_yhgm': 'https://yhgm.saglik.gov.tr/',
+    'osym_duyuru': 'https://www.osym.gov.tr/',
+    'tarim_orman': 'https://www.tarimorman.gov.tr/',
+}
+
+
+def kurum_tara(client: httpx.Client, ad: str, url: str) -> list[dict[str, Any]]:
+    rows = {}
+    try:
+        response = client.get(url, timeout=httpx.Timeout(25, connect=8))
+        response.raise_for_status()
+        soup = BeautifulSoup(response.content, 'html.parser')
+        for a in soup.find_all('a', href=True):
+            title = ' '.join(a.get_text(' ', strip=True).split())
+            if not (PERSONEL_ANAHTAR.search(title) or re.search(r'(işçi\s+istihdam|tercih\s+alınması|personel\s+temin)',title,re.I)) or HARIC_ANAHTAR.search(title):
+                continue
+            if re.search(r'(sonu[cç]|sonuc|kura\s+(sonu[cç]|çekimi)|evrak\s+teslim|belge\s+teslim|yedek\s+aday)', title, re.I) and not re.search(r'(ba[şs]vuru.*ba[şs]la|ba[şs]vuru.*al[ıi]n)',title,re.I):
+                continue
+            link = urldefrag(urljoin(str(response.url),a['href']))[0]
+            u = urlparse(link)
+            if u.scheme != 'https' or u.hostname != urlparse(str(response.url)).hostname or not u.path or link == str(response.url):
+                continue
+            row = {'benzersiz_anahtar': f'{ad}:{url_hash(link)}', 'kaynak':ad,'baslik':title,'ilan_linki':link}
+            if u.path.lower().endswith('.pdf'):
+                row['pdf_url'] = link
+            rows[link] = row
+        kaynak_durumu(ad,'tamam' if rows else 'eksik',len(rows),'' if rows else 'Alım bağlantısı doğrulanamadı')
+    except Exception as exc:
+        kaynak_durumu(ad,'hata',len(rows),type(exc).__name__)
+    return list(rows.values())
 
 
 # ---------------------------------------------------------------------------
@@ -339,10 +380,12 @@ def kaynaklari_tara() -> list[dict[str, Any]]:
     def tara(fn):
         with httpx.Client(follow_redirects=True, headers=HEADERS) as client:
             return fn(client)
-    funcs = [kariyer_kapisi_tara, resmi_gazete_tara, iskur_tara, sbb_tara]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    funcs = [iskur_tara, kariyer_kapisi_tara, resmi_gazete_tara, sbb_tara] + [lambda c, a=a, u=u: kurum_tara(c,a,u) for a,u in KURUM_KAYNAKLARI.items()]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         gruplar = list(pool.map(tara, funcs))
-    return list({a["ilan_linki"]: a for grup in gruplar for a in grup}.values())
+    # Round-robin: a large source cannot starve the other sources.
+    from itertools import zip_longest
+    return list({a['ilan_linki']: a for grup in zip_longest(*gruplar) for a in grup if a is not None}.values())
 
 
 def bildirim_api_kontrol() -> bool:
@@ -488,9 +531,12 @@ def calistir() -> None:
                 isleme_hata += 1
                 print("[SCAN] Time budget reached; remaining candidates will be retried.")
                 break
+            liste_verisi = aday.get('iskur_liste')
             ham_metin = ""
             pdf_bytes = None
-            if aday["kaynak"] == "kariyer_kapisi":
+            if liste_verisi:
+                ham_metin = liste_verisi['ozet']
+            elif aday["kaynak"] == "kariyer_kapisi":
                 ham_metin = kariyer_kapisi_detay(client, aday["guid"])
             elif aday.get("pdf_url"):
                 try:
@@ -523,13 +569,13 @@ def calistir() -> None:
                 print(f"[UYARI] İlan içeriği alınamadı: {link}")
                 continue
 
-            if not os.getenv("GEMINI_API_KEY"):
+            if not liste_verisi and not os.getenv("GEMINI_API_KEY"):
                 isleme_hata += 1
                 print(f"[ATLA] GEMINI_API_KEY yok; yeni aday kaydedilmedi: {aday['baslik']}")
                 continue
 
             try:
-                parsed: YapilandirilmisIlan = ilani_ayristir(
+                parsed: YapilandirilmisIlan = YapilandirilmisIlan(kamu_personel_ilani_mi=True, ilan_linki=link, **liste_verisi) if liste_verisi else ilani_ayristir(
                     ilan_linki=link,
                     baslik=aday["baslik"],
                     ham_metin=ham_metin,
@@ -563,7 +609,7 @@ def calistir() -> None:
             satir = {
                 "benzersiz_anahtar": anahtar,
                 "ilan_linki": link,
-                "kaynak": aday["kaynak"],
+                "kaynak": aday["kaynak"] if aday["kaynak"] in ('kariyer_kapisi','resmi_gazete','iskur','osym','msb','jandarma') else ('osym' if aday["kaynak"] == 'osym_duyuru' else 'kurum'),
                 "kurum_adi": parsed.kurum_adi,
                 "kadro_unvani": parsed.kadro_unvani,
                 "kpss_turu": parsed.kpss_turu,
@@ -592,7 +638,9 @@ def calistir() -> None:
                     print(f"[HATA] Veritabanı kayıt sonucu boş: {link}")
                     continue
                 gorulen.update((anahtar, link))
-                if not kaydedilen.get("bildirim_gonderildi"):
+                # Public listing confirms title/date/count, not full eligibility. Do not
+                # send 79 catch-up alerts or claim an unknown profile is eligible.
+                if not liste_verisi and not kaydedilen.get("bildirim_gonderildi"):
                     bekleyen[str(kaydedilen["id"])] = {k: kaydedilen.get(k) for k in ("id", "kurum_adi", "kadro_unvani", "egitim_sartlari", "iller", "son_basvuru_tarihi")}
                     bekleyen_bildirimleri_kaydet(bekleyen)
             yeni_eklenen += 1
