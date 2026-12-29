@@ -1,27 +1,32 @@
 {
-  "son_kontrol": "2026-12-29T14:49:32+03:00",
-  "son_kontrol_metin": "29.12.2026 14:49",
+  "son_kontrol": "2026-12-29T17:19:55+03:00",
+  "son_kontrol_metin": "29.12.2026 17:19",
   "saat_dilimi": "Europe/Istanbul (UTC+3)",
-  "taranan_aday": 0,
-  "yeni_eklenen": 0,
+  "taranan_aday": 56,
+  "yeni_eklenen": 2,
   "arsivlenen": 0,
   "durum": "eksik",
   "kaynaklar": {
-    "kariyer_kapisi": {
-      "durum": "dogrulanamadi",
-      "aciklama": "Son taramada kaynak kapsamı kaydedilmedi"
-    },
-    "resmi_gazete": {
-      "durum": "dogrulanamadi",
-      "aciklama": "Son taramada kaynak kapsamı kaydedilmedi"
+    "sbb_kamuilan": {
+      "durum": "hata",
+      "aday": 0,
+      "aciklama": "HTTP 403; Resmî Gazete ve Kariyer Kapısı bağımsız taranır"
     },
     "iskur": {
-      "durum": "dogrulanamadi",
-      "aciklama": "Son taramada kaynak kapsamı kaydedilmedi"
+      "durum": "eksik",
+      "aday": 0,
+      "aciklama": "Uygun bağlantı bulunmadı; ilan yokluğu doğrulanamadı"
     },
-    "sbb_kamuilan": {
-      "durum": "dogrulanamadi",
-      "aciklama": "Son taramada kaynak kapsamı kaydedilmedi"
+    "resmi_gazete": {
+      "durum": "tamam",
+      "aday": 56,
+      "aciklama": ""
+    },
+    "kariyer_kapisi": {
+      "durum": "hata",
+      "aday": 0,
+      "aciklama": "ConnectTimeout"
     }
-  }
+  },
+  "isleme_hata": 1
 }
