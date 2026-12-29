@@ -2596,7 +2596,14 @@ function sinavsizMi(il) {
     const ana = y.includes('*') ? 'Türkiye geneli' : y.length ? y.join(', ') : 'İlanda belirtilmiş';
     return '<section class="yer-kutu"><span class="yer-ikon" aria-hidden="true">' + svgIkon('harita', 20) + '</span><div><small>Alım yapılan yer</small><b>' + esc(ana) + '</b>' + (il.yerNot ? '<p>' + esc(il.yerNot) + '</p>' : '') + '</div></section>';
   }
+  // Resmî Gazete PDF'leriyle birebir doğrulanmış elle hazırlanmış ilan eşleştirmeleri.
+  const RESMI_ILAN_ESLESME = {
+    'rg-75e626e07357681c2b28d24a': {id:'milli-saraylar-uzman-yrd-10',pdf:'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261229-4-1.pdf'},
+    'rg-93b7bef6e9ff8687843f8847': {id:'hmb-uzman-yrd-74',pdf:'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261229-4-3.pdf'}
+  };
   function detayCiz(id) {
+    const ana=RESMI_ILAN_ESLESME[id]?.id;
+    if(ana && S.ilanlar.some(x=>x.id===ana)) id=ana;
     const il = S.ilanlar.find(x => x.id === id);
     const el = $('#detay');
     if (!il) { S.secili=null; el.innerHTML = '<div class="detay-ic"><p>Bu ilan artık listede yok.</p><a href="#ilanlar">İlanlara dön</a></div>'; return; }
@@ -4751,7 +4758,7 @@ function robotCiz(){
     if (!list.length) { kap.innerHTML = '<p class="acik">' + (sec === 'takip' ? (Object.keys(fav).length ? 'Takip ettiğin ilanlar için henüz duyuru yok. Kurum sınav listesi, sonuç ya da belge teslimi duyurusu yayımlayınca burada görünür.' : 'Henüz takip ettiğin ilan yok. İlan sayfasındaki yıldızla takibe al; o ilanın duyuruları burada toplanır ve bildirim olarak gelir.') : 'Şu an gösterilecek duyuru yok.') + '</p>'; return; }
     const tarihY = t => { const x = new Date(t); return isNaN(x) || x.getFullYear() < 2001 ? '' : gunAyKisa(x); };
     kap.innerHTML = '<ul class="ar-duyuru-liste">' + list.slice(0, 40).map(x => { const tur = duyuruTuru(x.d); return '<li data-dtur="' + tur + '"><span class="ar-dtur">' + esc(DUYURU_TUR[tur]) + '</span><div><b>' + (x.d.url ? '<a href="' + esc(x.d.url) + '" target="_blank" rel="noopener">' + esc(x.d.baslik) + '</a>' : esc(x.d.baslik)) + '</b><span>' + esc(x.kurum) + (tarihY(x.tarih) ? ' · ' + esc(tarihY(x.tarih)) : '') + (x.il ? ' · <a href="#ilan-' + esc(x.il.id) + '">ilana git</a>' + (fav[x.il.id] ? ' · takipte' : '') : '') + '</span>' + (x.d.detay ? '<p class="ar-ddetay">' + esc(x.d.detay) + '</p>' : '') + ((x.d.kaynaklar || []).length ? '<p class="ar-dkaynak">Kaynak: ' + x.d.kaynaklar.map(k => '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a>').join(', ') + '</p>' : '') + '</div></li>'; }).join('') + '</ul>' +
-      '<p class="yardim">Kurum duyurularını resmî sitelerden her kontrolde ekliyorum; ÖSYM duyuruları günde üç kez kendiliğinden alınır. Bildirim almak için aşağıdaki tercihleri kullan.</p>';
+      '<p class="yardim">Kurum duyurularını resmî sitelerden her kontrolde ekliyorum; ÖSYM ve kurum duyuruları günde üç kez otomatik kontrol edilir. Bildirim almak için aşağıdaki tercihleri kullan.</p>';
   }
   function duyuruHtml(il) {
     const d = (il.duyurular || []).slice().sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)));
@@ -5067,6 +5074,7 @@ function robotCiz(){
     // Kullanıcı isteği (29 Kasım): yalnız memur ve sözleşmeli personel kadroları; işçi, ajans (iş sözleşmesi) ve proje personeli gösterilmez.
     const memurVeyaSozlesmeli = il => il.tur !== 'isci' && !/işçi|ajans personeli|iş kanunu|iş sözleşmesi|proje bazlı/i.test(il.statu || '');
     S.meta = ilan.meta || {}; S.ilanlar = (ilan.ilanlar || []).filter(memurVeyaSozlesmeli);
+    Object.values(RESMI_ILAN_ESLESME).forEach(({id,pdf})=>{const il=S.ilanlar.find(x=>x.id===id);if(!il)return;il.kaynaklar=il.kaynaklar||[];if(!il.kaynaklar.some(x=>x.url===pdf))il.kaynaklar.unshift({ad:'Resmî Gazete – ilan metni PDF',url:pdf});});
     // Supabase merkezi veritabanından canlı aktif ilanları birleştir (hata/çevrimdışı durumunda yerel JSON korunur)
     if (!MASAUSTU || window.ILANKUSU_YEREL) {
       try {
@@ -5086,6 +5094,8 @@ function robotCiz(){
           for (const row of rows || []) {
             const temizId = String(row.benzersiz_anahtar || '').replace(/^ik:/, '').replace(/[^a-zA-Z0-9_-]/g, '-');
             if (!temizId || mevcutId.has(temizId) || (row.ilan_linki && mevcutLink.has(row.ilan_linki))) continue;
+            const es=RESMI_ILAN_ESLESME[temizId];
+            if(es&&mevcutId.has(es.id)&&row.ilan_linki===es.pdf)continue;
             const hv = row.ham_veri || {};
             if (['isci','kit'].includes(hv.ilan_turu)) {
               S.digerCanli.push({id: temizId, kategori: hv.ilan_turu, kurum: row.kurum_adi || 'Kamu kurumu',
@@ -5110,7 +5120,7 @@ function robotCiz(){
               ikon: 'building',
               baslik: row.kadro_unvani || 'Personel alımı',
               kadroSayisi: row.kadro_sayisi || null,
-              posterAlt: 'kamu ilanı',
+              posterAlt: row.kadro_unvani || 'kamu ilanı',
               tur: kpssVar ? 'kpssli' : 'kpsssiz',
               statu: 'Kamu personeli',
               ogrenim: ogr,
