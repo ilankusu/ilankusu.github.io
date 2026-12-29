@@ -21,7 +21,7 @@ const APP_ID = '3585a908-ea11-4c29-809e-ee6643dfc968';
 const KEY = process.env.ONESIGNAL_API_KEY;
 // Alan adı değişirse depo ayarlarında SITE_URL değişkeni (Settings → Variables) tanımlanır.
 const SITE = (process.env.SITE_URL || 'https://ilankusu.com').replace(/\/?$/, '/');
-if (!KEY) { console.log('ONESIGNAL_API_KEY tanımlı değil; bildirim atlanıyor.'); process.exit(0); }
+if (!KEY) { console.error("ONESIGNAL_API_KEY missing."); process.exit(1); }
 
 const slug = t => String(t || '').toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Abonelerin anonim etiketleri: duzey (ortaogretim/onlisans/lisans/hepsi) ve il (il adı kısaltması ya da 'tum').
@@ -47,29 +47,37 @@ function hedefFiltre(il) {
   const f = kur(I);
   return f.length <= 190 ? f : kur([null]);
 }
-async function gonder(baslik, metin, url, filtre) {
+async function gonder(baslik, metin, url, filtre, testSubscription) {
   const r = await fetch('https://api.onesignal.com/notifications?c=push', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8', Authorization: 'Key ' + KEY },
     body: JSON.stringify({
-      app_id: APP_ID, target_channel: 'push', ...(filtre ? { filters: filtre } : { included_segments: ['Total Subscriptions'] }),
+      app_id: APP_ID, target_channel: 'push', ...(testSubscription ? { include_subscription_ids: [testSubscription] } : filtre ? { filters: filtre } : { included_segments: ['Total Subscriptions'] }),
       headings: { en: baslik, tr: baslik }, contents: { en: metin, tr: metin },
       url, chrome_web_icon: SITE + 'icons/icon-192.png', chrome_web_badge: SITE + 'icons/favicon-32.png'
     })
   });
-  const t = await r.text(); console.log(r.status, t);
-  if (!r.ok) process.exitCode = 1;
+  const result = await r.json().catch(() => ({})); console.log("OneSignal HTTP", r.status, "accepted:", Boolean(result.id));
+  if (!r.ok || (testSubscription && !result.id)) process.exitCode = 1;
 }
 
-if (process.env.TEST === 'etiket') {
-  for (const [ad, f] of [['duzey var', [{ field: 'tag', key: 'duzey', relation: 'exists' }]], ['duzey yok', [{ field: 'tag', key: 'duzey', relation: 'not_exists' }]]]) {
-    console.log('Deneme:', ad); await gonder('İlankuşu', 'Bildirim hedefleme testi (' + ad + ')', SITE, f);
+if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
+  if (process.env.TEST === 'kontrol') {
+    const r = await fetch('https://api.onesignal.com/notifications?app_id=' + APP_ID + '&limit=1', {headers:{Authorization:'Key '+KEY}});
+    console.log('OneSignal read-only API check: HTTP',r.status);
+    process.exit(r.ok ? 0 : 1);
   }
-  process.exit();
+  const target = process.env.TEST_SUBSCRIPTION_ID || '';
+  if (process.env.TEST !== 'evet' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(target)) {
+    console.error('A valid test subscription UUID is required. No broadcast.');
+    process.exit(1);
+  }
+  await gonder('Ilan Kusu', 'Test bildirimi: bildirimler calisiyor.', SITE, null, target);
+  process.exit(process.exitCode || 0);
 }
-if (process.env.TEST === 'evet') {
-  await gonder('İlankuşu', 'Test bildirimi: bildirimler çalışıyor.', SITE);
-  process.exit();
+if (process.env.TEST) {
+  console.error('Manual test mode requires workflow_dispatch.');
+  process.exit(1);
 }
 
 const oku = s => { const d = JSON.parse(s.replace(/^\uFEFF/, '')); if (!Array.isArray(d.ilanlar)) throw new Error('ilanlar dizisi yok'); return d.ilanlar; };

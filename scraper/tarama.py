@@ -11,13 +11,17 @@ Akış:
 from __future__ import annotations
 
 import hashlib
+import argparse
+import concurrent.futures
+import time
+import uuid
 import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse, urldefrag
+from urllib.parse import urljoin, urlparse, urldefrag, parse_qs
 
 import httpx
 from bs4 import BeautifulSoup
@@ -30,6 +34,8 @@ HEADERS = {"User-Agent": UA, "Accept-Language": "tr-TR,tr;q=0.9"}
 
 KOK_DIZIN = Path(__file__).resolve().parent.parent
 DURUM_DOSYASI = KOK_DIZIN / "scraper" / "gorulen-ilanlar.json"
+BILDIRIM_DOSYASI = KOK_DIZIN / "scraper" / "bekleyen-bildirimler.json"
+ONESIGNAL_APP_ID = "3585a908-ea11-4c29-809e-ee6643dfc968"
 SON_TARAMA_DOSYASI = KOK_DIZIN / "data" / "son-tarama.json"
 KAYNAK_DURUMLARI: dict[str, dict[str, Any]] = {}
 
@@ -128,9 +134,10 @@ def kariyer_kapisi_tara(client: httpx.Client) -> list[dict[str, Any]]:
                 )
                 r.raise_for_status()
                 break
-            except (httpx.TimeoutException, httpx.ConnectError):
-                if deneme:
+            except (httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError) as exc:
+                if deneme or (isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code not in (408, 429, 500, 502, 503, 504)):
                     raise
+                time.sleep(1)
                 print("[UYARI] Kariyer Kapısı bağlantısı kesildi; bir kez daha denenecek.")
         veri = r.json()
         liste = veri if isinstance(veri, list) else next(
@@ -181,6 +188,12 @@ def kariyer_kapisi_detay(client: httpx.Client, guid: str) -> str:
         )
         r.raise_for_status()
         d = r.json()
+        if not isinstance(d, dict):
+            return ""
+        if isinstance(d.get("data"), dict):
+            d = d["data"]
+        if not d.get("ilanMetni") and not d.get("ilanBaslik"):
+            return ""
         metin = BeautifulSoup(str(d.get("ilanMetni") or ""), "html.parser").get_text("\n", strip=True)
         ust = (
             f"Kurum: {d.get('kurumAdi', '')}\n"
@@ -284,79 +297,146 @@ def iskur_tara(client: httpx.Client) -> list[dict[str, Any]]:
 # ---------------------------------------------------------------------------
 # 4) EŞLEŞEN KULLANICILARA ANLIK BİLDİRİM (ONESIGNAL)
 # ---------------------------------------------------------------------------
+def sbb_adaylari(html: bytes, url: str) -> list[dict[str, Any]]:
+    soup = BeautifulSoup(html, "html.parser")
+    adaylar = {}
+    for a in soup.find_all("a", href=True):
+        link = urldefrag(urljoin(url, a["href"]))[0]
+        u = urlparse(link)
+        if u.scheme != "https" or u.hostname != "kamuilan.sbb.gov.tr":
+            continue
+        if u.path.lower().rstrip("/") != "/ilandetay.aspx" or not parse_qs(u.query).get("kod"):
+            continue
+        baslik = " ".join(a.get_text(" ", strip=True).split())
+        if len(baslik) < 15 or HARIC_ANAHTAR.search(baslik):
+            continue
+        adaylar[link] = {"benzersiz_anahtar": f"sbb:{url_hash(link)}", "kaynak": "sbb_kamuilan",
+                         "baslik": baslik, "ilan_linki": link}
+    return list(adaylar.values())
+
+
 def sbb_tara(client: httpx.Client) -> list[dict[str, Any]]:
-    adaylar: list[dict[str, Any]] = []
     url = "https://kamuilan.sbb.gov.tr/"
     try:
-        r = client.get(url, headers=HEADERS, timeout=30)
+        r = client.get(url, headers=HEADERS, timeout=httpx.Timeout(30.0, connect=10.0))
         r.raise_for_status()
-        soup = BeautifulSoup(r.content, "html.parser")
-        for a in soup.find_all("a", href=True):
-            baslik = " ".join(a.get_text(" ", strip=True).split())
-            if len(baslik) < 15:
-                continue
-            if not PERSONEL_ANAHTAR.search(baslik) or HARIC_ANAHTAR.search(baslik):
-                continue
-            tam_url = urljoin(url, a["href"])
-            adaylar.append(
-                {
-                    "benzersiz_anahtar": f"sbb:{url_hash(tam_url)}",
-                    "kaynak": "sbb_kamuilan",
-                    "baslik": baslik,
-                    "ilan_linki": tam_url,
-                    "pdf_url": tam_url if tam_url.lower().endswith(".pdf") else None,
-                }
-            )
-        kaynak_durumu("sbb_kamuilan", "tamam" if adaylar else "eksik", len(adaylar), "" if adaylar else "Uygun bağlantı bulunmadı")
+        adaylar = sbb_adaylari(r.content, url)
+        kaynak_durumu("sbb_kamuilan", "tamam" if adaylar else "eksik", len(adaylar),
+                       "" if adaylar else "Resmî detay bağlantısı yok; boş ilan listesi doğrulanamadı")
+        return adaylar
+    except httpx.HTTPStatusError as exc:
+        kod = exc.response.status_code
+        kaynak_durumu("sbb_kamuilan", "hata", 0, f"HTTP {kod}; Resmî Gazete ve Kariyer Kapısı bağımsız taranır")
+        print(f"[UYARI] SBB Kamu İlanları erişimi HTTP {kod}. Erişim kısıtı zorlanmayacak.")
     except Exception as exc:
-        kaynak_durumu("sbb_kamuilan", "hata", len(adaylar), type(exc).__name__)
+        kaynak_durumu("sbb_kamuilan", "hata", 0, type(exc).__name__)
         print(f"[UYARI] SBB Kamu İlanları taranamadı: {exc}")
-    return adaylar
+    return []
 
 
+def kaynaklari_tara() -> list[dict[str, Any]]:
+    # Dört resmî kaynak birbirini beklemez; bir servis kesilirse diğerleri çalışır.
+    def tara(fn):
+        with httpx.Client(follow_redirects=True, headers=HEADERS) as client:
+            return fn(client)
+    funcs = [kariyer_kapisi_tara, resmi_gazete_tara, iskur_tara, sbb_tara]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        gruplar = list(pool.map(tara, funcs))
+    return list({a["ilan_linki"]: a for grup in gruplar for a in grup}.values())
 
-def uyumlu_kullanicilara_bildir(sb, ilan_satiri: dict[str, Any]) -> None:
-    app_id = os.getenv("ONESIGNAL_APP_ID", "3585a908-ea11-4c29-809e-ee6643dfc968")
+
+def bildirim_api_kontrol() -> bool:
+    key = os.getenv("ONESIGNAL_API_KEY")
+    app_id = os.getenv("ONESIGNAL_APP_ID") or ONESIGNAL_APP_ID
+    if app_id != ONESIGNAL_APP_ID or not key:
+        print("[BİLDİRİM] App ID siteyle aynı değil veya API anahtarı eksik.")
+        return False
+    try:
+        # Yalnız okuma: bildirim göndermez ve kullanıcı kimliği/anahtar yazdırmaz.
+        r = httpx.get("https://api.onesignal.com/notifications", params={"app_id": app_id, "limit": 1},
+                      headers={"Authorization": f"Key {key}"}, timeout=15)
+        print(f"[BİLDİRİM] OneSignal API erişim testi: HTTP {r.status_code}")
+        return r.status_code == 200
+    except httpx.HTTPError as exc:
+        print(f"[BİLDİRİM] API bağlantısı kurulamadı: {type(exc).__name__}")
+        return False
+
+
+def kaynak_probu() -> bool:
+    KAYNAK_DURUMLARI.clear()
+    adaylar = kaynaklari_tara()
+    for ad, durum in sorted(KAYNAK_DURUMLARI.items()):
+        print(f"[PROBE] {ad}: {durum['durum']} | {durum['aday']} aday | {durum['aciklama']}")
+    print(f"[PROBE] {len(adaylar)} benzersiz aday; veritabanı ve bildirim gönderimi yapılmadı.")
+    bildirim_ok = bildirim_api_kontrol()
+    return bool(adaylar) and all(d["durum"] == "tamam" for d in KAYNAK_DURUMLARI.values()) and bildirim_ok
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.translate(str.maketrans({"Ç":"c","Ğ":"g","İ":"i","I":"i","Ö":"o","Ş":"s","Ü":"u","ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u"})).lower()).strip("-")
+
+
+def etiket_filtreleri(ilan: dict[str, Any]) -> list[dict[str, str]]:
+    duzey = sorted(set(ilan.get("egitim_sartlari") or []) & {"ortaogretim", "onlisans", "lisans"}) + ["hepsi"]
+    iller = ilan.get("iller") or ["*"]
+    sehir = [None] if "*" in iller else sorted({slug(x) for x in iller if x}) + ["tum"]
+    def kur(kentler):
+        f = []
+        for d in duzey:
+            for i in kentler:
+                if f: f.append({"operator": "OR"})
+                f.append({"field": "tag", "key": "duzey", "relation": "=", "value": d})
+                if i: f.append({"field": "tag", "key": "il", "relation": "=", "value": i})
+        return f
+    f = kur(sehir)
+    # Aşırı geniş listeyi şehirsiz genişletmek yerine yalnız tüm illeri seçenleri hedefle.
+    return f if len(f) <= 190 else kur(["tum"])
+
+
+def uyumlu_kullanicilara_bildir(sb, ilan_satiri: dict[str, Any]) -> bool:
+    app_id = os.getenv("ONESIGNAL_APP_ID") or ONESIGNAL_APP_ID
     api_key = os.getenv("ONESIGNAL_API_KEY")
-    if not sb or not api_key:
-        return
-
+    if not sb or not api_key or app_id != ONESIGNAL_APP_ID:
+        print("[BİLDİRİM] Siteyle eşleşen OneSignal yapılandırması yok; tekrar denenecek.")
+        return False
     ilan_id = ilan_satiri["id"]
-    eslesenler = sb.rpc("eslesen_kullanicilari_bul", {"p_ilan_id": ilan_id}).execute().data or []
-    onesignal_ids = [
-        k["cihaz_id"] for k in eslesenler if k.get("push_saglayici") == "onesignal" and k.get("cihaz_id")
-    ]
-    if not onesignal_ids:
-        return
+    # Web sitesi profilleri cihazda; OneSignal'daki anonim duzey/il etiketleri hedeflenir.
+    # Aynı ilana yeniden deneme aynı idempotency anahtarını kullanır.
+    try:
+        res = httpx.post("https://api.onesignal.com/notifications?c=push",
+            headers={"Authorization": f"Key {api_key}", "Content-Type": "application/json"},
+            json={"app_id": app_id, "target_channel": "push", "filters": etiket_filtreleri(ilan_satiri),
+                  "idempotency_key": str(uuid.uuid3(uuid.NAMESPACE_URL, f"ilankusu:new:{ilan_id}")),
+                  "headings": {"tr": "Yeni kamu ilanı", "en": "Yeni kamu ilanı"},
+                  "contents": {"tr": f"{ilan_satiri['kurum_adi']} — {ilan_satiri['kadro_unvani']}", "en": f"{ilan_satiri['kurum_adi']} — {ilan_satiri['kadro_unvani']}"},
+                  "url": "https://ilankusu.com/", "chrome_web_icon": "https://ilankusu.com/icons/icon-192.png"}, timeout=20)
+        print(f"[BİLDİRİM] OneSignal HTTP {res.status_code}")
+        if not res.is_success:
+            return False
+        yanit = res.json()
+        if yanit.get("id"):
+            sb.table("ilanlar").update({"bildirim_gonderildi": True}).eq("id", ilan_id).execute()
+            return True
+        # HTTP 200, tek başına gerçekten gönderildi anlamına gelmez.
+        print("[BİLDİRİM] Uygun abonelik bulunamadı veya gönderim kimliği dönmedi.")
+        errors = yanit.get("errors") or []
+        if isinstance(errors, list) and (not errors or all("not subscribed" in str(e).lower() or "no recipients" in str(e).lower() for e in errors)):
+            return True  # No eligible recipient; do not pretend delivery occurred.
+        return False
+    except Exception as exc:
+        print(f"[BİLDİRİM] Gönderim tamamlanmadı: {type(exc).__name__}")
+        return False
 
-    baslik = f"Sana Uygun Yeni İlan: {ilan_satiri['kurum_adi']}"
-    icerik = f"{ilan_satiri['kadro_unvani']} — Son başvuru: {ilan_satiri['son_basvuru_tarihi'][:10]}"
 
-    # OneSignal tek istekte en fazla 2.000 subscription ID destekler
-    with httpx.Client(timeout=20) as http:
-        for i in range(0, len(onesignal_ids), 2000):
-            paket = onesignal_ids[i : i + 2000]
-            resp = http.post(
-                "https://api.onesignal.com/notifications?c=push",
-                headers={
-                    "Authorization": f"Key {api_key}",
-                    "Content-Type": "application/json; charset=utf-8",
-                },
-                json={
-                    "app_id": app_id,
-                    "target_channel": "push",
-                    "include_subscription_ids": paket,
-                    "headings": {"tr": baslik, "en": baslik},
-                    "contents": {"tr": icerik, "en": icerik},
-                    "url": "https://ilankusu.com/",
-                    "chrome_web_icon": "https://ilankusu.com/icons/icon-192.png",
-                },
-            )
-            print(f"[BİLDİRİM] {ilan_satiri['kurum_adi']} -> {len(paket)} kişi (HTTP {resp.status_code})")
+def bekleyen_bildirimleri_yukle() -> dict[str, Any]:
+    try:
+        return json.loads(BILDIRIM_DOSYASI.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
-    kayitlar = [{"ilan_id": ilan_id, "kullanici_id": k["kullanici_id"]} for k in eslesenler]
-    sb.table("bildirim_gecmisi").upsert(kayitlar, on_conflict="ilan_id,kullanici_id").execute()
-    sb.table("ilanlar").update({"bildirim_gonderildi": True}).eq("id", ilan_id).execute()
+
+def bekleyen_bildirimleri_kaydet(bekleyen: dict[str, Any]) -> None:
+    BILDIRIM_DOSYASI.write_text(json.dumps(bekleyen, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
 
 
 def son_tarama_kaydet(zaman: datetime, taranan_aday: int, yeni_eklenen: int, arsivlenen: int | None, isleme_hata: int = 0) -> None:
@@ -380,10 +460,12 @@ def son_tarama_kaydet(zaman: datetime, taranan_aday: int, yeni_eklenen: int, ars
 
 def calistir() -> None:
     baslangic = datetime.now(ISTANBUL_TZ)
+    deadline = time.monotonic() + 480
     print(f"[BAŞLA] {baslangic:%d.%m.%Y %H:%M:%S} (TSİ)")
     KAYNAK_DURUMLARI.clear()
     sb = supabase_istemci()
     gorulen = gorulenleri_yukle() | mevcut_anahtarlar_db(sb) | yerel_ilan_linkleri()
+    bekleyen = bekleyen_bildirimleri_yukle()
     isleme_hata = 0 if sb else 1
     if not sb:
         print("[UYARI] Supabase bağlantı ayarları eksik; yeni ilan kaydedilemez.")
@@ -392,13 +474,7 @@ def calistir() -> None:
     arsivlenen = 0
 
     with httpx.Client(follow_redirects=True, headers=HEADERS) as client:
-        tum_adaylar = (
-            kariyer_kapisi_tara(client)
-            + resmi_gazete_tara(client)
-            + iskur_tara(client)
-            + sbb_tara(client)
-        )
-        tum_adaylar = list({a["ilan_linki"]: a for a in tum_adaylar}.values())
+        tum_adaylar = kaynaklari_tara()
         taranan_aday = len(tum_adaylar)
         print(f"[TARAMA] Toplam {taranan_aday} aday ilan bulundu.")
 
@@ -408,6 +484,10 @@ def calistir() -> None:
             if anahtar in gorulen or link in gorulen:
                 continue
 
+            if time.monotonic() >= deadline:
+                isleme_hata += 1
+                print("[SCAN] Time budget reached; remaining candidates will be retried.")
+                break
             ham_metin = ""
             pdf_bytes = None
             if aday["kaynak"] == "kariyer_kapisi":
@@ -423,7 +503,18 @@ def calistir() -> None:
                 try:
                     hr = client.get(link, timeout=25)
                     if hr.status_code == 200:
-                        ham_metin = BeautifulSoup(hr.text, "html.parser").get_text("\n", strip=True)
+                        soup = BeautifulSoup(hr.content, "html.parser")
+                        if aday["kaynak"] == "sbb_kamuilan":
+                            ekler = {urldefrag(urljoin(link, a["href"]))[0] for a in soup.find_all("a", href=True)}
+                            ekler = {u for u in ekler if urlparse(u).scheme == "https" and urlparse(u).path.lower().endswith(".pdf") and (urlparse(u).hostname or "").endswith((".gov.tr", ".edu.tr"))}
+                            if ekler & gorulen:
+                                gorulen.update((anahtar, link))
+                                continue
+                            if len(ekler) == 1:
+                                pr = client.get(next(iter(ekler)), timeout=25)
+                                if pr.is_success and pr.content.startswith(b"%PDF-") and len(pr.content) < 15_000_000:
+                                    pdf_bytes = pr.content
+                        ham_metin = soup.get_text("\n", strip=True)
                 except Exception as exc:
                     print(f"[UYARI] Sayfa okunamadı ({link}): {exc}")
 
@@ -489,11 +580,12 @@ def calistir() -> None:
             }
 
             if sb:
-                up = (
-                    sb.table("ilanlar")
-                    .upsert(satir, on_conflict="benzersiz_anahtar")
-                    .execute()
-                )
+                try:
+                    up = sb.table("ilanlar").upsert(satir, on_conflict="benzersiz_anahtar").execute()
+                except Exception as exc:
+                    isleme_hata += 1
+                    print(f"[DB] Insert error: {type(exc).__name__}")
+                    continue
                 kaydedilen = (up.data or [None])[0]
                 if not kaydedilen:
                     isleme_hata += 1
@@ -501,13 +593,30 @@ def calistir() -> None:
                     continue
                 gorulen.update((anahtar, link))
                 if not kaydedilen.get("bildirim_gonderildi"):
-                    uyumlu_kullanicilara_bildir(sb, kaydedilen)
+                    bekleyen[str(kaydedilen["id"])] = {k: kaydedilen.get(k) for k in ("id", "kurum_adi", "kadro_unvani", "egitim_sartlari", "iller", "son_basvuru_tarihi")}
+                    bekleyen_bildirimleri_kaydet(bekleyen)
             yeni_eklenen += 1
             print(f"[EKLENDİ] {parsed.kurum_adi} — {parsed.kadro_unvani}")
 
+    # Yalnız bu tarayıcının yeni kaydettiği ilanlar; geçmiş ilanlara toplu bildirim yok.
+    for bid, ilan in list(bekleyen.items()):
+        try:
+            bit = datetime.fromisoformat(ilan["son_basvuru_tarihi"])
+            if bit <= datetime.now(ISTANBUL_TZ) or uyumlu_kullanicilara_bildir(sb, ilan):
+                bekleyen.pop(bid, None)
+            else:
+                isleme_hata += 1
+        except (TypeError, ValueError):
+            bekleyen.pop(bid, None)
+    bekleyen_bildirimleri_kaydet(bekleyen)
+
     # Süresi geçen ilanları Supabase'te otomatik arşivle
     if sb:
-        arsivlenen = sb.rpc("suresi_gecenleri_arsivle").execute().data
+        try:
+            arsivlenen = sb.rpc("suresi_gecenleri_arsivle").execute().data
+        except Exception as exc:
+            isleme_hata += 1
+            print(f"[DB] Archive error: {type(exc).__name__}")
         print(f"[ARŞİV] Süresi geçen {arsivlenen} ilan arşivlendi.")
 
     bitis = datetime.now(ISTANBUL_TZ)
@@ -517,4 +626,9 @@ def calistir() -> None:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--probe", action="store_true", help="Sadece kaynak ve OneSignal API erişimi; yazma/gönderme yok")
+    args = parser.parse_args()
+    if args.probe:
+        raise SystemExit(0 if kaynak_probu() else 2)
     calistir()

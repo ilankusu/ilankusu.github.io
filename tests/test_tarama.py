@@ -55,4 +55,33 @@ class ScanTests(unittest.TestCase):
             self.assertEqual(len(tarama.kariyer_kapisi_tara(c)),1)
         self.assertEqual(len(calls),2)
         self.assertEqual(tarama.KAYNAK_DURUMLARI['kariyer_kapisi']['durum'],'tamam')
+    def test_sbb_deduplicates_and_restricts_official_detail_links(self):
+        html = b'<a href="ilanDetay.aspx?kod=123">Kamu personeli alimi ilanidir</a><a href="ilanDetay.aspx?kod=123#x">Kamu personeli alimi ilanidir</a><a href="https://example.org/ilanDetay.aspx?kod=5">Kamu personeli alimi ilanidir</a>'
+        rows = tarama.sbb_adaylari(html, 'https://kamuilan.sbb.gov.tr/')
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['ilan_linki'], 'https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=123')
+
+    def test_sbb_block_is_reported_not_bypassed(self):
+        calls = []
+        def handler(req):
+            calls.append(req)
+            return httpx.Response(403)
+        with httpx.Client(transport=httpx.MockTransport(handler)) as c:
+            self.assertEqual(tarama.sbb_tara(c), [])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(tarama.KAYNAK_DURUMLARI['sbb_kamuilan']['durum'], 'hata')
+
+    def test_notification_filters_never_send_to_untagged_devices(self):
+        filters = tarama.etiket_filtreleri({'egitim_sartlari':['lisans'], 'iller':['Ankara']})
+        self.assertIn({'field':'tag','key':'il','relation':'=','value':'ankara'}, filters)
+        self.assertNotIn('not_exists', str(filters))
+        self.assertNotIn('onlisans', str(filters))
+
+    def test_notification_probe_is_read_only(self):
+        with patch.dict(tarama.os.environ, {'ONESIGNAL_API_KEY':'test-key','ONESIGNAL_APP_ID':tarama.ONESIGNAL_APP_ID}):
+            with patch.object(tarama.httpx, 'get', return_value=httpx.Response(200)) as get, patch.object(tarama.httpx, 'post') as post:
+                self.assertTrue(tarama.bildirim_api_kontrol())
+                get.assert_called_once()
+                post.assert_not_called()
+
 if __name__=='__main__': unittest.main()

@@ -6,8 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       test:
-        description: 'Test bildirimi gönder (evet/hayır)'
-        default: 'evet'
+        description: "kontrol = read-only API check; evet = one test device"
+        type: choice
+        options: [kontrol, evet]
+        default: kontrol
+      test_subscription_id:
+        description: "OneSignal test subscription UUID (required for evet)"
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
@@ -25,6 +31,7 @@ jobs:
         env:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
           TEST: ${{ github.event.inputs.test }}
+          TEST_SUBSCRIPTION_ID: ${{ inputs.test_subscription_id }}
           BEFORE: ${{ github.event.before }}
           SITE_URL: ${{ vars.SITE_URL }}
         run: node .github/bildirim.mjs
