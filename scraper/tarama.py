@@ -310,6 +310,9 @@ KURUM_KAYNAKLARI = {
     'saglik_yhgm': 'https://yhgm.saglik.gov.tr/',
     'osym_duyuru': 'https://www.osym.gov.tr/Home/KarsilamaSonrasiIndex',
     'tarim_orman': 'https://www.tarimorman.gov.tr/',
+    'adalet_pgm': 'https://pgm.adalet.gov.tr/',
+    'gsb_pgm': 'https://pgm.gsb.gov.tr/',
+    'kiyi_emniyeti': 'https://www.kiyiemniyeti.gov.tr/haberler_duyurular',
 }
 
 
@@ -336,7 +339,7 @@ def kurum_tara(client: httpx.Client, ad: str, url: str) -> list[dict[str, Any]]:
                 if datetime.now(ISTANBUL_TZ) - published > timedelta(days=45):
                     continue
                 title = label.get_text(' ', strip=True)
-            if not (PERSONEL_ANAHTAR.search(title) or re.search(r'(işçi\s+istihdam|tercih\s+alınması|personel\s+temin)',title,re.I)) or HARIC_ANAHTAR.search(title):
+            if not (PERSONEL_ANAHTAR.search(title) or re.search(r'(işçi\s+istihdam|tercih\s+alınması|personel\s+temin|personel\s+al[ıi]m\s+ilan[ıi])',title,re.I)) or HARIC_ANAHTAR.search(title):
                 continue
             if re.search(r'(sonu[cç]|sonuc|kura\s+(sonu[cç]|çekimi)|evrak\s+teslim|belge\s+teslim|yedek\s+aday)', title, re.I) and not re.search(r'(ba[şs]vuru.*ba[şs]la|ba[şs]vuru.*al[ıi]n)',title,re.I):
                 continue
