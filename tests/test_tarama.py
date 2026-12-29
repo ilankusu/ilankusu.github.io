@@ -44,6 +44,14 @@ class ScanTests(unittest.TestCase):
             rows,status,_=iskur.scan(c)
         self.assertEqual((rows,status),([], 'hata'))
 
+    def test_iskur_notifications_only_for_explicit_education(self):
+        import iskur
+        def html(max_level):
+            return f'<table><tr id="x_ctlRowOgrenimBilgileriAsgariOgrenimSeviye"><td>En az</td><td>Önlisans</td></tr><tr id="x_ctlRowOgrenimBilgileriAzamiOgrenimSeviye"><td>En fazla</td><td>{max_level}</td></tr></table>'
+        for level,expected in [('Önlisans',['onlisans']),('Lisans',[])]:
+            with httpx.Client(transport=httpx.MockTransport(lambda req:httpx.Response(200,text=html(level)))) as c:
+                self.assertEqual(iskur.verified_education(c,iskur.URL),expected)
+
     def test_official_index_institution_labels(self):
         base = 'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4.htm'
         html = '''<a href="20261228-4-1.pdf">Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığından:</a>
