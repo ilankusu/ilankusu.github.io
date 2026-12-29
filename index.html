@@ -2599,7 +2599,9 @@ function sinavsizMi(il) {
   // Resmî Gazete PDF'leriyle birebir doğrulanmış elle hazırlanmış ilan eşleştirmeleri.
   const RESMI_ILAN_ESLESME = {
     'rg-75e626e07357681c2b28d24a': {id:'milli-saraylar-uzman-yrd-10',pdf:'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261229-4-1.pdf'},
-    'rg-93b7bef6e9ff8687843f8847': {id:'hmb-uzman-yrd-74',pdf:'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261229-4-3.pdf'}
+    'rg-93b7bef6e9ff8687843f8847': {id:'hmb-uzman-yrd-74',pdf:'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261229-4-3.pdf'},
+    'rg-04e05a431be328aa338045d2': {id:'saglik-bakanligi-kpss-2026-3-29061',pdf:'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-2.pdf'},
+    'osym_duyuru-4974d0496d4a02cda86543ee': {id:'saglik-bakanligi-kpss-2026-3-29061',pdf:'https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi'}
   };
   function detayCiz(id) {
     const ana=RESMI_ILAN_ESLESME[id]?.id;
@@ -5074,7 +5076,7 @@ function robotCiz(){
     // Kullanıcı isteği (29 Kasım): yalnız memur ve sözleşmeli personel kadroları; işçi, ajans (iş sözleşmesi) ve proje personeli gösterilmez.
     const memurVeyaSozlesmeli = il => il.tur !== 'isci' && !/işçi|ajans personeli|iş kanunu|iş sözleşmesi|proje bazlı/i.test(il.statu || '');
     S.meta = ilan.meta || {}; S.ilanlar = (ilan.ilanlar || []).filter(memurVeyaSozlesmeli);
-    Object.values(RESMI_ILAN_ESLESME).forEach(({id,pdf})=>{const il=S.ilanlar.find(x=>x.id===id);if(!il)return;il.kaynaklar=il.kaynaklar||[];if(!il.kaynaklar.some(x=>x.url===pdf))il.kaynaklar.unshift({ad:'Resmî Gazete – ilan metni PDF',url:pdf});});
+    Object.values(RESMI_ILAN_ESLESME).forEach(({id,pdf})=>{const il=S.ilanlar.find(x=>x.id===id);if(!il)return;il.kaynaklar=il.kaynaklar||[];if(!il.kaynaklar.some(x=>x.url===pdf))il.kaynaklar.unshift({ad:pdf.includes('resmigazete.gov.tr')?'Resmî Gazete – ilan metni PDF':'ÖSYM – resmî tercih ilanı',url:pdf});});
     // Supabase merkezi veritabanından canlı aktif ilanları birleştir (hata/çevrimdışı durumunda yerel JSON korunur)
     if (!MASAUSTU || window.ILANKUSU_YEREL) {
       try {
