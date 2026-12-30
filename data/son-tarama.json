@@ -1,26 +1,61 @@
 {
-  "son_kontrol": "2026-12-29T17:19:55+03:00",
-  "son_kontrol_metin": "29.12.2026 17:19",
+  "son_kontrol": "2026-12-30T05:09:25+03:00",
+  "son_kontrol_metin": "30.12.2026 05:09",
   "saat_dilimi": "Europe/Istanbul (UTC+3)",
-  "taranan_aday": 56,
-  "yeni_eklenen": 2,
+  "taranan_aday": 195,
+  "yeni_eklenen": 0,
   "arsivlenen": 0,
   "durum": "eksik",
   "kaynaklar": {
+    "turkseker": {
+      "durum": "tamam",
+      "aday": 3,
+      "aciklama": ""
+    },
+    "saglik_yhgm": {
+      "durum": "tamam",
+      "aday": 5,
+      "aciklama": ""
+    },
     "sbb_kamuilan": {
       "durum": "hata",
       "aday": 0,
       "aciklama": "HTTP 403; Resmî Gazete ve Kariyer Kapısı bağımsız taranır"
     },
-    "iskur": {
-      "durum": "eksik",
-      "aday": 0,
-      "aciklama": "Uygun bağlantı bulunmadı; ilan yokluğu doğrulanamadı"
+    "osym_duyuru": {
+      "durum": "tamam",
+      "aday": 7,
+      "aciklama": ""
     },
     "resmi_gazete": {
       "durum": "tamam",
-      "aday": 56,
+      "aday": 96,
       "aciklama": ""
+    },
+    "gsb_pgm": {
+      "durum": "eksik",
+      "aday": 0,
+      "aciklama": "Alım bağlantısı doğrulanamadı"
+    },
+    "tarim_orman": {
+      "durum": "tamam",
+      "aday": 2,
+      "aciklama": ""
+    },
+    "adalet_pgm": {
+      "durum": "eksik",
+      "aday": 0,
+      "aciklama": "Alım bağlantısı doğrulanamadı"
+    },
+    "kiyi_emniyeti": {
+      "durum": "tamam",
+      "aday": 3,
+      "aciklama": ""
+    },
+    "iskur": {
+      "durum": "tamam",
+      "aday": 79,
+      "aciklama": "6 sayfa / 79 ilan doğrulandı"
     },
     "kariyer_kapisi": {
       "durum": "hata",
@@ -28,5 +63,5 @@
       "aciklama": "ConnectTimeout"
     }
   },
-  "isleme_hata": 1
+  "isleme_hata": 7
 }
