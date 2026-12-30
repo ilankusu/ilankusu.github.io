@@ -5,6 +5,25 @@ window.__KR_DIGER = {
   },
   "ilanlar": [
     {
+      "id": "geka-uzman-3-20261230",
+      "kategori": "ajans",
+      "kurum": "Güney Ege Kalkınma Ajansı",
+      "baslik": "Uzman personel alımı",
+      "kadroSayisi": 3,
+      "iller": [
+        "Aydın",
+        "Denizli",
+        "Muğla"
+      ],
+      "ogrenimMetin": "Lisans",
+      "secim": "Sözlü sınav; pozisyona göre KPSS 80 veya iş deneyimi",
+      "baslangic": "2027-02-01",
+      "bitis": "2027-02-15T23:59:00+03:00",
+      "aciklama": "1 şehir ve bölge planlama, 1 iktisadi/idari alan, 1 mühendislik/bilişim alanı uzmanı. İngilizce YDS/e-YDS en az C düzeyi; KPSS ile başvuruda 2025/2026 ilgili puan türü en az 80. İlk iki pozisyonda iş tecrübesi ile başvuru seçeneği var: ilgili alanda en az 5 yıl ve başvuruda 50 yaşını doldurmamış olmak. Belirsiz süreli iş sözleşmesi (4857). Elektronik başvurular e-Devlet/Kariyer Kapısı üzerinden; sınava katılacaklar 19 Şubat ilan edilecek. Bölüm ve özel şartları resmî PDF'den kontrol edin.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-5.pdf",
+      "eklenme": "2026-12-30"
+    },
+    {
       "id": "sabanci-uni-profesor-2-20261228",
       "kategori": "akademik",
       "kurum": "Sabancı Üniversitesi",

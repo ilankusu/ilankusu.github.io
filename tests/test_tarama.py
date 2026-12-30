@@ -64,6 +64,15 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(len(rows),3)
         self.assertTrue(all(r['pdf_url'].startswith('https://www.resmigazete.gov.tr/') for r in rows))
 
+    def test_fresh_gazette_before_old_model_timeouts(self):
+        bugun=datetime.datetime(2026,12,30)
+        def pdf(date, number):
+            return {"kaynak":"resmi_gazete", "ilan_linki":f"https://www.resmigazete.gov.tr/ilanlar/{date}-4-{number}.pdf"}
+        old=pdf("20261229",1); fresh=pdf("20261230",5); early=pdf("20261230",3)
+        other={"kaynak":"kariyer_kapisi","ilan_linki":"https://kariyerkapisi.gov.tr/isealim"}
+        structured={"iskur_liste":{"kadro_sayisi":2}}
+        self.assertEqual(sorted([old,other,fresh,structured,early],key=lambda a:tarama.aday_onceligi(a,bugun)),[structured,early,fresh,other,old])
+
     def test_established_static_pdf_dedup(self):
         links=tarama.yerel_ilan_linkleri()
         self.assertIn('https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-3.pdf',links)

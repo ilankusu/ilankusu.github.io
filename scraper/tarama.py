@@ -237,6 +237,7 @@ def resmi_gazete_adaylari(html: bytes, url: str, tarih: datetime) -> list[dict[s
             "baslik": baslik or dosya,
             "ilan_linki": tam_url,
             "pdf_url": tam_url,
+            "gazete_tarih": tarih.strftime("%Y%m%d"),
         }
     return list(sonuc.values())
 
@@ -523,6 +524,19 @@ def son_tarama_kaydet(zaman: datetime, taranan_aday: int, yeni_eklenen: int, ars
     )
 
 
+def aday_onceligi(aday: dict[str, Any], bugun: datetime) -> tuple[int, int, int]:
+    """Önce yapılandırılmış iş ilanları, ardından en yeni Gazete sayısı.
+    Eski model zaman aşımları yeni resmi ilanları aç bırakmamalı."""
+    if aday.get("iskur_liste"):
+        return (0, 0, 0)
+    if aday.get("kaynak") == "resmi_gazete":
+        m = re.search(r"(\d{8})-4-(\d+)\.pdf$", urlparse(aday.get("ilan_linki", "")).path, re.I)
+        if m:
+            tarih, sira = int(m[1]), int(m[2])
+            return (1 if tarih == int(bugun.strftime("%Y%m%d")) else 3, -tarih, sira)
+    return (2, 0, 0)
+
+
 def calistir() -> None:
     baslangic = datetime.now(ISTANBUL_TZ)
     deadline = time.monotonic() + 480
@@ -543,7 +557,7 @@ def calistir() -> None:
         tum_adaylar = kaynaklari_tara()
         # Structured İŞKUR rows do not need AI; persist all of them before any
         # slow model calls consume the fixed run budget.
-        tum_adaylar.sort(key=lambda a: not bool(a.get('iskur_liste')))
+        tum_adaylar.sort(key=lambda a: aday_onceligi(a, baslangic))
         taranan_aday = len(tum_adaylar)
         print(f"[TARAMA] Toplam {taranan_aday} aday ilan bulundu.")
 

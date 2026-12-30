@@ -2760,7 +2760,7 @@ function sinavsizMi(il) {
     S.ilanlar.forEach(il => { if (m[il.id] || favoriler[il.id]) asistanSakla(il); });
   }
   function asistanOlaylar() {
-    const e = (S.sonuclar || []).filter(o => o && o.id && asistanUrl(o.url) && Date.parse(o.tarih) <= Date.now());
+    const e = [...(S.sonuclar || []), ...(S.surecBilgi || []).map(o=>({...o,bildirim:false}))].filter(o => o && o.id && asistanUrl(o.url) && Date.parse(o.tarih) <= Date.now());
     return [...new Map(e.map(o => [o.id,o])).values()].sort((a,b) => Date.parse(b.tarih)-Date.parse(a.tarih));
   }
   function asistanDurum(id, asama) {
@@ -4811,7 +4811,7 @@ function robotCiz(){
     const res=asistanOlaylar().filter(o=>sureIcinde(o.tarih));
     const eskiRes=depoOku('ik-sonuc-gorulen-v1');
     const stage=basvuruAsamaOku();
-    const tRes=res.filter(o=>Array.isArray(eskiRes)&&!eskiRes.includes(o.id)&&(stage[o.ilanId]||fav[o.ilanId]||bt.sonucTum||S.ilanlar.some(i=>i.id===o.ilanId&&aktifProfil()&&profilEslesme(i)?.seviye==='uygun')));
+    const tRes=res.filter(o=>o.bildirim!==false&&Array.isArray(eskiRes)&&!eskiRes.includes(o.id)&&(stage[o.ilanId]||fav[o.ilanId]||bt.sonucTum||S.ilanlar.some(i=>i.id===o.ilanId&&aktifProfil()&&profilEslesme(i)?.seviye==='uygun')));
     depoYaz('ik-sonuc-gorulen-v1',res.map(o=>o.id));
     if(tRes.length)tost(tRes.length+' yeni sonuç duyurusu var: Asistanım');
     depoYaz('kr-gorulen-duyuru-v1', tumD.map(([il, d]) => duyuruAnahtar(il, d)).concat(otoD.map(x => x[2])));
@@ -5066,6 +5066,7 @@ function robotCiz(){
         S.canli = S.canli || null; // Otomatik tarama adayları incelemeden ilana dönüşmez.
         S.duyuruOto = await al('data/duyurular.json').then(JSON.parse).catch(() => S.duyuruOto || null);
         S.sonuclar = await al('data/sonuclar.json').then(JSON.parse).then(x=>x.ogeler||[]).catch(()=>S.sonuclar||[]);
+        S.surecBilgi = await al('data/surec-bilgi.json').then(JSON.parse).then(x=>x.ogeler||[]).catch(()=>S.surecBilgi||[]);
         S.nitelikKodlari = await al('data/nitelik-kodlari.json').then(JSON.parse).then(x => x.kodlar || []).catch(() => S.nitelikKodlari || []);
         await al('data/merkezi-kadrolar.json').then(JSON.parse).then(x => { S.merkeziMeta = x.meta || {}; S.merkeziKadrolar = (x.kadrolar || []).filter(k=>!k.ornek); }).catch(() => {});
       }
@@ -5153,7 +5154,7 @@ function robotCiz(){
     zamaniGecenleriAyir();
     S.kadroMeta = kadro.meta || {}; S.kadrolar = kadro.kadrolar || [];
     // Verinin değişip değişmediğini anlamak için kısa imza
-    let h = 5381; const m = ilanMetin + kadroMetin + JSON.stringify(S.sonuclar||[]);
+    let h = 5381; const m = ilanMetin + kadroMetin + JSON.stringify(S.sonuclar||[])+JSON.stringify(S.surecBilgi||[]);
     for (let i = 0; i < m.length; i++) h = ((h << 5) + h + m.charCodeAt(i)) | 0;
     S.veriImza = m.length + ':' + h;
     S.sonYukleme = Date.now();
