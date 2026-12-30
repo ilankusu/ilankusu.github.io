@@ -1,17 +1,12 @@
 {
-  "son_kontrol": "2026-12-30T12:46:10+03:00",
-  "son_kontrol_metin": "30.12.2026 12:46",
+  "son_kontrol": "2026-12-30T20:29:47+03:00",
+  "son_kontrol_metin": "30.12.2026 20:29",
   "saat_dilimi": "Europe/Istanbul (UTC+3)",
-  "taranan_aday": 192,
+  "taranan_aday": 195,
   "yeni_eklenen": 0,
   "arsivlenen": 0,
   "durum": "eksik",
   "kaynaklar": {
-    "turkseker": {
-      "durum": "tamam",
-      "aday": 3,
-      "aciklama": ""
-    },
     "saglik_yhgm": {
       "durum": "tamam",
       "aday": 5,
@@ -27,15 +22,25 @@
       "aday": 96,
       "aciklama": ""
     },
+    "gsb_pgm": {
+      "durum": "eksik",
+      "aday": 0,
+      "aciklama": "Alım bağlantısı doğrulanamadı"
+    },
     "adalet_pgm": {
       "durum": "eksik",
       "aday": 0,
       "aciklama": "Alım bağlantısı doğrulanamadı"
     },
-    "gsb_pgm": {
-      "durum": "eksik",
-      "aday": 0,
-      "aciklama": "Alım bağlantısı doğrulanamadı"
+    "turkseker": {
+      "durum": "tamam",
+      "aday": 3,
+      "aciklama": ""
+    },
+    "osym_duyuru": {
+      "durum": "tamam",
+      "aday": 7,
+      "aciklama": ""
     },
     "tarim_orman": {
       "durum": "tamam",
@@ -43,13 +48,8 @@
       "aciklama": ""
     },
     "kiyi_emniyeti": {
-      "durum": "hata",
-      "aday": 0,
-      "aciklama": "HTTPStatusError"
-    },
-    "osym_duyuru": {
       "durum": "tamam",
-      "aday": 7,
+      "aday": 3,
       "aciklama": ""
     },
     "kariyer_kapisi": {
