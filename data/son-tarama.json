@@ -1,17 +1,12 @@
 {
-  "son_kontrol": "2026-12-31T06:50:56+03:00",
-  "son_kontrol_metin": "31.12.2026 06:50",
+  "son_kontrol": "2026-12-31T14:28:16+03:00",
+  "son_kontrol_metin": "31.12.2026 14:28",
   "saat_dilimi": "Europe/Istanbul (UTC+3)",
-  "taranan_aday": 338,
+  "taranan_aday": 337,
   "yeni_eklenen": 0,
   "arsivlenen": 0,
   "durum": "eksik",
   "kaynaklar": {
-    "turkseker": {
-      "durum": "tamam",
-      "aday": 3,
-      "aciklama": ""
-    },
     "sbb_kamuilan": {
       "durum": "hata",
       "aday": 0,
@@ -22,22 +17,17 @@
       "aday": 5,
       "aciklama": ""
     },
-    "osym_duyuru": {
-      "durum": "tamam",
-      "aday": 7,
-      "aciklama": ""
-    },
     "resmi_gazete": {
       "durum": "tamam",
       "aday": 192,
       "aciklama": ""
     },
-    "gsb_pgm": {
-      "durum": "eksik",
-      "aday": 0,
-      "aciklama": "Alım bağlantısı doğrulanamadı"
+    "osym_duyuru": {
+      "durum": "tamam",
+      "aday": 7,
+      "aciklama": ""
     },
-    "adalet_pgm": {
+    "gsb_pgm": {
       "durum": "eksik",
       "aday": 0,
       "aciklama": "Alım bağlantısı doğrulanamadı"
@@ -47,9 +37,19 @@
       "aday": 2,
       "aciklama": ""
     },
-    "kiyi_emniyeti": {
+    "turkseker": {
       "durum": "tamam",
       "aday": 3,
+      "aciklama": ""
+    },
+    "adalet_pgm": {
+      "durum": "eksik",
+      "aday": 0,
+      "aciklama": "Alım bağlantısı doğrulanamadı"
+    },
+    "kiyi_emniyeti": {
+      "durum": "tamam",
+      "aday": 2,
       "aciklama": ""
     },
     "kariyer_kapisi": {
@@ -63,5 +63,5 @@
       "aciklama": "9 sayfa / 126 ilan doğrulandı"
     }
   },
-  "isleme_hata": 7
+  "isleme_hata": 4
 }
