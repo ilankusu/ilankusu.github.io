@@ -36,6 +36,7 @@ HEADERS = {"User-Agent": UA, "Accept-Language": "tr-TR,tr;q=0.9"}
 KOK_DIZIN = Path(__file__).resolve().parent.parent
 DURUM_DOSYASI = KOK_DIZIN / "scraper" / "gorulen-ilanlar.json"
 BILDIRIM_DOSYASI = KOK_DIZIN / "scraper" / "bekleyen-bildirimler.json"
+DENEME_DOSYASI = KOK_DIZIN / "scraper" / "basarisiz-denemeler.json"
 ONESIGNAL_APP_ID = "3585a908-ea11-4c29-809e-ee6643dfc968"
 SON_TARAMA_DOSYASI = KOK_DIZIN / "data" / "son-tarama.json"
 KAYNAK_DURUMLARI: dict[str, dict[str, Any]] = {}
@@ -537,6 +538,26 @@ def aday_onceligi(aday: dict[str, Any], bugun: datetime) -> tuple[int, int, int]
     return (2, 0, 0)
 
 
+def basarisiz_deneme_yukle() -> dict[str, float]:
+    try:
+        veri = json.loads(DENEME_DOSYASI.read_text(encoding="utf-8"))
+        return {k: float(v) for k, v in veri.items() if isinstance(v, (int, float))}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def basarisiz_deneme_kaydet(denemeler: dict[str, float]) -> None:
+    DENEME_DOSYASI.write_text(json.dumps(denemeler, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+
+
+def deneme_onceligi(aday: dict[str, Any], bugun: datetime, denemeler: dict[str, float]) -> tuple:
+    """Structured rows first, then untried candidates; retry oldest failures first."""
+    if aday.get("iskur_liste"):
+        return (0, 0, *aday_onceligi(aday, bugun))
+    son = denemeler.get(aday.get("benzersiz_anahtar", ""))
+    return (1 if son is None else 2, son or 0, *aday_onceligi(aday, bugun))
+
+
 def calistir() -> None:
     baslangic = datetime.now(ISTANBUL_TZ)
     deadline = time.monotonic() + 480
@@ -546,6 +567,7 @@ def calistir() -> None:
     gorulen = gorulenleri_yukle() | mevcut_anahtarlar_db(sb) | yerel_ilan_linkleri()
     iskur_baseline = 'iskur:baseline-v1' in gorulen
     bekleyen = bekleyen_bildirimleri_yukle()
+    denemeler = {k: v for k, v in basarisiz_deneme_yukle().items() if k not in gorulen and v >= baslangic.timestamp()-7*86400}
     isleme_hata = 0 if sb else 1
     if not sb:
         print("[UYARI] Supabase bağlantı ayarları eksik; yeni ilan kaydedilemez.")
@@ -557,7 +579,7 @@ def calistir() -> None:
         tum_adaylar = kaynaklari_tara()
         # Structured İŞKUR rows do not need AI; persist all of them before any
         # slow model calls consume the fixed run budget.
-        tum_adaylar.sort(key=lambda a: aday_onceligi(a, baslangic))
+        tum_adaylar.sort(key=lambda a: deneme_onceligi(a, baslangic, denemeler))
         taranan_aday = len(tum_adaylar)
         print(f"[TARAMA] Toplam {taranan_aday} aday ilan bulundu.")
 
@@ -607,6 +629,7 @@ def calistir() -> None:
                     print(f"[UYARI] Sayfa okunamadı ({link}): {exc}")
 
             if not ham_metin and not pdf_bytes:
+                denemeler[anahtar] = time.time()
                 isleme_hata += 1
                 print(f"[UYARI] İlan içeriği alınamadı: {link}")
                 continue
@@ -624,11 +647,13 @@ def calistir() -> None:
                     pdf_bytes=pdf_bytes,
                 )
             except Exception as exc:
+                denemeler[anahtar] = time.time()
                 isleme_hata += 1
                 print(f"[HATA] AI ayrıştırma başarısız ({link}): {exc}")
                 continue
 
             if not parsed.kamu_personel_ilani_mi:
+                denemeler.pop(anahtar, None)
                 gorulen.update((anahtar, link))
                 print(f"[HARİÇ] Kamu personel alımı değil: {aday['baslik']}")
                 continue
@@ -640,10 +665,12 @@ def calistir() -> None:
                 if bitis.tzinfo is None:
                     raise ValueError("Saat dilimi yok")
             except (TypeError, ValueError):
+                denemeler[anahtar] = time.time()
                 isleme_hata += 1
                 print(f"[HATA] Son başvuru doğrulanamadı: {link}")
                 continue
             if bitis <= datetime.now(ISTANBUL_TZ):
+                denemeler.pop(anahtar, None)
                 gorulen.update((anahtar, link))
                 continue
             if not sb:
@@ -688,6 +715,8 @@ def calistir() -> None:
             yeni_eklenen += 1
             gorulenleri_kaydet(gorulen)
             print(f"[EKLENDİ] {parsed.kurum_adi} — {parsed.kadro_unvani}")
+
+    basarisiz_deneme_kaydet({k: v for k, v in denemeler.items() if k not in gorulen})
 
     # Only enable future worker notifications after one complete list has been saved.
     if KAYNAK_DURUMLARI.get('iskur',{}).get('durum') == 'tamam' and all(a['benzersiz_anahtar'] in gorulen or a['ilan_linki'] in gorulen for a in tum_adaylar if a.get('iskur_liste')):

@@ -5,6 +5,63 @@ window.__KR_DIGER = {
   },
   "ilanlar": [
     {
+      "id": "amasya-uni-ogretim-uyesi-73-20261231",
+      "kategori": "akademik",
+      "kurum": "Amasya Üniversitesi",
+      "baslik": "Öğretim üyesi alımı",
+      "kadroSayisi": 73,
+      "iller": [
+        "Amasya"
+      ],
+      "secim": "Akademik yükseltme ve atama şartları",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Saat belirtilmemiş",
+      "aciklama": "Profesör, doçent ve doktor öğretim üyesi kadroları; 73 ayrı sıra, her biri bir kadro. Başvurular yalnız çevrimiçi (basvuru.amasya.edu.tr). Kadroya göre bilim alanı ve çalışma şartları resmî ilanda.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-8.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "amasya-uni-ogretim-elemani-8-20261231",
+      "kategori": "akademik",
+      "kurum": "Amasya Üniversitesi",
+      "baslik": "Öğretim görevlisi ve araştırma görevlisi",
+      "kadroSayisi": 8,
+      "iller": [
+        "Amasya"
+      ],
+      "secim": "ALES 70; kadroya göre yabancı dil ve giriş sınavı",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Saat belirtilmemiş",
+      "aciklama": "4 öğretim görevlisi, 4 araştırma görevlisi: büyük veri analistliği, Türk din musikisi, çizgi film ve animasyon, bölge planlama, bilgisayar yazılımı, siber güvenlik ve yabancı diller. Başvuru yalnız çevrimiçi. Araştırma görevlileri 50/d; alan ve diğer koşulları resmî ilandan kontrol edin.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-8.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "bandirma-uni-ogretim-elemani-5-20261230",
+      "kategori": "akademik",
+      "kurum": "Bandırma Onyedi Eylül Üniversitesi",
+      "baslik": "Öğretim elemanı alımı (2026.03, düzeltilmiş)",
+      "kadroSayisi": 5,
+      "iller": [
+        "Balıkesir"
+      ],
+      "secim": "ALES 70; kadroya göre yabancı dil 50 ve giriş sınavı",
+      "baslangic": "2026-12-30",
+      "bitis": "2027-01-13",
+      "bitisNot": "Saat belirtilmemiş",
+      "aciklama": "31 Aralık tarihli düzeltme ile 2026.03 numaralı ilanın beş sıra numarasının her birine bir kadro ayrılmıştır: 1 öğretim görevlisi (web tasarımı ve kodlama), 4 araştırma görevlisi (tefsir, elektrik tesisleri, ortopedik ve nörolojik fizyoterapi). UBYS üzerinden çevrimiçi başvuru; şahsen veya posta kabul edilmiyor. Kurum sayfasındaki güncellenmiş PDF esas alınmıştır. Ayrı bir yeni alım değildir.",
+      "kaynakUrl": "https://pdb.bandirma.edu.tr/tr/pdb/d/30122026-Tarihli-Ogretim-Elemani-Alim-Ilani-Ogretim-Gorevlisi-ve-Arastirma-Gorevlisi-96380",
+      "eklenme": "2026-12-31",
+      "kaynaklar": [
+        {
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-4.pdf",
+          "ad": "31 Aralık düzeltmesi"
+        }
+      ]
+    },
+    {
       "id": "geka-uzman-3-20261230",
       "kategori": "ajans",
       "kurum": "Güney Ege Kalkınma Ajansı",

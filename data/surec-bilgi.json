@@ -1,6 +1,28 @@
 {
   "ogeler": [
     {
+      "id": "adalet-hakim-savci-yardimcisi-1000-20261231",
+      "ilanId": "adalet-hakim-savci-yardimcisi-2027",
+      "tur": "beklenen",
+      "kurum": "Adalet Bakanlığı",
+      "baslik": "1.000 hâkim ve savcı yardımcısı alımı: sınav tarihleri açıklandı",
+      "tarih": "2026-12-31T00:00:00+03:00",
+      "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-105.pdf",
+      "detay": "800 adli yargı hâkim ve savcı yardımcısı, avukatlık mesleğinden 100 adli yargı hâkim ve savcı yardımcısı ve 100 idari yargı hâkim yardımcısı alınacak. ÖSYM yazılı sınavı 20–21 Şubat 2027. Başvuru tarihleri ve sınav işlemlerine ilişkin ayrıntılar ayrıca duyurulacak; henüz aktif başvuru olarak gösterilmez.",
+      "bildirim": false
+    },
+    {
+      "id": "anadolu-uni-docent-2026-4-1-20261231",
+      "ilanId": "anadolu-uni-docent-2026-4-1",
+      "tur": "diger",
+      "kurum": "Anadolu Üniversitesi",
+      "baslik": "Muhasebe ve finansman alanında 1 doçent alımı (2026-4-1)",
+      "tarih": "2026-12-31T00:00:00+03:00",
+      "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-7.pdf",
+      "detay": "31 Aralık tarihli yeni ilan, 30 Aralık ilanından ayrıdır. Finans alanında doçentlik ile işletme finansı, sermaye maliyeti, kurumsal yönetim ve firma değeri üzerine çalışma şartı var. Başvuru süresi yayım tarihinden itibaren 15 gün; kesin son gün/saat üniversitenin başvuru sisteminden kontrol edilmeli (basvuru.anadolu.edu.tr). Çevrimiçi başvuru.",
+      "bildirim": false
+    },
+    {
       "id": "kpss-2026-2-ticaret-evrak-20261229",
       "ilanId": "kpss-2026-2-ticaret-atama",
       "tur": "evrak",
@@ -9,6 +31,18 @@
       "tarih": "2026-12-29T00:00:00+03:00",
       "url": "https://personel.ticaret.gov.tr/duyurular/kpss-2026-2-merkezi-yerlestirmesi-kapsaminda-bakanligimiza-yerlestirilen-120-adayin-atama-islemlerine-iliskin-duyuru-29-12-2026",
       "detay": "Yalnız Ticaret Bakanlığına yerleştirilen 90 sözleşmeli ve 30 kadrolu aday için. Belgelerin Bakanlığın sonuç yönetim sistemi üzerinden dijital yükleme son tarihi 8 Ocak 2027, saat 23.59 (TSİ). Elden, posta veya kargo kabul edilmiyor. Kişisel yerleştirme/atama durumunuzu resmî sistemden kontrol edin.",
+      "bildirim": false
+    },
+    {
+      "id": "tob-sozlesmeli-128-sonuc-20261223",
+      "ilanId": "tob-sozlesmeli-128",
+      "tur": "sonuc",
+      "kurum": "Tarım ve Orman Bakanlığı",
+      "baslik": "128 sözleşmeli personel: yerleştirme sonuçları ve yedek aday takibi",
+      "tarih": "2026-12-23T00:00:00+03:00",
+      "url": "https://www.tarimorman.gov.tr/Sayfalar/Detay.aspx?Liste=Duyuru&OgeId=2770",
+      "sonucUrl": "https://kariyerkapisi.gov.tr/isealim",
+      "detay": "Yerleştirme sonuçları 23 Aralıkta açıklandı. Asil adayların elden evrak teslimi 28–30 Aralık tarihleri arasındaydı ve sona erdi. Yedek atamaları olursa Personel Genel Müdürlüğü internet sitesinde ilan edilecektir. Kişisel durumunuzu Kariyer Kapısı üzerinden kontrol edin.",
       "bildirim": false
     }
   ]

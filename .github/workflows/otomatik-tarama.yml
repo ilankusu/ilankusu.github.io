@@ -73,7 +73,7 @@ jobs:
       - name: Görülen ilan önbelleğini, bekleyen bildirimleri ve son kontrol saatini güncelle
         if: always() && steps.due.outputs.run == 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'production')
         run: |
-          for f in scraper/gorulen-ilanlar.json scraper/bekleyen-bildirimler.json data/son-tarama.json; do
+          for f in scraper/gorulen-ilanlar.json scraper/bekleyen-bildirimler.json scraper/basarisiz-denemeler.json data/son-tarama.json; do
             if [ -f "$f" ]; then
               git add "$f"
             fi

@@ -73,6 +73,20 @@ class ScanTests(unittest.TestCase):
         structured={"iskur_liste":{"kadro_sayisi":2}}
         self.assertEqual(sorted([old,other,fresh,structured,early],key=lambda a:tarama.aday_onceligi(a,bugun)),[structured,early,fresh,other,old])
 
+    def test_retry_prioritizes_untried_and_rotates_failures(self):
+        now=datetime.datetime(2026,12,31)
+        def pdf(n):
+            return {"benzersiz_anahtar":str(n),"kaynak":"resmi_gazete","ilan_linki":f"https://www.resmigazete.gov.tr/ilanlar/20261231-4-{n}.pdf"}
+        early,late,fresh=pdf(1),pdf(7),pdf(105)
+        structured={"iskur_liste":{"kadro_sayisi":2}}
+        retries={"1":100,"7":50}
+        self.assertEqual(sorted([early,late,fresh,structured],key=lambda a:tarama.deneme_onceligi(a,now,retries)),[structured,fresh,late,early])
+        with tempfile.TemporaryDirectory() as td:
+            path=pathlib.Path(td)/'denemeler.json'
+            with patch.object(tarama,'DENEME_DOSYASI',path):
+                tarama.basarisiz_deneme_kaydet(retries)
+                self.assertEqual(tarama.basarisiz_deneme_yukle(),retries)
+
     def test_established_static_pdf_dedup(self):
         links=tarama.yerel_ilan_linkleri()
         self.assertIn('https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261228-4-3.pdf',links)
