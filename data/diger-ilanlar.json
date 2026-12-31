@@ -5,6 +5,148 @@
   },
   "ilanlar": [
     {
+      "id": "bitlis-eren-uni-ogretim-uyesi-45-20261231",
+      "kategori": "akademik",
+      "kurum": "Bitlis Eren Üniversitesi",
+      "baslik": "Öğretim üyesi alımı",
+      "kadroSayisi": 45,
+      "iller": [
+        "Bitlis"
+      ],
+      "secim": "Akademik atama şartları",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Saat belirtilmemiş",
+      "aciklama": "Profesör, doçent ve doktor öğretim üyesi kadroları (202657–2026101). Online başvuru: akademikilan.beu.edu.tr. Bilimsel çalışma dosyası 1 GB sınırını aşarsa, ilandaki ek teslim ve taahhüt şartlarına uyulmalı.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-29.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "bitlis-eren-uni-ogretim-gorevlisi-7-20261231",
+      "kategori": "akademik",
+      "kurum": "Bitlis Eren Üniversitesi",
+      "baslik": "Öğretim görevlisi alımı",
+      "kadroSayisi": 7,
+      "iller": [
+        "Bitlis"
+      ],
+      "secim": "ALES 70 (muafiyetler var), kadroya göre yabancı dil ve sınav",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Saat belirtilmemiş",
+      "aciklama": "Kaynak teknolojisi, tahribatsız muayene, kariyer merkezi, Türkçe öğretimi, ebelik ve yabancı diller (2026102–2026108). Online başvuru: akademikilan.beu.edu.tr. Ön değerlendirme 18 Ocak, sınav 22 Ocak, sonuç 26 Ocak.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-29.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "cankiri-karatekin-uni-ogretim-uyesi-5-20261231",
+      "kategori": "akademik",
+      "kurum": "Çankırı Karatekin Üniversitesi",
+      "baslik": "Öğretim üyesi alımı",
+      "kadroSayisi": 5,
+      "iller": [
+        "Çankırı"
+      ],
+      "secim": "Akademik atama şartları; doktor öğretim üyesi için yabancı dil 55",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Saat belirtilmemiş",
+      "aciklama": "1 profesör (tarih), 4 doktor öğretim üyesi (elektrik-elektronik, tasavvuf, fıkıh ve hadis). Yalnız çevrimiçi (ilan.karatekin.edu.tr); en fazla bir kadroya başvuru.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-31.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "cankiri-karatekin-uni-ogretim-gorevlisi-8-20261231",
+      "kategori": "akademik",
+      "kurum": "Çankırı Karatekin Üniversitesi",
+      "baslik": "Öğretim görevlisi alımı (2026-03)",
+      "kadroSayisi": 8,
+      "iller": [
+        "Çankırı"
+      ],
+      "secim": "ALES 70; kadroya göre yabancı dil şartı ve giriş sınavı",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Saat belirtilmemiş",
+      "aciklama": "7 ilan sırası, toplam 8 kadro. İş sağlığı ve güvenliği, dijital dönüşüm ve veri, araştırma projeleri, kalkınma koordinasyonu, uluslararası ilişkiler, alternatif enerji ve tele-sağlık. Online başvuru: ilan.karatekin.edu.tr. Ön değerlendirme 21 Ocak, sınav 28 Ocak, sonuç 5 Şubat.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-31.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "agri-ibrahim-cecen-uni-ogretim-uyesi-8-20261231",
+      "kategori": "akademik",
+      "kurum": "Ağrı İbrahim Çeçen Üniversitesi",
+      "baslik": "Doktor öğretim üyesi alımı",
+      "kadroSayisi": 8,
+      "iller": [
+        "Ağrı"
+      ],
+      "secim": "Akademik atama şartları",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-15",
+      "bitisNot": "Mesai bitimine kadar",
+      "aciklama": "8 farklı alanda birer kadro. Tarımsal işletme, okul öncesi eğitim, Arap dili ve belagatı, fıkıh, mekatronik, yaşlı bakımı, antrenörlük ve tıbbi genetik. Şahsen veya posta yoluyla ilgili birime başvuru; son gün mesai sonu.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-18.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "bingol-uni-ogretim-uyesi-48-20261231",
+      "kategori": "akademik",
+      "kurum": "Bingöl Üniversitesi",
+      "baslik": "Öğretim üyesi alımı",
+      "kadroSayisi": 48,
+      "iller": [
+        "Bingöl"
+      ],
+      "secim": "Akademik atama şartları",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-15",
+      "bitisNot": "Saat belirtilmemiş",
+      "aciklama": "Profesör, doçent ve doktor öğretim üyesi kadroları (26002–26049). UBYS üzerinden elektronik başvuru; bir kadroya başvurulabilir. Bölüm ve özel koşullar resmî metinde.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-21.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "bingol-uni-ogretim-elemani-6-20261231",
+      "kategori": "akademik",
+      "kurum": "Bingöl Üniversitesi",
+      "baslik": "Öğretim görevlisi ve araştırma görevlisi alımı",
+      "kadroSayisi": 6,
+      "iller": [
+        "Bingöl"
+      ],
+      "secim": "ALES 70; kadroya göre yabancı dil ve giriş sınavı",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-15",
+      "bitisNot": "Saat belirtilmemiş",
+      "aciklama": "26050–26055 numaralı altı kadro. UBYS üzerinden elektronik başvuru. Ön değerlendirme 22 Ocak, sınav 26 Ocak, sonuç 29 Ocak. Muafiyet ve özel koşulları resmî metinden kontrol edin.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-21.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "anadolu-uni-docent-2026-4-1",
+      "kategori": "akademik",
+      "kurum": "Anadolu Üniversitesi",
+      "baslik": "Muhasebe ve finansman doçent alımı (2026-4-1)",
+      "kadroSayisi": 1,
+      "iller": [
+        "Eskişehir"
+      ],
+      "secim": "Akademik atama şartları",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Gün sonuna kadar",
+      "aciklama": "Finans alanında doçentlik ve işletme finansı, sermaye maliyeti, kurumsal yönetim ile firma değeri konularında çalışma şartı var. Sadece basvuru.anadolu.edu.tr üzerinden çevrimiçi başvuru. Üniversitenin duyurusu 14 Ocak gün sonunu doğruluyor.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-7.pdf",
+      "eklenme": "2026-12-31",
+      "kaynaklar": [
+        {
+          "ad": "Üniversitenin 31 Aralık tarihli duyurusu",
+          "url": "https://www.anadolu.edu.tr/duyurular/ogretim-uyesi-alimi-ilani-31-aralik-2026-tarihli-son-basvuru-tarihi-14-ocak-1798698073"
+        }
+      ]
+    },
+    {
       "id": "amasya-uni-ogretim-uyesi-73-20261231",
       "kategori": "akademik",
       "kurum": "Amasya Üniversitesi",
