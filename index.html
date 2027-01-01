@@ -29,6 +29,21 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=25">
 <link rel="apple-touch-icon-precomposed" sizes="180x180" href="icons/apple-touch-icon.png?v=25">
 
+<script>
+(function(){
+  try {
+    const q=new URLSearchParams(location.search), preview=q.get('mobil-onizleme')==='1';
+    const native=['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true||/^android-app:\/\/com\.ilankusu\.app(?:\/|$)/.test(document.referrer);
+    let remembered=false;try{remembered=sessionStorage.getItem('ik-app-native')==='1';if(native)sessionStorage.setItem('ik-app-native','1');}catch(_){}
+    const app=(native||remembered||preview)&&!/^file:/.test(location.protocol)&&window.self===window.top;
+    if(!app)return;
+    window.__IK_APP={preview,native:native||remembered};
+    const root=document.documentElement;root.classList.add('ik-app');
+    let seen=false;try{if(!preview){const t=localStorage.getItem('ik-app-theme');if(t==='light'||t==='dark')root.dataset.theme=t;seen=sessionStorage.getItem('ik-app-splash')==='1';sessionStorage.setItem('ik-app-splash','1');}}catch(_){}
+    if(!seen&&(!location.hash||location.hash==='#ilanlar')){root.classList.add('ik-app-launch');setTimeout(()=>root.classList.remove('ik-app-launch'),900);}
+  }catch(_){}
+})();
+</script>
 <style>
 /* Ortak yerleşim */
 *,*::before,*::after { box-sizing:border-box }
@@ -1565,9 +1580,80 @@ html:not(.statik-onizleme) #sabit-liste, .statik-onizleme :is(.atla-ara,.alt-nav
 .ik-degisim {font-size:13px;color:var(--ink-2);border-left:3px solid var(--warn);padding:6px 10px;margin:8px 0}.ik-duyuru-ozet{font-size:13px;color:var(--ink-2)}
 @media(max-width:640px){.ik-kariyer{padding:12px}.ik-metrik{grid-template-columns:repeat(2,minmax(0,1fr))}.ik-sorgu-grid{grid-template-columns:1fr}.ik-karsilastir{padding:12px}.ik-mini-list a{padding:8px}.ik-mini-list a em{max-width:34%}}
 
+/* Yüklü uygulamanın kabuğu. Sıradan web gezintisi etkilenmez. */
+:root.ik-app[data-theme="dark"] {
+    color-scheme:dark;
+    --paper:#0d1b29; --sheet:#14293a; --ink:#eef7ff; --ink-2:#c0d4e1; --muted:#a1bbce;
+    --accent:#63ddcb; --accent-soft:#143e41; --rule:#2b475b; --hero:#16384a; --selected:#14383f;
+    --kpssli:#8cc6ff; --kpsssiz:#70dec9; --isci:#ffd19c; --graphite:var(--ink);
+    --ok:#72daba; --ok-soft:#103c34; --warn:#ffc574; --warn-soft:#463116; --crit:#ffa2a6; --crit-soft:#482630;
+    --kontur:var(--rule);--golge:none;}
+.ik-app-only,.ik-app-splash,.ik-app-welcome,.ik-app-refresh-status{display:none}
+.ik-app{overscroll-behavior-y:contain}
+.ik-app body{overscroll-behavior-y:contain}
+.ik-app .ik-app-only{display:inline-flex}
+.ik-app .kurulum-alti,.ik-app .ustbar .kontrol{display:none!important}
+.ik-app .ik-app-splash{position:fixed;inset:0;z-index:2000;background:var(--paper);color:var(--ink);place-items:center;pointer-events:none;visibility:hidden}
+.ik-app.ik-app-launch .ik-app-splash{display:grid;visibility:visible;animation:ik-app-out .9s both}
+.ik-app-splash-in{display:grid;justify-items:center;gap:17px;text-align:center}
+.ik-app-splash img,.ik-app-welcome img{width:86px;height:86px;border-radius:24px;object-fit:contain;box-shadow:0 10px 32px #0b51451b;background:#fff}
+.ik-app-splash strong{font-size:30px;letter-spacing:-1px}.ik-app-splash strong span{color:var(--accent)}
+.ik-app-splash-track{width:78px;height:4px;border-radius:9px;overflow:hidden;background:var(--rule)}
+.ik-app-splash-track i{height:100%;width:100%;display:block;background:var(--accent);transform-origin:left;animation:ik-app-progress .65s ease-out both}
+@keyframes ik-app-out{0%,68%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes ik-app-progress{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+.ik-app .ik-app-welcome[open]{display:flex;flex-direction:column;gap:16px;width:min(100%,480px);max-width:100%;max-height:100dvh;margin: auto;padding:clamp(20px,5vw,36px);border:1px solid var(--rule);border-radius:26px;background:var(--paper);color:var(--ink);box-shadow:0 24px 80px #07182750;overflow:auto}
+.ik-app-welcome::backdrop{background:#102c43aa;backdrop-filter:blur(6px)}
+.ik-app-welcome-top{text-align:center;display:grid;justify-items:center;gap:8px;padding:12px 0}
+.ik-app-welcome h2{font-size:28px;letter-spacing:-.9px}.ik-app-welcome p{margin:0;color:var(--ink-2);font-size:14px}
+.ik-app-welcome .ik-app-welcome-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ik-app-welcome-list li{background:var(--sheet);border:1px solid var(--rule);border-radius:15px;padding:12px;display:flex;gap:12px;align-items:center}
+.ik-app-welcome-list li>span{color:var(--accent);background:var(--accent-soft);font-size:21px;border-radius:12px;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.ik-app-welcome-list b{display:block;font-size:14px}.ik-app-welcome-list small{color:var(--muted);display:block;font-size:12px}
+.ik-app-welcome-actions{display:grid;gap:8px;margin-top:4px}
+.ik-app-welcome-actions button{border:1px solid var(--rule);border-radius:14px;padding:13px;font-weight:700;background:var(--sheet);color:var(--ink);min-height:48px}
+.ik-app-welcome-actions button:first-child{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.ik-app-welcome-actions button:last-child{color:var(--ink);font-size:14px}
+.ik-app-button{border:1px solid var(--rule);border-radius:14px;width:43px;height:43px;align-items:center;justify-content:center;flex:none;background:var(--sheet);color:var(--ink)}
+.ik-app-button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ik-app-button:active{background:var(--accent-soft);color:var(--accent)}
+.ik-app .ik-app-refresh-status:not([hidden]){display:block;position:fixed;z-index:70;top:calc(var(--ustbar-h,64px) + 8px);left:50%;transform:translateX(-50%);border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);box-shadow:var(--golge);padding:8px 16px;font-size:13px;font-weight:650;white-space:nowrap;pointer-events:none}
+.ik-app .ik-app-refresh-status.offline{color:var(--warn)}
+@media(max-width:960px){
+ .alt-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .ik-app .ustbar-ic{min-height:60px;padding:7px max(10px,env(safe-area-inset-right)) 7px max(10px,env(safe-area-inset-left));gap:6px;flex-wrap:nowrap}
+ .ik-app .marka{margin-right:auto;min-width:0}.ik-app .marka img{width:35px;height:35px}.ik-app .marka b{font-size:21px;white-space:nowrap}
+ .ik-app .zil-btn{width:43px;height:43px;padding:0;display:grid;place-items:center;border-radius:14px}
+ .ik-app .zil-btn .zil-yazi{display:none}
+ .ik-app main{padding:12px max(12px,env(safe-area-inset-right)) 16px max(12px,env(safe-area-inset-left))}
+ .ik-app .manset{min-height:112px;border-radius:19px;padding:14px}.ik-app .manset img{bottom:0;right:0;transform:none;width:43%;max-height:86%}
+ .ik-app .manset #anlik{margin-top:6px;max-width:66%}.ik-app .manset h1{font-size:clamp(25px,6.6vw,34px)}
+ .ik-app .alt-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:7px max(5px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));border-radius:21px 21px 0 0;box-shadow:0 -5px 24px #102c4312}
+ .ik-app .alt-nav a{min-height:54px;font-size:11px;gap:3px;padding:7px 2px;border-radius:13px;white-space:nowrap}
+ .ik-app .alt-nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+ .ik-app .alt-nav a svg{width:22px;height:22px}
+ .ik-app .alt-bilgi{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ .ik-app .ik-app-welcome[open]{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;justify-content:center;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+}
+@media(max-width:350px){.ik-app .marka b{font-size:18px}.ik-app .marka img{width:31px;height:31px}.ik-app .ik-app-button,.ik-app .zil-btn{width:38px;height:42px}.ik-app .alt-nav a{font-size:10px}}
+@media(max-height:580px){.ik-app .ik-app-welcome[open]{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.ik-app.ik-app-launch .ik-app-splash{animation-duration:.1s}.ik-app-splash-track i{animation:none}}
+
 </style>
 </head>
 <body>
+
+<div class="ik-app-splash" aria-hidden="true"><div class="ik-app-splash-in"><img src="icons/icon-192.png" alt="" width="86" height="86"><strong>İlan <span>Kuşu</span></strong><div class="ik-app-splash-track"><i></i></div></div></div>
+<dialog class="ik-app-welcome" id="ik-app-welcome" aria-labelledby="ik-app-welcome-title">
+ <div class="ik-app-welcome-top"><img src="icons/icon-192.png" alt="" width="86" height="86"><h2 id="ik-app-welcome-title">İlan Kuşu'na hoş geldin</h2><p>Kamu kariyerin için ilan, tercih ve başvuru takibi.</p></div>
+ <ul class="ik-app-welcome-list">
+  <li><span aria-hidden="true">↗</span><div><b>Güncel ilanları keşfet</b><small>Kurum, şehir ve KPSS şartıyla ara.</small></div></li>
+  <li><span aria-hidden="true">✓</span><div><b>Sana uygun ilanları bul</b><small>Profil bilgilerini istersen ekle.</small></div></li>
+  <li><span aria-hidden="true">◷</span><div><b>Başvurularını takip et</b><small>Son tarihleri ve açıklanan sonuçları kaçırma.</small></div></li>
+ </ul>
+ <div class="ik-app-welcome-actions"><button type="button" data-ik-welcome="ilanlar">Üyeliksiz devam et</button><button type="button" data-ik-welcome="profil">Profilimi oluştur</button></div>
+</dialog>
+<div id="ik-app-refresh-status" class="ik-app-refresh-status" role="status" aria-live="polite" hidden></div>
 <a href="#f-ara" class="atla-ara">İlan aramaya geç</a>
 <header class="ustbar">
   <div class="ustbar-ic">
@@ -1583,6 +1669,8 @@ html:not(.statik-onizleme) #sabit-liste, .statik-onizleme :is(.atla-ara,.alt-nav
 
       <a href="#profil" data-sekme="profil" class="profil-sekme"><span class="p-avatar" aria-hidden="true"></span><span class="p-ad">Profilim</span></a>
     </nav>
+    <button type="button" id="ik-app-refresh" class="ik-app-button ik-app-only" aria-label="İlanları yenile" title="İlanları yenile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-13.6-5.7L4 9m0 3a8 8 0 0 0 13.6 5.7L20 15"/></svg></button>
+    <button type="button" id="ik-app-theme" class="ik-app-button ik-app-only" aria-label="Görünümü değiştir" title="Görünümü değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button>
     <a class="zil-btn" id="zil-btn" href="#araclar-duyuru" aria-label="Sonuç ve duyurular"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z"/></svg><span class="zil-sayi" id="zil-sayi" hidden></span><span class="zil-yazi">Duyurular</span></a>
     <button type="button" class="kontrol" id="kontrol-bilgi" title="İlanları yenile" hidden></button>
 
@@ -1830,11 +1918,11 @@ html:not(.statik-onizleme) #sabit-liste, .statik-onizleme :is(.atla-ara,.alt-nav
 <footer class="alt-bilgi" id="alt-bilgi"></footer>
 <div class="kurulum-alti"><button type="button" class="yukle-btn" id="yukle-btn" aria-label="Uygulamayı yükle" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.2zM4 18h16v3H4z"/></svg><span class="uzun">Uygulamayı yükle</span><span class="kisa">Yükle</span></button></div>
 <nav class="alt-nav" aria-label="Uygulama menüsü">
-  <a href="#asistan" data-sekme="asistan"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 4H5v17h14V4h-3M9 3h6v4H9zM8 12h8m-8 4h8"/></svg><span>Asistan</span></a>
   <a href="#ilanlar" data-sekme="ilanlar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h2.5v2.5H3zm5 0h13v2.5H8zM3 10.8h2.5v2.5H3zm5 0h13v2.5H8zm-5 5.7h2.5V19H3zm5 0h13V19H8z"/></svg><span>İlanlar</span></a>
   <a href="#robot" data-sekme="robot"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2.2a7.8 7.8 0 1 0 0 15.6 7.8 7.8 0 0 0 0-15.6zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z"/></svg><span class="uzun-et">Tercih robotu</span><span class="kisa-et">Robot</span></a>
   <a href="#takvim" data-sekme="takvim"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6h16v15H4zm2 5v8h12v-8zM7 2h2.4v5H7zm7.6 0H17v5h-2.4z"/></svg><span>Takvim</span></a>
 
+  <a href="#asistan" data-sekme="asistan"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 4H5v17h14V4h-3M9 3h6v4H9zM8 12h8m-8 4h8"/></svg><span>Asistan</span></a>
   <a href="#profil" data-sekme="profil" class="profil-sekme"><span class="p-ikon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a4.3 4.3 0 1 1 0 8.6A4.3 4.3 0 0 1 12 3zM3.5 21c.4-4.6 4-7.4 8.5-7.4s8.1 2.8 8.5 7.4z"/></svg><span class="p-avatar" aria-hidden="true"></span></span><span class="p-ad">Profilim</span></a>
 </nav>
 <div class="perde" id="yukle-perde" hidden>
@@ -2132,7 +2220,7 @@ html:not(.statik-onizleme) #sabit-liste, .statik-onizleme :is(.atla-ara,.alt-nav
   ];
   // Çalışma ortamı: başka bir sayfaya gömülü mü, ana ekrana yüklenmiş uygulama mı, iOS mu?
   const GOMULU = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
-  const UYGULAMA = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const UYGULAMA = !!window.__IK_APP || window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const MAC_SAFARI = !IOS && /Macintosh/.test(navigator.userAgent) && /Version\/(1[7-9]|[2-9]\d)/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|Firefox/.test(navigator.userAgent);
   const DOSYA_PAYLASIM = (() => { try { return !GOMULU && !!navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'])], 'x.png', { type: 'image/png' })] }); } catch (e) { return false; } })();
@@ -5652,10 +5740,65 @@ function robotCiz(){
       }).catch(() => {});
     } catch (e) { /* bu görünümde desteklenmiyor */ }
   }
+
+  function ikAppKur(){
+    if(!window.__IK_APP)return;
+    const root=document.documentElement,preview=window.__IK_APP.preview;
+    const welcome=$('#ik-app-welcome'), status=$('#ik-app-refresh-status'), refresh=$('#ik-app-refresh'), theme=$('#ik-app-theme');
+    const get=(k)=>{try{return preview?null:localStorage.getItem(k);}catch(_){return null;}};
+    const put=(k,v)=>{try{if(!preview)localStorage.setItem(k,v);}catch(_){}};
+    const temaGuncelle=()=>{
+      const t=root.dataset.theme, dark=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches);
+      const ad=t==='dark'?'Koyu':t==='light'?'Açık':'Sistem';
+      theme.setAttribute('aria-label','Görünüm: '+ad+'. Değiştirmek için dokun');theme.title='Görünüm: '+ad;
+      theme.innerHTML=dark?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>';
+      document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=dark?'#14293a':'#ffffff');
+    };
+    theme.addEventListener('click',()=>{
+      const t=root.dataset.theme, next=t==='light'?'dark':t==='dark'?'auto':'light';
+      if(next==='auto')delete root.dataset.theme;else root.dataset.theme=next;
+      put('ik-app-theme',next);temaGuncelle();tost('Görünüm: '+(next==='dark'?'Koyu':next==='light'?'Açık':'Sistem'));
+    });temaGuncelle();
+    const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',temaGuncelle);
+    let timer=0, busy=false;
+    function durumGoster(m,kalici=false){
+      clearTimeout(timer);status.textContent=m;status.hidden=false;status.classList.toggle('offline',navigator.onLine===false);
+      if(!kalici)timer=setTimeout(()=>{status.hidden=true;},1600);
+    }
+    function baglanti(){if(!navigator.onLine)durumGoster('Çevrimdışı · Kayıtlı ilanlar',true);else if(!busy)status.hidden=true;}
+    async function yenile(){
+      if(busy)return;
+      if(navigator.onLine===false){baglanti();return;}
+      busy=true;refresh.disabled=true;durumGoster('İlanlar yenileniyor…',true);
+      try{await tazele(true);status.hidden=true;}catch(_){durumGoster('Yenilenemedi. Tekrar dene.');}
+      finally{busy=false;refresh.disabled=false;if(!navigator.onLine)baglanti();}
+    }
+    refresh.addEventListener('click',yenile);window.addEventListener('online',baglanti);window.addEventListener('offline',baglanti);baglanti();
+    let start=null;
+    const uygun=()=>window.scrollY<=2&&!document.body.classList.contains('detay-acik')&&!document.querySelector('dialog[open],.perde:not([hidden])')&&(!location.hash||location.hash==='#ilanlar')&&!busy;
+    document.addEventListener('touchstart',e=>{
+      start=null;if(!uygun()||e.touches.length!==1||!e.target.closest('#v-ilanlar')||e.target.closest('input,textarea,select,button,a,[contenteditable],.ik-mini-list'))return;
+      const t=e.touches[0];start={x:t.clientX,y:t.clientY};
+    },{passive:true});
+    document.addEventListener('touchend',e=>{
+      if(!start)return;const t=e.changedTouches[0],dy=t.clientY-start.y,dx=Math.abs(t.clientX-start.x);start=null;
+      if(uygun()&&dy>90&&dy>dx*1.7)yenile();
+    },{passive:true});document.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+    function kapat(hedef){
+      put('ik-app-welcome-v1','1');if(welcome.open)welcome.close();
+      if(hedef)location.hash=hedef;
+    }
+    welcome.addEventListener('click',e=>{const b=e.target.closest('[data-ik-welcome]');if(b)kapat(b.dataset.ikWelcome);});
+    welcome.addEventListener('cancel',e=>{e.preventDefault();kapat();});
+    if(!get('ik-app-welcome-v1')&&(!location.hash||location.hash==='#ilanlar')){
+      setTimeout(()=>{if((!location.hash||location.hash==='#ilanlar')&&!document.querySelector('dialog[open]')&&typeof welcome.showModal==='function')welcome.showModal();},950);
+    }
+  }
+
   async function baslat() {
     // Profil ve misafir deposu, ilan arşivi veya herhangi bir arayüz olayı çalışmadan hazırlanmalı.
     hesapYukle();
-    olaylariBagla(); ikMerkezBagla();
+    olaylariBagla(); ikMerkezBagla(); ikAppKur();
     document.addEventListener('input', e => {
       const a = e.target; if (!a.classList || !a.classList.contains('bolum-ara')) return;
       let sel, duzey;
