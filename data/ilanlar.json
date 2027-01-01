@@ -1,7 +1,7 @@
 {
   "meta": {
     "sonKontrol": "2026-12-29T10:30:00+03:00",
-    "kontrolSikligi": "Yaklaşık 30 dakikada bir (kaynak erişimine bağlı)",
+    "kontrolSikligi": "Her gün 08.00, 10.00, 12.00, 14.00, 17.00, 20.00, 22.00 (TSİ; kaynak erişimine ve zamanlama gecikmelerine bağlı)",
     "kaynaklar": [
       {
         "ad": "Resmî Gazete ilan bölümü",

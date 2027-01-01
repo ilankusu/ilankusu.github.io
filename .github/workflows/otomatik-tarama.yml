@@ -1,10 +1,9 @@
-name: İlan Kuşu 30 Dakikalık Otomatik Tarama ve Bildirim
+name: İlan Kuşu Planlı Otomatik Tarama ve Bildirim
 
 on:
   schedule:
-    # Saat başı/yarım saat yoğunluğunu kullanma. 27/57 yalnız gecikme sigortası.
-    - cron: '13,43 * * * *'
-    - cron: '27,57 * * * *'
+    # Türkiye saati (UTC+3): 08.00, 10.00, 12.00, 14.00, 17.00, 20.00, 22.00, her gün.
+    - cron: '0 5,7,9,11,14,17,19 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -30,38 +29,27 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Taramaya ihtiyaç var mı?
-        id: due
-        env:
-          EVENT: ${{ github.event_name }}
-          SCHEDULE: ${{ github.event.schedule }}
-        run: |
-          node -e 'const fs=require("fs");let age=Infinity;try { const d=JSON.parse(fs.readFileSync("data/son-tarama.json","utf8"));age=(Date.now()-Date.parse(d.son_kontrol))/60000; } catch {} const backup=process.env.SCHEDULE==="27,57 * * * *"; const run=process.env.EVENT!=="schedule" || !Number.isFinite(age) || age<0 || age>=(backup?40:20); fs.appendFileSync(process.env.GITHUB_OUTPUT,"run="+run+"\n"); console.log("Son kontrol yaşı (dk):",age,"Yedek:",backup,"Çalıştır:",run)'
-
       - uses: actions/setup-python@v5
-        if: steps.due.outputs.run == 'true'
         with:
           python-version: '3.12'
           cache: 'pip'
           cache-dependency-path: 'scraper/requirements.txt'
 
       - name: Python bağımlılıklarını yükle
-        if: steps.due.outputs.run == 'true'
         run: pip install -r scraper/requirements.txt
 
       - name: Tarama regresyon testleri (ağ ve bildirim yok)
-        if: steps.due.outputs.run == 'true'
         run: python tests/test_tarama.py
 
       - name: Yalnız kaynak ve OneSignal kontrolü (yazma/bildirim yok)
-        if: steps.due.outputs.run == 'true' && github.event_name == 'workflow_dispatch' && inputs.mode == 'probe'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'probe'
         env:
           ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
         run: python scraper/tarama.py --probe
 
       - name: Resmî kaynakları tara, AI ile ayrıştır ve Supabase'e yaz
-        if: steps.due.outputs.run == 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'production')
+        if: (github.event_name != 'workflow_dispatch' || inputs.mode == 'production')
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -71,7 +59,7 @@ jobs:
         run: python scraper/tarama.py
 
       - name: Görülen ilan önbelleğini, bekleyen bildirimleri ve son kontrol saatini güncelle
-        if: always() && steps.due.outputs.run == 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'production')
+        if: always() && (github.event_name != 'workflow_dispatch' || inputs.mode == 'production')
         run: |
           for f in scraper/gorulen-ilanlar.json scraper/bekleyen-bildirimler.json scraper/basarisiz-denemeler.json data/son-tarama.json; do
             if [ -f "$f" ]; then
@@ -88,6 +76,6 @@ jobs:
           fi
 
       - name: Kaynak kapsamını ve işlem sonucunu denetle
-        if: steps.due.outputs.run == 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode == 'production')
+        if: (github.event_name != 'workflow_dispatch' || inputs.mode == 'production')
         run: |
           node -e 'let d=require("./data/son-tarama.json"); console.log(JSON.stringify(d.kaynaklar)); if(d.durum!=="tamam"){console.error("Tarama eksik; mevcut ilanlar korundu, sonraki denemede tekrar kontrol edilecek.");process.exit(1)}'

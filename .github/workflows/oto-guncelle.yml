@@ -2,12 +2,8 @@ name: Günlük otomatik güncelleme
 
 on:
   schedule:
-    - cron: '20 4,10,16 * * *'   # İstanbul saatiyle 07.20, 13.20, 19.20 (hafta sonu dahil)
+    - cron: '0 5,7,9,11,14,17,19 * * *'   # Türkiye saati: 08.00, 10.00, 12.00, 14.00, 17.00, 20.00, 22.00
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/oto-guncelle.mjs'
-      - '.github/workflows/oto-guncelle.yml'
 
 permissions:
   contents: write

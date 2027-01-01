@@ -1,5 +1,5 @@
 """
-İlan Kuşu (ilankusu.com) — 30 Dakikada Bir Otomatik Kamu İlanı Tarayıcı, AI Ayrıştırıcı ve Bildirim Servisi
+İlan Kuşu (ilankusu.com) — Planlı Otomatik Kamu İlanı Tarayıcı, AI Ayrıştırıcı ve Bildirim Servisi
 Kaynaklar:
   1) Kariyer Kapısı Kamu İşe Alım API (SearchIlanPublic + GetIlanPreviewPublic)
   2) Resmî Gazete Çeşitli İlanlar (HTML + PDF)

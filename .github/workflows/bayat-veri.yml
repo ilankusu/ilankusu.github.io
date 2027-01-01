@@ -1,5 +1,5 @@
 name: Bayat veri uyarısı
-# İlanlar 30 saatten uzun süredir kontrol edilmediyse (meta.sonKontrol) bir GitHub Issue açar; böylece kontrol rutini durursa fark edilir.
+# İlanlar 30 saatten uzun süredir kontrol edilmediyse (son-tarama.json son_kontrol) bir GitHub Issue açar; böylece kontrol rutini durursa fark edilir.
 on:
   schedule:
     - cron: '17 9 * * *'   # İstanbul 12.17
@@ -16,10 +16,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          SON=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/ilanlar.json','utf8')).meta.sonKontrol||'')")
+          SON=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/son-tarama.json','utf8')).son_kontrol||'')")
           SAAT=$(node -e "console.log(Math.round((Date.now()-new Date('$SON'))/36e5))")
           echo "Son kontrol: $SON ($SAAT saat önce)"
           if [ "$SAAT" -lt 30 ]; then exit 0; fi
           ACIK=$(gh issue list --state open --search "Bayat veri in:title" --json number --jq 'length')
           if [ "$ACIK" != "0" ]; then echo "Açık uyarı zaten var"; exit 0; fi
-          gh issue create --title "Bayat veri: ilanlar $SAAT saattir kontrol edilmedi" --body "meta.sonKontrol = $SON. Günlük ilan kontrolü (09.00 / 17.00 / 21.00) yapılmamış görünüyor. Kontrol yapılıp data/ilanlar.json güncellenince bu uyarıyı kapatın."
+          gh issue create --title "Bayat veri: ilanlar $SAAT saattir kontrol edilmedi" --body "son_kontrol = $SON. Planlı ilan kontrolü (08.00, 10.00, 12.00, 14.00, 17.00, 20.00, 22.00 TSİ) yapılmamış görünüyor. Kontrol yapılıp data/son-tarama.json güncellenince bu uyarıyı kapatın."

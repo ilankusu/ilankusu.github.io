@@ -5005,14 +5005,29 @@ function robotCiz(){
     if (sekme === 'araclar') araclarCiz(h.indexOf('araclar-') === 0 ? h.slice(8) : null);
   }
 
+  // GitHub Actions tarama takvimi, UTC+3 (Türkiye).
+  window.__ILANKUSU_SONRAKI_TARAMA = function (now) {
+    const utcSaatler = [5, 7, 9, 11, 14, 17, 19];
+    const gun = new Date(now.getTime());
+    for (const h of utcSaatler) {
+      const aday = new Date(gun.getTime());
+      aday.setUTCHours(h, 0, 0, 0);
+      if (aday > now) return aday;
+    }
+    gun.setUTCDate(gun.getUTCDate() + 1);
+    gun.setUTCHours(utcSaatler[0], 0, 0, 0);
+    return gun;
+  };
+  window.__ILANKUSU_TARAMA_SAATI = function (d) {
+    return d.toLocaleTimeString('tr-TR', {timeZone:'Europe/Istanbul', hour:'2-digit', minute:'2-digit', hour12:false});
+  };
   function ustBilgi() {
     const m = S.meta;
-    let son=tarih(m.sonKontrol), sonraki=tarih(m.sonrakiKontrol);
+    let son=tarih(m.sonKontrol), sonraki=window.__ILANKUSU_SONRAKI_TARAMA(simdi());
     if (window.__SON_TARAMA && window.__SON_TARAMA.son_kontrol) {
       const canliSon = tarih(window.__SON_TARAMA.son_kontrol);
       if (canliSon && (!son || canliSon > son)) {
         son = canliSon;
-        sonraki = new Date(canliSon.getTime() + 30 * 60e3);
       }
     }
     const taramaEksik = window.__SON_TARAMA && window.__SON_TARAMA.durum !== 'tamam';
@@ -5020,7 +5035,7 @@ function robotCiz(){
     const cevrimdisi = navigator.onLine === false;
     kb.classList.remove('yukleniyor');
     kb.classList.toggle('kapali', cevrimdisi);
-    kb.innerHTML = (cevrimdisi ? '<span class="cevrimdisi">Çevrimdışı</span>' : '') + '<span class="nabiz" aria-hidden="true"></span><span><span class="k-etiket">' + (taramaEksik ? 'Eksik tarama ' : 'Son kontrol ') + '</span>' + (son ? esc(gunAyKisa(son) + ' ' + saat(son)) : '–') + '</span>' + (!taramaEksik && sonraki && sonraki > simdi() ? '<span class="sonraki">Sonraki ' + esc((gunNo(sonraki) === gunNo(simdi()) ? '' : gunAyKisa(sonraki) + ' ') + saat(sonraki)) + '</span>' : '');
+    kb.innerHTML = (cevrimdisi ? '<span class="cevrimdisi">Çevrimdışı</span>' : '') + '<span class="nabiz" aria-hidden="true"></span><span><span class="k-etiket">' + (taramaEksik ? 'Eksik tarama ' : 'Son kontrol ') + '</span>' + (son ? esc(gunAyKisa(son) + ' ' + saat(son)) : '–') + '</span>' + (sonraki ? '<span class="sonraki">Plan: ' + esc(window.__ILANKUSU_TARAMA_SAATI(sonraki)) + ' TSİ</span>' : '');
     if (MASAUSTU && S.sonYukleme) kb.insertAdjacentHTML('beforeend', '<span class="k-yenilendi">· yenilendi ' + esc(saat(new Date(S.sonYukleme))) + '</span>');
     kb.title = (cevrimdisi ? 'Çevrimdışısın; son kaydedilen ilanlar gösteriliyor. ' : '') + 'Son kontrol ' + (son ? gunAyKisa(son) + ' ' + saat(son) : '–') + '. Yenilemek için dokun.';
     if (window.ILANKUSU_YEREL) {
@@ -5589,10 +5604,9 @@ function robotCiz(){
           var sonTarih = new Date(d.son_kontrol);
           var eksik = d.durum !== 'tamam';
           var sonrakiStr = '';
-          if (!isNaN(sonTarih.getTime())) {
-            var sn = new Date(sonTarih.getTime() + 30 * 60e3);
-            var snSaat = String(sn.getHours()).padStart(2, '0') + ':' + String(sn.getMinutes()).padStart(2, '0');
-            if (!eksik && sn > new Date()) sonrakiStr = '<span class="sonraki">Plan: 30 dk</span>';
+          if (window.__ILANKUSU_SONRAKI_TARAMA && window.__ILANKUSU_TARAMA_SAATI) {
+            var sn = window.__ILANKUSU_SONRAKI_TARAMA(new Date());
+            sonrakiStr = '<span class="sonraki">Plan: ' + window.__ILANKUSU_TARAMA_SAATI(sn) + ' TSİ</span>';
           }
           if (kt) {
             kb.classList.remove('yukleniyor', 'kapali');
