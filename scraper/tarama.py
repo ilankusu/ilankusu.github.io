@@ -401,10 +401,19 @@ def sbb_tara(client: httpx.Client) -> list[dict[str, Any]]:
 
 def kaynaklari_tara() -> list[dict[str, Any]]:
     # Dört resmî kaynak birbirini beklemez; bir servis kesilirse diğerleri çalışır.
-    def tara(fn):
-        with httpx.Client(follow_redirects=True, headers=HEADERS) as client:
-            return fn(client)
-    funcs = [iskur_tara, kariyer_kapisi_tara, resmi_gazete_tara, sbb_tara] + [lambda c, a=a, u=u: kurum_tara(c,a,u) for a,u in KURUM_KAYNAKLARI.items()]
+    def tara(gorev):
+        ad, fn = gorev
+        try:
+            with httpx.Client(follow_redirects=True, headers=HEADERS) as client:
+                return fn(client)
+        except Exception as exc:
+            kaynak_durumu(ad, "hata", 0, type(exc).__name__)
+            print(f"[UYARI] {ad} beklenmeyen hata nedeniyle taranamadı: {type(exc).__name__}")
+            return []
+    funcs = [("iskur", iskur_tara), ("kariyer_kapisi", kariyer_kapisi_tara),
+             ("resmi_gazete", resmi_gazete_tara), ("sbb_kamuilan", sbb_tara)] + [
+                 (a, lambda c, a=a, u=u: kurum_tara(c, a, u)) for a, u in KURUM_KAYNAKLARI.items()
+             ]
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         gruplar = list(pool.map(tara, funcs))
     # Round-robin: a large source cannot starve the other sources.

@@ -5,7 +5,8 @@ const h=fs.readFileSync('index.html','utf8');
 assert.equal(h,fs.readFileSync('uygulama.html','utf8'),'Web/PWA eşitliği');
 const script=[...h.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)];
 script.forEach(m=>new vm.Script(m[1]));
-const code=h.slice(h.indexOf('  const ASISTAN_KAYIT'),h.indexOf('  function basvuruAsamaHtml'));
+const merkez=h.slice(h.indexOf('  // İlankuşu kariyer merkezi.'),h.indexOf('  function gunlukRaporHtml'));
+const code=h.slice(h.indexOf('  const ASISTAN_KAYIT'),h.indexOf('  function basvuruAsamaHtml'))+merkez;
 const stageCode=h.slice(h.indexOf('  const BASVURU_ASAMALARI'),h.indexOf('  // Asistan:'));
 const map=new Map(), first={id:'ornek',baslik:'Örnek ilan',kurum:'Örnek kurum',basvuru:{bitis:'2026-12-30T23:59:00+03:00'},resmiLink:'https://www.osym.gov.tr/'};
 const el={innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[]};const form={};const st={ilanlar:[first],sonuclar:JSON.parse(fs.readFileSync('data/sonuclar.json','utf8')).ogeler,surecBilgi:JSON.parse(fs.readFileSync('data/surec-bilgi.json','utf8')).ogeler,sonSekme:'asistan'};
@@ -49,3 +50,18 @@ for (const saved of [null,{aktif:null,profiller:[],misafir:{favoriler:{[data.ila
   if(saved)assert.ok(JSON.parse(jar.get('ik-asistan-kayit-v1'))[data.ilanlar[0].id]);
 }
 console.log('İlk açılış, misafir ve kayıtlı favori arşivleme regresyon testi geçti.');
+
+const cMerkez=vm.createContext({
+  S:{ilanlar:[{id:'a'},{id:'b'}],filtre:{}},
+  profilEslesme:i=>i.fit||null, depoOku:()=>['a','a','b','yok'],
+  esc:x=>String(x).replace(/[<>&"]/g,''), aktifProfil:()=>null
+});
+vm.runInContext(merkez,cMerkez);
+assert.equal(vm.runInContext("ikKesinUyum({fit:{seviye:'uygun'}})",cMerkez),true);
+assert.equal(vm.runInContext("ikKesinUyum({fit:{seviye:'kontrol'}})",cMerkez),false);
+assert.equal(vm.runInContext("ikKesinUyum({fit:{seviye:'uygun',disaridaIl:true}})",cMerkez),false);
+assert.equal(vm.runInContext("ikSecilen().join(',')",cMerkez),'a,b');
+assert.match(vm.runInContext("ikAsamaYolu('sonuc')",cMerkez),/aria-current="step">Sonuç bekliyorum/);
+assert.match(vm.runInContext("ikSorguHtml()",cMerkez),/üretken yapay zekâ/);
+assert.match(h,/İ?LETISIM_EPOSTA = 'iletisim@ilankusu\.com'/);
+console.log('Kariyer merkezi: katı profil uyumu, karşılaştırma seçimi, kişisel süreç ve bilgi sınırı testleri geçti.');
