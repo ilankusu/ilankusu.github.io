@@ -1,7 +1,7 @@
 window.__KR_ILANLAR = {
   "meta": {
     "sonKontrol": "2026-12-29T10:30:00+03:00",
-    "kontrolSikligi": "Yaklaşık 30 dakikada bir (kaynak erişimine bağlı)",
+    "kontrolSikligi": "Her gün 08.00, 10.00, 12.00, 14.00, 17.00, 20.00, 22.00 (TSİ; kaynak erişimine ve zamanlama gecikmelerine bağlı)",
     "kaynaklar": [
       {
         "ad": "Resmî Gazete ilan bölümü",
@@ -75,6 +75,451 @@ window.__KR_ILANLAR = {
     "sonrakiKontrol": ""
   },
   "ilanlar": [
+    {
+      "id": "gibtu-sozlesmeli-3-20261231",
+      "kurum": "Gaziantep İslam Bilim ve Teknoloji Üniversitesi",
+      "kurumKisa": "GİBTÜ",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "3 sözleşmeli mühendis, tekniker ve teknisyen alımı",
+      "kadroSayisi": 3,
+      "posterAlt": "mühendis, tekniker, teknisyen",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "cinsiyet": "erkek",
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P93",
+          "P94"
+        ],
+        "taban": 60,
+        "yil": "2026 KPSS",
+        "aciklama": "MH1 P3, TK4 P93, TN1 P94; her biri en az 60."
+      },
+      "yas": {
+        "aciklama": "MH1 için başvuru bitiminde, TK4 ve TN1 için müracaat tarihinde 35 yaşını doldurmamış olmak. Başvuru tarihi kişiye göre değişebildiğinden ilanı kontrol edin.",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1992-01-15",
+            "metin": "MH1: 14 Ocak 2027 itibarıyla 35 yaşını bitirmemiş olmak."
+          }
+        ],
+        "metinde": true
+      },
+      "bolumTags": null,
+      "bolumAciklama": "MH1: Makine Mühendisliği lisans; TK4: Bilgisayar Programcılığı ön lisans; TN1: lise İnşaat Teknolojisi alanı ve dalları.",
+      "sartlar": [
+        "Yalnız erkek adaylar; 657 sayılı Kanun 48. madde genel şartları ve arşiv araştırması koşulları.",
+        "Her unvana uygun 2026 KPSS puanı en az 60.",
+        "TK4 için mezuniyet sonrası alanında iki yıl deneyim ve meslek kodlu barkodlu SGK belgesi.",
+        "TN1 ihtiyaç halinde vardiyalı çalışabilmeli.",
+        "Tek ilan koduna başvuru yapılabilir; birden fazla kod tüm başvuruları geçersiz kılar.",
+        "Başvurularım ekranında Başvuru Alındı durumunu kontrol edin."
+      ],
+      "dagilim": [
+        "MH1 Mühendis (Makine Mühendisliği): 1",
+        "TK4 Tekniker (Bilgisayar Programcılığı): 1",
+        "TN1 Teknisyen (İnşaat Teknolojisi): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-31T09:00:00+03:00",
+        "bitis": "2027-01-14T13:00:00+03:00",
+        "yontem": "Kariyer Kapısı veya e-Devlet üzerinden elektronik başvuru. Elden ve posta kabul edilmez.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "İlgili 2026 KPSS puanına göre, yazılı ve sözlü sınavsız; eşitlikte önce mezuniyet tarihi, ardından doğum tarihi, sonra kura. Bir asil ve pozisyon başına beş yedek.",
+      "takvim": [
+        {
+          "tarih": "2026-12-31T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2027-01-14T13:00:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-01-21",
+          "olay": "Planlanan değerlendirme sonuç tarihi"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise, ön lisans, lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "P3 / P93 / P94 ≥ 60"
+        },
+        {
+          "e": "Şart",
+          "d": "Erkek; yaş ve alan şartları"
+        },
+        {
+          "e": "Başvuru",
+          "d": "14 Ocak · 13.00"
+        }
+      ],
+      "iller": [
+        "Gaziantep"
+      ],
+      "eklenme": "2026-12-31",
+      "resmi": {
+        "baslik": "Sözleşmeli personel alım ilanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-31",
+        "kontrol": "2027-01-01",
+        "ilanNo": "13714/1-1",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-39.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [
+          "https://www.gibtu.edu.tr/Medya/Birim/Dosya/20261230152846_5b92efe1.pdf"
+        ]
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-39.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete — 13714/1-1",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-39.pdf"
+        },
+        {
+          "ad": "Üniversite duyurusu",
+          "url": "https://www.gibtu.edu.tr/Icerik/34756/31122026-tarihli-sozlesmeli-personel-ilani"
+        },
+        {
+          "ad": "Üniversite ilan PDF",
+          "url": "https://www.gibtu.edu.tr/Medya/Birim/Dosya/20261230152846_5b92efe1.pdf"
+        },
+        {
+          "ad": "Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/isealim"
+        }
+      ]
+    },
+    {
+      "id": "rg-eb2feea7b6d25ddf14e1d895",
+      "kurum": "Türk Patent ve Marka Kurumu",
+      "kurumKisa": "TÜRKPATENT",
+      "kurumTuru": "Kamu kurumu",
+      "ikon": "building",
+      "baslik": "18 sınai mülkiyet uzman yardımcısı alımı",
+      "kadroSayisi": 18,
+      "posterAlt": "sınai mülkiyet uzman yardımcısı",
+      "tur": "kpssli",
+      "statu": "Kadrolu memur (kariyer meslek)",
+      "ogrenim": [
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P1",
+          "P24"
+        ],
+        "taban": 70,
+        "yil": "Geçerliliği devam eden KPSS A grubu",
+        "aciklama": "İlk üç grup P1, işletme grubu P24; her grupta en az 70."
+      },
+      "yas": {
+        "aciklama": "1 Ocak 1992 veya sonrasında doğmuş olmak.",
+        "kurallar": [
+          {
+            "ogrenim": "*",
+            "enErken": "1992-01-01",
+            "metin": "01.01.1992 ve sonrasında doğmuş olmak"
+          }
+        ]
+      },
+      "bolumTags": null,
+      "bolumAciklama": "Tablo 1'deki bilgisayar ve bilişim, elektrik-elektronik, endüstriyel tasarım mühendisliği, makine, mekatronik ve işletme programları veya YÖK tarafından denkliği kabul edilen programlar. Grup bazında tam bölüm listesini PDF'den kontrol edin.",
+      "sartlar": [
+        "657 sayılı Kanun'un 48/A maddesindeki şartları karşılamak.",
+        "İlgili gruba kabul edilen dört yıllık lisans programından mezun olmak.",
+        "Geçerli KPSS A grubu puanı en az 70; gruba göre P1 veya P24.",
+        "İngilizce YDS en az 70 veya ÖSYM tarafından kabul edilen eşdeğer sınav sonucu; YÖKDİL kabul edilmiyor.",
+        "Fotoğraflı özgeçmiş, sağlık beyanı, mezuniyet/denklik belgesi ve yabancı dil belgesi sisteme yüklenir.",
+        "Başvuru Alındı durumunu Kariyer Kapısı üzerinden kontrol edin."
+      ],
+      "dagilim": [
+        "Bilgisayar, bilişim, yazılım ve yapay zekâ alanları: 11 (P1)",
+        "Elektrik ve elektronik alanları: 3 (P1)",
+        "Endüstriyel tasarım, makine ve mekatronik alanları: 1 (P1)",
+        "İşletme: 3 (P24)"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-31T00:00:00+03:00",
+        "bitis": "2027-01-30T23:59:00+03:00",
+        "saatBelirsiz": true,
+        "yontem": "Kariyer Kapısı / e-Devlet üzerinden elektronik başvuru. İlanda saat belirtilmediği için portalda kontrol edin.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "Grup başına KPSS üstünlüğüne göre en fazla dört kat aday sözlü sınava alınır. Sözlüde en az 70 gerekir; başarı sıralaması sözlü puana göre, eşitlikte KPSS üstünlüğüne göre yapılır.",
+      "takvim": [
+        {
+          "tarih": "2026-12-31T00:00:00+03:00",
+          "olay": "Başvuru başlıyor (saat ilan edilmedi)"
+        },
+        {
+          "tarih": "2027-01-30T23:59:00+03:00",
+          "olay": "Son başvuru günü (saat için portalı kontrol edin)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "P1 / P24 ≥ 70"
+        },
+        {
+          "e": "İngilizce",
+          "d": "YDS ≥ 70 veya eşdeğer"
+        },
+        {
+          "e": "Sınav",
+          "d": "Sözlü"
+        },
+        {
+          "e": "Başvuru",
+          "d": "31 Aralık – 30 Ocak"
+        }
+      ],
+      "iller": [
+        "*"
+      ],
+      "yerNot": "İlan tablosunda görev ili ayrıca belirtilmemiştir.",
+      "eklenme": "2026-12-30",
+      "resmi": {
+        "baslik": "Sınai mülkiyet uzman yardımcısı giriş sınavı ilanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-30",
+        "kontrol": "2026-12-30",
+        "ilanNo": "13556/1-1",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-4.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-4.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete — ilan PDF",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-4.pdf"
+        },
+        {
+          "ad": "Resmî Gazete — 30 Aralık ilan dizini",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4.htm"
+        },
+        {
+          "ad": "TÜRKPATENT duyuruları",
+          "url": "https://www.turkpatent.gov.tr/duyurular"
+        },
+        {
+          "ad": "Başvuru — Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/isealim"
+        }
+      ]
+    },
+    {
+      "id": "saglik-bakanligi-kpss-2026-3-29061",
+      "kurum": "Sağlık Bakanlığı",
+      "kurumKisa": "Sağlık Bakanlığı",
+      "kurumTuru": "Bakanlık",
+      "ikon": "building",
+      "baslik": "KPSS-2026/3 sözleşmeli sağlık ve diğer personel alımı",
+      "kadroSayisi": 29061,
+      "posterAlt": "sözleşmeli personel",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B ve 663 sayılı KHK 45/A sözleşmeli personel",
+      "ogrenim": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P94",
+          "P93",
+          "P3"
+        ],
+        "yil": "2026 KPSS",
+        "aciklama": "Ortaöğretim P94, ön lisans P93, lisans P3. Genel bir asgari puan ilan edilmemiştir; yerleştirme puan ve tercih sırasına göre yapılır."
+      },
+      "yas": {
+        "aciklama": "Genel ve pozisyona özel koşulları kılavuzdan kontrol edin.",
+        "kurallar": [],
+        "metinde": true
+      },
+      "bolumTags": null,
+      "bolumAciklama": "Mezuniyet alanı ve nitelik kodları pozisyona göre değişir. Sınava girilen öğrenim düzeyi ve tercih edilen pozisyonun kodları uyumlu olmalıdır. Bu genel ilan tek başına uygunluk garantisi vermez.",
+      "sartlar": [
+        "2026 KPSS'nin başvurulan öğrenim düzeyine ait puanına sahip olmak.",
+        "Tercih gönderildiği tarihte ilgili öğrenim programından mezun olmak; seçilen pozisyonun nitelik kodlarını karşılamak.",
+        "657 sayılı Kanun'un 48. maddesindeki genel şartları ve kılavuzdaki özel koşulları sağlamak.",
+        "En fazla 30 tercih yapılabilir; tercihler yalnız ÖSYM AİS üzerinden bildirilir.",
+        "Yerleştirme ücreti 170 TL. Bankada 8 Ocak 2027 mesai sonuna, ÖSYM'nin ödeme sayfasında 8 Ocak 2027 saat 23.59'a kadar yatırılmalıdır. Kılavuzdaki muafiyetler geçerlidir.",
+        "Halen sözleşmeli çalışanlar veya sözleşmesi sona ermiş adaylar, kılavuzdaki atanma engellerini ve istisnaları ayrıca kontrol etmelidir."
+      ],
+      "dagilim": [
+        "Hemşire: 12.966",
+        "Ebe: 3.246",
+        "Sağlık lisansiyeri: 1.221",
+        "Sağlık teknikeri / teknisyeni: 9.678",
+        "Diğer hizmet sınıfları: 1.950"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-30T11:00:00+03:00",
+        "bitis": "2027-01-07T23:59:00+03:00",
+        "yontem": "ÖSYM AİS'te KPSS-2026/3 tercih işlemleri üzerinden bireysel elektronik başvuru. Tercih sonrası ücret ve kayıt kontrolünü tamamlayın.",
+        "adres": "ais.osym.gov.tr",
+        "adresUrl": "https://ais.osym.gov.tr"
+      },
+      "secim": "ÖSYM tarafından KPSS puanı ve tercih sırası esas alınarak merkezi yerleştirme yapılır. Sonuç tarihi henüz duyurulmamıştır.",
+      "takvim": [
+        {
+          "tarih": "2026-12-30T11:00:00+03:00",
+          "olay": "Tercihler başlıyor"
+        },
+        {
+          "tarih": "2027-01-07T23:59:00+03:00",
+          "olay": "Son tercih"
+        },
+        {
+          "tarih": "2027-01-08T23:59:00+03:00",
+          "olay": "ÖSYM çevrimiçi yerleştirme ücreti son ödeme zamanı (banka: mesai sonu)"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Ortaöğretim, ön lisans, lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "2026 P94 / P93 / P3"
+        },
+        {
+          "e": "Tercih",
+          "d": "En fazla 30"
+        },
+        {
+          "e": "Ücret",
+          "d": "170 TL (muafiyetler kılavuzda)"
+        },
+        {
+          "e": "Başvuru",
+          "d": "30 Aralık 11.00 – 7 Ocak 23.59"
+        }
+      ],
+      "iller": [
+        "*"
+      ],
+      "yerNot": "İl, hastane, birim, unvan, kontenjan ve nitelik kodları ÖSYM'nin üç ayrı öğrenim tablosunda listelenmiştir.",
+      "eklenme": "2026-12-29",
+      "resmi": {
+        "baslik": "KPSS-2026/3 — Sağlık Bakanlığı sözleşmeli personel tercih duyurusu",
+        "yayin": "ÖSYM",
+        "tarih": "2026-12-29",
+        "metinUrl": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
+        "basvuruUrl": "https://ais.osym.gov.tr",
+        "ekler": [
+          {
+            "ad": "ÖSYM — Tercih kılavuzu ve bütün tablolar",
+            "url": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+          },
+          {
+            "ad": "Genel bilgiler ve başvuru şartları (PDF)",
+            "url": "https://dokuman.osym.gov.tr/web/2026/12/genel-bilgiler-6aqtc2-29124432.pdf"
+          },
+          {
+            "ad": "Tablo 1 — Ortaöğretim kadroları (PDF)",
+            "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-1-orj7s2-29124503.pdf"
+          },
+          {
+            "ad": "Tablo 2 — Ön lisans kadroları (PDF)",
+            "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-2-ah4b3v-29124632.pdf"
+          },
+          {
+            "ad": "Tablo 3 — Lisans kadroları (PDF)",
+            "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-3-9q439x-29124654.pdf"
+          },
+          {
+            "ad": "Nitelik kodları ve özel koşullar (PDF)",
+            "url": "https://dokuman.osym.gov.tr/web/2026/12/nitelikler-aha8fi-29124722.pdf"
+          },
+          {
+            "ad": "Sağlık Bakanlığı — 38.000 personel planı ve dağılımı",
+            "url": "https://yhgm.saglik.gov.tr/TR-129242/38000-personel-istihdamina-iliskin-duyuru.html"
+          }
+        ],
+        "kontrol": "2026-12-29",
+        "ilanNo": "KPSS-2026/3"
+      },
+      "resmiLink": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
+      "kaynaklar": [
+        {
+          "ad": "ÖSYM — Tercih duyurusu (29 Aralık)",
+          "url": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi"
+        },
+        {
+          "ad": "ÖSYM — Tercih kılavuzu ve bütün tablolar",
+          "url": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+        },
+        {
+          "ad": "Genel bilgiler ve başvuru şartları (PDF)",
+          "url": "https://dokuman.osym.gov.tr/web/2026/12/genel-bilgiler-6aqtc2-29124432.pdf"
+        },
+        {
+          "ad": "Tablo 1 — Ortaöğretim kadroları (PDF)",
+          "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-1-orj7s2-29124503.pdf"
+        },
+        {
+          "ad": "Tablo 2 — Ön lisans kadroları (PDF)",
+          "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-2-ah4b3v-29124632.pdf"
+        },
+        {
+          "ad": "Tablo 3 — Lisans kadroları (PDF)",
+          "url": "https://dokuman.osym.gov.tr/web/2026/12/tablo-3-9q439x-29124654.pdf"
+        },
+        {
+          "ad": "Nitelik kodları ve özel koşullar (PDF)",
+          "url": "https://dokuman.osym.gov.tr/web/2026/12/nitelikler-aha8fi-29124722.pdf"
+        },
+        {
+          "ad": "Sağlık Bakanlığı — 38.000 personel planı ve dağılımı",
+          "url": "https://yhgm.saglik.gov.tr/TR-129242/38000-personel-istihdamina-iliskin-duyuru.html"
+        },
+        {
+          "ad": "Tercih işlemleri — ÖSYM AİS",
+          "url": "https://ais.osym.gov.tr"
+        },
+        {
+          "ad": "Yerleştirme ücreti — ÖSYM ödemeler",
+          "url": "https://sanalpos.osym.gov.tr"
+        }
+      ],
+      "duyurular": [
+        {
+          "id": "kpss-2026-3-kilavuz",
+          "tarih": "2026-12-29",
+          "tur": "diger",
+          "baslik": "KPSS-2026/3 Sağlık Bakanlığı tercih kılavuzu yayımlandı",
+          "url": "https://osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
+          "detay": "29.061 sözleşmeli pozisyon için tercihler 30 Aralık saat 11.00'de başlayacak."
+        }
+      ]
+    },
     {
       "id": "usak-uni-sozlesmeli-15",
       "kurum": "Uşak Üniversitesi",

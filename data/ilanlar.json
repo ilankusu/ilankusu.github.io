@@ -76,6 +76,136 @@
   },
   "ilanlar": [
     {
+      "id": "gibtu-sozlesmeli-3-20261231",
+      "kurum": "Gaziantep İslam Bilim ve Teknoloji Üniversitesi",
+      "kurumKisa": "GİBTÜ",
+      "kurumTuru": "Üniversite",
+      "ikon": "building",
+      "baslik": "3 sözleşmeli mühendis, tekniker ve teknisyen alımı",
+      "kadroSayisi": 3,
+      "posterAlt": "mühendis, tekniker, teknisyen",
+      "tur": "kpssli",
+      "statu": "657 sayılı Kanun 4/B sözleşmeli personel",
+      "ogrenim": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "cinsiyet": "erkek",
+      "kpss": {
+        "gerekli": true,
+        "puanTurleri": [
+          "P3",
+          "P93",
+          "P94"
+        ],
+        "taban": 60,
+        "yil": "2026 KPSS",
+        "aciklama": "MH1 P3, TK4 P93, TN1 P94; her biri en az 60."
+      },
+      "yas": {
+        "aciklama": "MH1 için başvuru bitiminde, TK4 ve TN1 için müracaat tarihinde 35 yaşını doldurmamış olmak. Başvuru tarihi kişiye göre değişebildiğinden ilanı kontrol edin.",
+        "kurallar": [
+          {
+            "ogrenim": "lisans",
+            "enErken": "1992-01-15",
+            "metin": "MH1: 14 Ocak 2027 itibarıyla 35 yaşını bitirmemiş olmak."
+          }
+        ],
+        "metinde": true
+      },
+      "bolumTags": null,
+      "bolumAciklama": "MH1: Makine Mühendisliği lisans; TK4: Bilgisayar Programcılığı ön lisans; TN1: lise İnşaat Teknolojisi alanı ve dalları.",
+      "sartlar": [
+        "Yalnız erkek adaylar; 657 sayılı Kanun 48. madde genel şartları ve arşiv araştırması koşulları.",
+        "Her unvana uygun 2026 KPSS puanı en az 60.",
+        "TK4 için mezuniyet sonrası alanında iki yıl deneyim ve meslek kodlu barkodlu SGK belgesi.",
+        "TN1 ihtiyaç halinde vardiyalı çalışabilmeli.",
+        "Tek ilan koduna başvuru yapılabilir; birden fazla kod tüm başvuruları geçersiz kılar.",
+        "Başvurularım ekranında Başvuru Alındı durumunu kontrol edin."
+      ],
+      "dagilim": [
+        "MH1 Mühendis (Makine Mühendisliği): 1",
+        "TK4 Tekniker (Bilgisayar Programcılığı): 1",
+        "TN1 Teknisyen (İnşaat Teknolojisi): 1"
+      ],
+      "basvuru": {
+        "baslangic": "2026-12-31T09:00:00+03:00",
+        "bitis": "2027-01-14T13:00:00+03:00",
+        "yontem": "Kariyer Kapısı veya e-Devlet üzerinden elektronik başvuru. Elden ve posta kabul edilmez.",
+        "adres": "kariyerkapisi.gov.tr",
+        "adresUrl": "https://kariyerkapisi.gov.tr/isealim"
+      },
+      "secim": "İlgili 2026 KPSS puanına göre, yazılı ve sözlü sınavsız; eşitlikte önce mezuniyet tarihi, ardından doğum tarihi, sonra kura. Bir asil ve pozisyon başına beş yedek.",
+      "takvim": [
+        {
+          "tarih": "2026-12-31T09:00:00+03:00",
+          "olay": "Başvuru başladı"
+        },
+        {
+          "tarih": "2027-01-14T13:00:00+03:00",
+          "olay": "Son başvuru"
+        },
+        {
+          "tarih": "2027-01-21",
+          "olay": "Planlanan değerlendirme sonuç tarihi"
+        }
+      ],
+      "kisa": [
+        {
+          "e": "Öğrenim",
+          "d": "Lise, ön lisans, lisans"
+        },
+        {
+          "e": "KPSS",
+          "d": "P3 / P93 / P94 ≥ 60"
+        },
+        {
+          "e": "Şart",
+          "d": "Erkek; yaş ve alan şartları"
+        },
+        {
+          "e": "Başvuru",
+          "d": "14 Ocak · 13.00"
+        }
+      ],
+      "iller": [
+        "Gaziantep"
+      ],
+      "eklenme": "2026-12-31",
+      "resmi": {
+        "baslik": "Sözleşmeli personel alım ilanı",
+        "yayin": "Resmî Gazete",
+        "tarih": "2026-12-31",
+        "kontrol": "2027-01-01",
+        "ilanNo": "13714/1-1",
+        "metinUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-39.pdf",
+        "basvuruUrl": "https://kariyerkapisi.gov.tr/isealim",
+        "ekler": [
+          "https://www.gibtu.edu.tr/Medya/Birim/Dosya/20261230152846_5b92efe1.pdf"
+        ]
+      },
+      "resmiLink": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-39.pdf",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete — 13714/1-1",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-39.pdf"
+        },
+        {
+          "ad": "Üniversite duyurusu",
+          "url": "https://www.gibtu.edu.tr/Icerik/34756/31122026-tarihli-sozlesmeli-personel-ilani"
+        },
+        {
+          "ad": "Üniversite ilan PDF",
+          "url": "https://www.gibtu.edu.tr/Medya/Birim/Dosya/20261230152846_5b92efe1.pdf"
+        },
+        {
+          "ad": "Kariyer Kapısı",
+          "url": "https://kariyerkapisi.gov.tr/isealim"
+        }
+      ]
+    },
+    {
       "id": "rg-eb2feea7b6d25ddf14e1d895",
       "kurum": "Türk Patent ve Marka Kurumu",
       "kurumKisa": "TÜRKPATENT",

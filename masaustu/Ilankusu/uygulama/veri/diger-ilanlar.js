@@ -5,6 +5,40 @@ window.__KR_DIGER = {
   },
   "ilanlar": [
     {
+      "kategori": "akademik",
+      "kurum": "Gaziantep İslam Bilim ve Teknoloji Üniversitesi",
+      "iller": [
+        "Gaziantep"
+      ],
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14T17:00:00+03:00",
+      "bitisNot": "17.00 TSİ",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-39.pdf",
+      "eklenme": "2026-12-31",
+      "id": "gibtu-ogretim-uyesi-1-20261231",
+      "baslik": "Dr. Öğretim Üyesi alımı (İslam Tarihi)",
+      "kadroSayisi": 1,
+      "secim": "Akademik yükseltme ve atama kriterleri",
+      "aciklama": "13718/1/1-1; 2026/80, İlahiyat Fakültesi İslam Tarihi ve Sanatları / İslam Tarihi. Türk İslam Tarihi ve Hint Alt Kıtası üzerine çalışmaları olmak. Tek kadroya elektronik başvuru: https://ubys.gibtu.edu.tr/HRM/AkademikBasvuru/PersonelBasvuru/Giris?sistemgiristip=1"
+    },
+    {
+      "kategori": "akademik",
+      "kurum": "Gaziantep İslam Bilim ve Teknoloji Üniversitesi",
+      "iller": [
+        "Gaziantep"
+      ],
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14T17:00:00+03:00",
+      "bitisNot": "17.00 TSİ",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-39.pdf",
+      "eklenme": "2026-12-31",
+      "id": "gibtu-arastirma-gorevlisi-2-20261231",
+      "baslik": "2 araştırma görevlisi alımı (Bilgisayar Mühendisliği)",
+      "kadroSayisi": 2,
+      "secim": "ALES SAY ≥ 75, yabancı dil ≥ 80; ön değerlendirme ve giriş sınavı",
+      "aciklama": "13718/2/1-1; 2026/78 Bilgisayar Bilimleri ve 2026/79 Bilgisayar Yazılımı, her biri 1. Mühendislik lisansı ve belirtilen alanlarda doktora öğrencisi olmak; sınav yılının 1 Ocak tarihinde 35 yaşını doldurmamış olmak. Koç Üniversitesi Bilgisayar Bilimleri ve Mühendisliği doktora programına geçiş koşulu bulunuyor. Ön değerlendirme 19 Ocak, sınav 26 Ocak, sonuç 2 Şubat. Elektronik tek program başvurusu: https://ubys.gibtu.edu.tr/HRM/AkademikBasvuru/PersonelBasvuru/Giris?sistemgiristip=1"
+    },
+    {
       "id": "bitlis-eren-uni-ogretim-uyesi-45-20261231",
       "kategori": "akademik",
       "kurum": "Bitlis Eren Üniversitesi",
