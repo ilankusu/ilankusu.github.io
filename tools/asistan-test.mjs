@@ -19,6 +19,11 @@ assert.match(el.innerHTML,/KPSS-2026\/2/);
 assert.match(el.innerHTML,/8 Ocak 2027/,'Kurum özel evrak son tarihi gösterilir');
 assert.equal(vm.runInContext('asistanOlaylar().find(o=>o.id==="kpss-2026-2-ticaret-evrak-20261229").bildirim',ctx),false);
 assert.ok(!st.sonuclar.some(o=>o.id==='kpss-2026-2-ticaret-evrak-20261229'),'Kamu duyurusu gönderici kataloğuna girmez');
+// A future verified process deadline stays visible even when publication is >10 days old.
+assert.equal(vm.runInContext('asistanGuncel({tarih:"2026-12-25",gecerliSon:"2027-01-14"})',ctx),true);
+const choose=vm.runInNewContext('('+h.match(/const asistanGuncel=(.*);/)[1]+')',{sureIcinde:t=>t==='2027-01-14'});
+assert.equal(choose({tarih:'2026-12-25',gecerliSon:'2027-01-14'}),true);
+assert.equal(choose({tarih:'2026-12-25'}),false);
 assert.match(h,/tRes=res\.filter\(o=>o\.bildirim!==false/,'Yalnız kamu duyurusu olan kayıt telefona bildirilmez');
 vm.runInContext('asistanDurum("ornek","atandim")',ctx);
 assert.match(el.innerHTML,/Atandım/);

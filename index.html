@@ -2759,6 +2759,7 @@ function sinavsizMi(il) {
     const favoriler = kova().favoriler || {};
     S.ilanlar.forEach(il => { if (m[il.id] || favoriler[il.id]) asistanSakla(il); });
   }
+  const asistanGuncel=o=>sureIcinde(o.gecerliSon||o.tarih);
   function asistanOlaylar() {
     const e = [...(S.sonuclar || []), ...(S.surecBilgi || []).map(o=>({...o,bildirim:false}))].filter(o => o && o.id && asistanUrl(o.url) && Date.parse(o.tarih) <= Date.now());
     return [...new Map(e.map(o => [o.id,o])).values()].sort((a,b) => Date.parse(b.tarih)-Date.parse(a.tarih));
@@ -2851,7 +2852,7 @@ function sinavsizMi(il) {
     const yakinda=aktif.filter(x=>x.asama==='basvurabilecegim' && x.bitis && Date.parse(x.bitis)>Date.now() && Date.parse(x.bitis)-Date.now() <= 3*86400000);
     const uygun=aktifProfil()?S.ilanlar.filter(x=>durum(x).sira<3 && profilEslesme(x)?.seviye==='uygun').slice(0,6):[];
     const link=(u,t)=>asistanUrl(u)?'<a href="'+esc(asistanUrl(u))+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>':'';
-    const sonuclar=olay.filter(o=>sureIcinde(o.tarih)||ids.includes(o.ilanId));
+    const sonuclar=olay.filter(o=>asistanGuncel(o)||ids.includes(o.ilanId));
     const sonucKart=o=>'<article class="as-kart"><span class="as-etiket">'+esc(o.tur==='sonuc'?'Sonuç açıklandı':o.tur==='evrak'?'Evrak duyurusu':o.tur==='atama'?'Atama duyurusu':'Süreç duyurusu')+'</span><h3>'+esc(o.baslik)+'</h3><p>'+esc(o.kurum)+' · '+esc(new Date(o.tarih).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'}))+'</p><p>'+esc(o.detay||'')+'</p><div class="as-satir">'+link(o.url,'Resmî duyuru')+link(o.sonucUrl,'Sonucumu sorgula')+(!m[o.ilanId]&&!fav[o.ilanId]?'<button type="button" data-as-olay="'+esc(o.id)+'">Başvuru takibime ekle</button>':'<span class="as-etiket">Takibinde</span>')+'</div></article>';
     const kayitKart=x=>{
       const ev=olay.filter(o=>o.ilanId===x.id);
@@ -4731,7 +4732,7 @@ function robotCiz(){
     S.ilanlar.forEach(il => (il.duyurular || []).forEach(d => list.push({ il, d, kurum: il.kurumKisa || il.kurum, tarih: d.tarih, anahtar: duyuruAnahtar(il, d) })));
     ((S.meta && S.meta.duyurular) || []).forEach(d => list.push({ il: null, d, kurum: d.kurum || '', tarih: d.tarih, anahtar: 'meta:' + (d.id || d.baslik) }));
     ((S.duyuruOto && S.duyuruOto.ogeler) || []).forEach(o => list.push({ il: null, d: { baslik: o.baslik, url: o.url, tarih: o.ilk }, kurum: o.kaynak, tarih: o.ilk, oto: true, anahtar: o.url }));
-    asistanOlaylar().filter(o=>sureIcinde(o.tarih)).forEach(o=>list.push({il:S.ilanlar.find(i=>i.id===o.ilanId)||null,d:o,kurum:o.kurum,tarih:o.tarih,anahtar:"sonuc:"+o.id}));
+    asistanOlaylar().filter(asistanGuncel).forEach(o=>list.push({il:S.ilanlar.find(i=>i.id===o.ilanId)||null,d:o,kurum:o.kurum,tarih:o.tarih,anahtar:"sonuc:"+o.id}));
     return [...new Map(list.map(x=>[x.d.url||x.anahtar,x])).values()].sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)));
   }
   // Okunmamış duyuru sayısı (zil) ve İlanlar üstündeki son duyurular şeridi
@@ -4808,7 +4809,7 @@ function robotCiz(){
     const sonucMu = d => ['sonuc', 'cagri', 'itiraz', 'belge', 'iptal'].includes(duyuruTuru(d));
     const yeniD = Array.isArray(gorulenD) ? tumD.filter(([il, d]) => !gorulenD.includes(duyuruAnahtar(il, d)) && ((bt.duyuru && fav[il.id]) || (bt.sonucTum && sonucMu(d)))) : [];
     if (Array.isArray(gorulenD) && bt.sonucTum) otoD.forEach(([k, d, u]) => { if (!gorulenD.includes(u)) yeniD.push([k, d]); });
-    const res=asistanOlaylar().filter(o=>sureIcinde(o.tarih));
+    const res=asistanOlaylar().filter(asistanGuncel);
     const eskiRes=depoOku('ik-sonuc-gorulen-v1');
     const stage=basvuruAsamaOku();
     const tRes=res.filter(o=>o.bildirim!==false&&Array.isArray(eskiRes)&&!eskiRes.includes(o.id)&&(stage[o.ilanId]||fav[o.ilanId]||bt.sonucTum||S.ilanlar.some(i=>i.id===o.ilanId&&aktifProfil()&&profilEslesme(i)?.seviye==='uygun')));

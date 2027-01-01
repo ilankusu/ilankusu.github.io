@@ -1,6 +1,42 @@
 {
   "ogeler": [
     {
+      "id": "kiyi-emniyeti-10781-evrak",
+      "ilanId": "kiyi-emniyeti-engelli-buro-deniz-trafik-operatoru",
+      "tur": "evrak",
+      "kurum": "Kıyı Emniyeti Genel Müdürlüğü",
+      "baslik": "Büro personeli ve deniz trafik operatörü: 4 Ocak evrak teslimi",
+      "tarih": "2026-12-31T21:52:52.586Z",
+      "gecerliSon": "2027-01-04",
+      "url": "https://www.kiyiemniyeti.gov.tr/AnnouncementDetail/10781/ENGELLI-KONTENJANINDA-BURO-PERSONELI-(MEMUR)-VE-DENIZ-TRAFIK-OPERATORU-UNVANLARINDA-ADAYLARIN-EVRAK-TESLIMI-HAKKINDA-DUYURU",
+      "detay": "Yalnız 10781 numaralı resmî duyurunun ekindeki sekiz aday için (5 büro personeli, 3 deniz trafik operatörü adayı). 4 Ocak 2027 saat 10.00 (TSİ) işbaşı evrak teslimi, Beylerbeyi Mahallesi Abdullahağa Caddesi No:16/A, Üsküdar/İstanbul. Bu duyuru yeni 96 işçi alımıyla ilgili değildir; aday listesini ve evrakları kurumun kendi duyurusundan kontrol edin.",
+      "bildirim": false
+    },
+    {
+      "id": "selcuk-uni-sozlesmeli-18-evrak-20261225",
+      "ilanId": "selcuk-uni-sozlesmeli-18",
+      "tur": "evrak",
+      "kurum": "Selçuk Üniversitesi",
+      "baslik": "4/B sonuçları ve asil adayların evrak teslimi (14 Ocak)",
+      "tarih": "2026-12-25T00:00:00+03:00",
+      "gecerliSon": "2027-01-14",
+      "url": "https://selcuk.edu.tr/icerik/duyuru/87038/04122026-tarihinde-yayimlanan-4b-sozlesmeli-personel-alimi-sonuclari",
+      "detay": "4–21 Aralık başvurularına ilişkin asil ve yedek adaylar açıklandı. Asil adaylar belgeleri en geç 14 Ocak 2027 mesai sonuna kadar Selçuk Üniversitesi Rektörlüğü Personel Daire Başkanlığına şahsen teslim etmeli. Bu tarihi geçirenler hak kaybeder. Yedek atamalar kurumun internet sitesinde duyurulur; kişisel sonuçları ve evrak listesini resmî sayfadan kontrol edin.",
+      "bildirim": false
+    },
+    {
+      "id": "rekabet-uzman-yrd-55-sinav-20261128",
+      "ilanId": "rekabet-uzman-yrd-55",
+      "tur": "diger",
+      "kurum": "Rekabet Kurumu",
+      "baslik": "55 uzman yardımcısı: planlanan yazılı sınav 23 Ocak",
+      "tarih": "2026-11-28T00:00:00+03:00",
+      "gecerliSon": "2027-01-23",
+      "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261128-4-9.pdf",
+      "detay": "Başvurular 21 Aralıkta kapandı. 28 Kasım Resmî Gazete ilanına göre yazılı sınav 23 Ocak 2027 Ankara’da planlanıyor. Sınav saati, yeri ve katılmaya hak kazanan adaylar kurumun internet sitesi ile Kariyer Kapısı üzerinden duyurulacak; başvurmuş adayların güncel resmî açıklamaları takip etmesi gerekir.",
+      "bildirim": false
+    },
+    {
       "id": "adalet-hakim-savci-yardimcisi-1000-20261231",
       "ilanId": "adalet-hakim-savci-yardimcisi-2027",
       "tur": "beklenen",
