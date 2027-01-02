@@ -14,6 +14,21 @@ sys.modules['ai_parser'] = types.SimpleNamespace(YapilandirilmisIlan=object, ila
 import tarama
 
 class ScanTests(unittest.TestCase):
+    def test_corrections_are_pending_not_new_vacancies(self):
+        # 02.01.2027: original Mardin and Hacettepe notices reconciled with corrections.
+        for flag in (True, False):
+            parsed = types.SimpleNamespace(duzeltme_veya_iptal_mi=True, kamu_personel_ilani_mi=flag)
+            self.assertTrue(tarama.duzeltme_incelemesi_gerekli(parsed))
+        self.assertFalse(tarama.duzeltme_incelemesi_gerekli(types.SimpleNamespace(duzeltme_veya_iptal_mi=False)))
+        self.assertFalse(tarama.duzeltme_incelemesi_gerekli(types.SimpleNamespace()))
+        links = tarama.yerel_ilan_linkleri()
+        for n in (1, 2):
+            self.assertIn(f'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2027/01/20270102-4-{n}.pdf', links)
+        balance = 'https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2027/01/20270102-4-9.pdf'
+        self.assertIn(balance, tarama.gorulenleri_yukle())
+        # Only the exact verified balance-sheet PDF is cached; no institution-wide exclusion.
+        self.assertNotIn(balance.replace('-9.pdf', '-99.pdf'), tarama.gorulenleri_yukle())
+
     def test_iskur_public_pages_and_verified_fields(self):
         import iskur
         form = '<form id="form1"><input type="hidden" name="__VIEWSTATE" value="fresh"><input type="hidden" name="__EVENTVALIDATION" value="token"></form>'

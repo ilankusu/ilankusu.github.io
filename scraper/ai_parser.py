@@ -19,6 +19,7 @@ class YapilandirilmisIlan(BaseModel):
     kamu_personel_ilani_mi: bool = Field(
         description="Memur, sözleşmeli personel veya kamu işçisi alımı ise true; akademik/öğretim üyesi, ihale, duyuru veya özel sektör ise false."
     )
+    duzeltme_veya_iptal_mi: bool = Field(default=False, description="Daha önce yayımlanmış bir personel veya akademik kadro ilanını değiştiren / iptal eden duyuru ise true; yeni ilan olarak kaydedilmez.")
     ilan_turu: Optional[Literal["memur", "sozlesmeli", "isci", "kit"]] = Field(default=None, description="Resmî statü; daimi işçi ise isci, belirsizse null.")
     basvuru_baslangic_tarihi: Optional[str] = Field(default=None, description="İlanda açıkça belirtilen başlangıç tarihi ISO-8601 +03:00; bilinmiyorsa null.")
     son_basvuru_saati_belirsiz: bool = Field(default=False, description="Kesin son başvuru saati ilanda yoksa true.")
@@ -62,6 +63,7 @@ Kurallar:
 - Metinde olmayan puan, yaş veya ehliyet şartı UYDURMA; belirtilmemişse null veya [] bırak.
 - Sadece devlet kurumlarının memur, sözleşmeli (4/B), KİT, uzman yardımcısı veya kamu işçisi alımları için kamu_personel_ilani_mi=true dön.
 - Yalnız akademik, ihale, tebligat ve vakıf üniversitesi ilanlarında kamu_personel_ilani_mi=false dön. Aynı PDF birden fazla ilan içerebilir; akademik bölümleri atla, memur/4B veya daimi kamu işçisi alımını ayrıştır. İlanları birbirine karıştırma.
+- Önceki bir personel veya akademik alım ilanını değiştiren veya iptal eden resmî düzeltmelerde duzeltme_veya_iptal_mi=true dön. Bu yeni kadro değildir; kamu_personel_ilani_mi=false dön ve düzeltme/iptal başlığını özette belirt. Bilanço, ihale veya ilgisiz metin için her iki alan false olmalıdır.
 - Son başvuru tarihi kılavuzda yoksa boş bırak; sınav tarihi ve sonuç duyurusu son başvuru yerine geçmez.
 - Son başvuru günü verilmiş fakat saat verilmemişse 23:59:00+03:00 kullan ve son_basvuru_saati_belirsiz=true yaz. Başlangıç tarihi yoksa uydurma; null bırak.
 - Özet cümlesini kendi ifadelerinle yaz, metni kopyalama.

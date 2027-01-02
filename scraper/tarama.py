@@ -75,6 +75,11 @@ HARIC_ANAHTAR = re.compile(
 )
 
 
+def duzeltme_incelemesi_gerekli(parsed: Any) -> bool:
+    """Düzeltme/iptal yeni kadro değildir, önce asıl ilanla eşleştirilmeli."""
+    return getattr(parsed, "duzeltme_veya_iptal_mi", False) is True
+
+
 def url_hash(url: str) -> str:
     return hashlib.sha256(url.strip().encode("utf-8")).hexdigest()[:24]
 
@@ -659,6 +664,12 @@ def calistir() -> None:
                 denemeler[anahtar] = time.time()
                 isleme_hata += 1
                 print(f"[HATA] AI ayrıştırma başarısız ({link}): {exc}")
+                continue
+
+            if duzeltme_incelemesi_gerekli(parsed):
+                denemeler[anahtar] = time.time()
+                isleme_hata += 1
+                print(f"[İNCELEME] Düzeltme/iptal duyurusu; asıl ilanla eşleştirilmeli: {link}")
                 continue
 
             if not parsed.kamu_personel_ilani_mi:

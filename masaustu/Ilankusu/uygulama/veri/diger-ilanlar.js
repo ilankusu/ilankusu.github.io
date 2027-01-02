@@ -5,6 +5,198 @@ window.__KR_DIGER = {
   },
   "ilanlar": [
     {
+      "id": "mardin-artuklu-akademik-5-20261231",
+      "kategori": "akademik",
+      "kurum": "Mardin Artuklu Üniversitesi",
+      "baslik": "Araştırma ve öğretim görevlisi alımı",
+      "kadroSayisi": 5,
+      "iller": [
+        "Mardin"
+      ],
+      "secim": "ALES ve kadro bazlı dil/alan şartları",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Saat belirtilmemiş; kurumdan doğrulayın",
+      "aciklama": "13662/1-1 (2026/8): 2 araştırma görevlisi, 3 öğretim görevlisi. Başvuru ilgili birime elden veya posta ile; tek program. 2 Ocak düzeltmesi: 2026/8 sıra 5 (Kalite ve Akreditasyon): Sosyal Hizmet veya Sosyoloji lisansı; Sosyal Hizmet tezli yüksek lisansı; ISO 9001:2015 kalite yönetimi, kalite mühendisliği ve yönetici eğitimi ile eğitici eğitimi sertifikaları. ALES 70 ve dil 50. Ön değerlendirme 18 Ocak, sınav 21 Ocak, sonuç 22 Ocak. Düzeltme 259/1-1, Asistanım’da bağlantısı var.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-71.pdf",
+      "eklenme": "2026-12-31",
+      "kaynaklar": [
+        {
+          "ad": "Resmî düzeltme",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2027/01/20270102-4-1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mardin-artuklu-ogretim-uyesi-38-20261231",
+      "kategori": "akademik",
+      "kurum": "Mardin Artuklu Üniversitesi",
+      "baslik": "Öğretim üyesi alımı",
+      "kadroSayisi": 38,
+      "iller": [
+        "Mardin"
+      ],
+      "secim": "Akademik atama kriterleri",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "15 günlük ilan; son saati kurumdan doğrulayın",
+      "aciklama": "13663/1-1 (2026/7): 38 profesör, doçent ve doktor öğretim üyesi kadrosu. 15 günlük ilan; profesör/doçent Rektörlük Personel Daire Başkanlığına, Dr. Öğr. Üyesi ilgili birime şahsen. 2 Ocak düzeltmesi: 2026/7 sıra 33 (Turizm İşletmeciliği profesörü): turizm alanında doçentlik ve turizmde göç, yönetişim ve paylaşım ekonomisi üzerine çalışma. Düzeltme 259/1-1, Asistanım’da bağlantısı var.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-71.pdf",
+      "eklenme": "2026-12-31",
+      "kaynaklar": [
+        {
+          "ad": "Resmî düzeltme",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2027/01/20270102-4-1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hacettepe-ogretim-uyesi-111-20261230",
+      "kategori": "akademik",
+      "kurum": "Hacettepe Üniversitesi",
+      "baslik": "Öğretim üyesi alımı",
+      "kadroSayisi": 111,
+      "iller": [
+        "Ankara"
+      ],
+      "secim": "Akademik atama kriterleri",
+      "baslangic": "2026-12-30",
+      "bitis": "2027-01-15",
+      "bitisNot": "Saat belirtilmemiş; kurumdan doğrulayın",
+      "aciklama": "13601/1-1: 109 sıra, 111 kadro. Başvuru şahsen; profesör/doçent Rektörlük Yazı İşleri, Dr. Öğr. Üyesi ilgili birim. 2 Ocak düzeltmesi (269/1-1): 49: Seramik alanında sanatta yeterlik, endüstriyel seramik ve seramik kimyası çalışmaları; doçentlik unvanı olmamalı. 70: Genel Cerrahi doçentliği ve kolorektal cerrahi çalışmaları. 87: Sağlık Bilimleri doktorası, Tıbbi Biyoloji doçentliği ve genomik/transkriptomik çalışmaları. Düzeltme bağlantısı Asistanım’da.",
+      "kaynakUrl": "https://www.hacettepe.edu.tr/duyuru/rekduy/ogruyealim301226.pdf",
+      "eklenme": "2026-12-30",
+      "kaynaklar": [
+        {
+          "ad": "Resmî Gazete asıl ilan",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-32.pdf"
+        },
+        {
+          "ad": "Resmî düzeltme",
+          "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2027/01/20270102-4-2.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hacettepe-ogretim-elemani-42-20261230",
+      "kategori": "akademik",
+      "kurum": "Hacettepe Üniversitesi",
+      "baslik": "Araştırma ve öğretim görevlisi alımı",
+      "kadroSayisi": 42,
+      "iller": [
+        "Ankara"
+      ],
+      "secim": "ALES ve yabancı dil; muafiyetler ve kadro şartları ilanda",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-15",
+      "bitisNot": "Saat belirtilmemiş; kurumdan doğrulayın",
+      "aciklama": "13600/1-1, PDF sayfa 7–16: 18 araştırma görevlisi, 24 öğretim görevlisi. Başvuru ilgili birime elden veya posta ile; internet başvurusu kabul edilmez. Tek kadro. Ön değerlendirme 20 Ocak, sınav 22 Ocak, sonuç 26 Ocak.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-32.pdf",
+      "eklenme": "2026-12-30"
+    },
+    {
+      "id": "harran-ogretim-uyesi-2-20261231",
+      "kategori": "akademik",
+      "kurum": "Harran Üniversitesi",
+      "baslik": "Arap Dili ve Belagatı öğretim üyesi alımı",
+      "kadroSayisi": 2,
+      "iller": [
+        "Şanlıurfa"
+      ],
+      "secim": "Akademik atama kriterleri",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "15 günlük süreye göre 14 Ocak; kesin kesim için CYS’yi kontrol edin",
+      "aciklama": "13705/1-1: bir doçent (edebî metin çevirisi) ve bir doktor öğretim üyesi (modern Arap şiiri). 31 Aralık’tan itibaren 15 gün, başvuru CYS (https://cys.harran.edu.tr/); posta kabul edilmez.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-45.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "hitit-prof-doc-13-20261231",
+      "kategori": "akademik",
+      "kurum": "Hitit Üniversitesi",
+      "baslik": "Profesör ve doçent alımı",
+      "kadroSayisi": 13,
+      "iller": [
+        "Çorum"
+      ],
+      "secim": "Akademik atama kriterleri",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Mesai bitimi; saat kurumdan doğrulanmalı",
+      "aciklama": "13643/1/1-1: 2026/73–85. UBYS’de e-Devlet ile elektronik başvuru, ayrıca imzalı dilekçe ve puan tabloları ile dijital dosyayı Personel Daire Başkanlığına teslim. Tek ilan.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-46.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "hitit-doktor-ogretim-17-20261231",
+      "kategori": "akademik",
+      "kurum": "Hitit Üniversitesi",
+      "baslik": "Doktor öğretim üyesi alımı",
+      "kadroSayisi": 17,
+      "iller": [
+        "Çorum"
+      ],
+      "secim": "Akademik atama kriterleri",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Mesai bitimi; saat kurumdan doğrulanmalı",
+      "aciklama": "13643/2/1-1: 2026/56–72. İlgili dekanlık/müdürlüğe şahsen veya posta/kargo ile fiziksel dosya ve 4 PDF dosyası içeren USB teslimi; tek ilan.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-46.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "hitit-ogretim-elemani-6-20261231",
+      "kategori": "akademik",
+      "kurum": "Hitit Üniversitesi",
+      "baslik": "Araştırma ve öğretim görevlisi alımı",
+      "kadroSayisi": 6,
+      "iller": [
+        "Çorum"
+      ],
+      "secim": "ALES ≥70; kadroya göre yabancı dil ve diğer koşullar",
+      "baslangic": "2026-12-31",
+      "bitis": "2027-01-14",
+      "bitisNot": "Saat belirtilmemiş; kurumdan doğrulayın",
+      "aciklama": "13643/3/1-1: 2026/08–13; 2 araştırma görevlisi ve 4 öğretim görevlisi. İlgili birime şahsen veya posta ile başvuru; ön değerlendirme 22 Ocak, sınav 29 Ocak, sonuç 5 Şubat.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-46.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "isparta-ub-ogretim-uyesi-9-20261231",
+      "kategori": "akademik",
+      "kurum": "Isparta Uygulamalı Bilimler Üniversitesi",
+      "baslik": "Profesör ve doçent alımı",
+      "kadroSayisi": 9,
+      "iller": [
+        "Isparta"
+      ],
+      "secim": "Akademik atama kriterleri",
+      "baslangic": "2026-12-31T08:30:00+03:00",
+      "bitis": "2027-01-22T17:30:00+03:00",
+      "bitisNot": "17.30 TSİ",
+      "aciklama": "13625/1-1 bölüm A: 8 profesör, 1 doçent. https://basvuru.isparta.edu.tr üzerinden elektronik başvuru ve ardından imzalı başvuru formu ile ilandaki dijital dosyaların ilgili birime şahsen teslimi zorunlu.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-47.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
+      "id": "isparta-ub-ogretim-elemani-11-20261231",
+      "kategori": "akademik",
+      "kurum": "Isparta Uygulamalı Bilimler Üniversitesi",
+      "baslik": "Araştırma ve öğretim görevlisi alımı",
+      "kadroSayisi": 11,
+      "iller": [
+        "Isparta"
+      ],
+      "secim": "ALES ≥70; pozisyona göre yabancı dil ve diğer koşullar",
+      "baslangic": "2026-12-31T08:30:00+03:00",
+      "bitis": "2027-01-22T17:30:00+03:00",
+      "bitisNot": "17.30 TSİ",
+      "aciklama": "13625/1-1 bölüm B: 7 öğretim görevlisi, 4 araştırma görevlisi. İlanda belirtilen adrese şahsen başvuru zorunlu; yalnızca çevrimiçi işlem yeterli değil. Ön değerlendirme 26 Ocak, sınav 29 Ocak, sonuç 3 Şubat.",
+      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261231-4-47.pdf",
+      "eklenme": "2026-12-31"
+    },
+    {
       "kategori": "akademik",
       "kurum": "Gaziantep İslam Bilim ve Teknoloji Üniversitesi",
       "iller": [
@@ -425,36 +617,6 @@ window.__KR_DIGER = {
       "bitis": "2027-01-14T23:59:00+03:00",
       "aciklama": "2025 veya 2026 KPSS puanıyla 29 lisans bölümünden başvuru; seyahat engeli olmamak. İlan 4 Aralık 2026 Resmî Gazete'de; başvuru Kariyer Kapısı'ndan.",
       "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261204-4.htm",
-      "eklenme": "2026-12-09"
-    },
-    {
-      "id": "gtu-akademik-9",
-      "kategori": "akademik",
-      "kurum": "Gebze Teknik Üniversitesi",
-      "baslik": "4 araştırma görevlisi, 5 öğretim üyesi",
-      "kadroSayisi": 9,
-      "iller": [
-        "Kocaeli"
-      ],
-      "ogrenimMetin": "Lisans ve üstü",
-      "secim": "ALES ve giriş sınavı",
-      "bitis": "2026-12-21T23:59:00+03:00",
-      "aciklama": "İlan 7 Aralık 2026 Resmî Gazete'de. Araştırma görevlisi başvurularında son gün 21 Aralık, mesai bitimi.",
-      "kaynakUrl": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4.htm",
-      "eklenme": "2026-12-09"
-    },
-    {
-      "id": "btu-ogretim-uyesi",
-      "kategori": "akademik",
-      "kurum": "Bursa Teknik Üniversitesi",
-      "baslik": "Öğretim üyesi (mühendislik, uluslararası ilişkiler, sosyoloji)",
-      "iller": [
-        "Bursa"
-      ],
-      "ogrenimMetin": "Doktora",
-      "secim": "Bilimsel değerlendirme",
-      "bitis": "2026-12-22T23:59:00+03:00",
-      "kaynakUrl": "https://www.btu.edu.tr",
       "eklenme": "2026-12-09"
     },
     {

@@ -1,6 +1,42 @@
 {
   "ogeler": [
     {
+      "id": "mardin-2026-8-duzeltme-259",
+      "ilanId": "mardin-artuklu-akademik-5-20261231",
+      "tur": "diger",
+      "kurum": "Mardin Artuklu Üniversitesi",
+      "baslik": "2026/8 sıra 5: başvuru şartı düzeltildi",
+      "tarih": "2027-01-02T00:00:00+03:00",
+      "gecerliSon": "2027-01-14",
+      "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2027/01/20270102-4-1.pdf",
+      "detay": "2026/8 sıra 5 (Kalite ve Akreditasyon): Sosyal Hizmet veya Sosyoloji lisansı; Sosyal Hizmet tezli yüksek lisansı; ISO 9001:2015 kalite yönetimi, kalite mühendisliği ve yönetici eğitimi ile eğitici eğitimi sertifikaları. ALES 70 ve dil 50. İlanın son günü değişmedi, ilave kadro açılmadı.",
+      "bildirim": false
+    },
+    {
+      "id": "mardin-2026-7-duzeltme-259",
+      "ilanId": "mardin-artuklu-ogretim-uyesi-38-20261231",
+      "tur": "diger",
+      "kurum": "Mardin Artuklu Üniversitesi",
+      "baslik": "2026/7 sıra 33: başvuru şartı düzeltildi",
+      "tarih": "2027-01-02T00:00:00+03:00",
+      "gecerliSon": "2027-01-14",
+      "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2027/01/20270102-4-1.pdf",
+      "detay": "2026/7 sıra 33 (Turizm İşletmeciliği profesörü): turizm alanında doçentlik ve turizmde göç, yönetişim ve paylaşım ekonomisi üzerine çalışma. İlanın son günü değişmedi, ilave kadro açılmadı.",
+      "bildirim": false
+    },
+    {
+      "id": "hacettepe-13601-duzeltme-269",
+      "ilanId": "hacettepe-ogretim-uyesi-111-20261230",
+      "tur": "diger",
+      "kurum": "Hacettepe Üniversitesi",
+      "baslik": "49, 70 ve 87 numaralı kadroların şartları düzeltildi",
+      "tarih": "2027-01-02T00:00:00+03:00",
+      "gecerliSon": "2027-01-15",
+      "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2027/01/20270102-4-2.pdf",
+      "detay": "49: Seramik alanında sanatta yeterlik, endüstriyel seramik ve seramik kimyası çalışmaları; doçentlik unvanı olmamalı. 70: Genel Cerrahi doçentliği ve kolorektal cerrahi çalışmaları. 87: Sağlık Bilimleri doktorası, Tıbbi Biyoloji doçentliği ve genomik/transkriptomik çalışmaları. Son başvuru günü 15 Ocak olarak kaldı; yeni kadro açılmadı.",
+      "bildirim": false
+    },
+    {
       "id": "kiyi-emniyeti-10781-evrak",
       "ilanId": "kiyi-emniyeti-engelli-buro-deniz-trafik-operatoru",
       "tur": "evrak",
